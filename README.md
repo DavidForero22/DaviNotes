@@ -89,7 +89,7 @@ Navigating through DaviNotes is intuitive and designed for quick access to infor
 ## 🔧 Architecture
 
 ### 1. Proyect Structure
-The project is built with **Astro**. The guides are Markdown files stored in a **content collection**, and a single dynamic route generates every page of the site in every supported language (English, Spanish and French).
+The project is built with **Astro**. The guides are Markdown files stored in a **content collection**, and a single dynamic route generates every page of the site in every supported language (English and Spanish).
 
 **File Structure Overview:**
 
@@ -107,7 +107,6 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
     │       │   ├───python
     │       │   └───react
     │       ├───es          # Same structure as en
-    │       └───fr          # Same structure as en
     ├───data                # Static data sources (languages.ts, frameworks.ts)
     ├───i18n                # Interface translations (ui.ts) and language helpers (utils.ts)
     ├───layouts             # Page wrappers (HomeLayout, DocInfoLayout, DocIndexLayout)
@@ -121,7 +120,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 **Key Components:**
 
-- `[...path].astro:` The only route of the site. It reads `languages.ts` and the `docs` collection and generates `/`, `/java`, `/java/oop`... for English, and the same pages under `/es/` and `/fr/`.
+- `[...path].astro:` The only route of the site. It reads `languages.ts` and the `docs` collection and generates `/`, `/java`, `/java/oop`... for English, and the same pages under `/es/`.
 
 - `DocIndexLayout.astro:` The "Landing Page" of a specific language. It receives the language item from `languages.ts` and uses its colors to theme the UI (buttons, text highlights).
 
@@ -153,10 +152,10 @@ The heart of the application is located at `data/languages.ts`. This file acts a
 
 ```typescript
 
-    type Localized = { en: string; es: string; fr: string };
+    type Localized = { en: string; es: string; };
 
     interface Concept {
-        title: Localized;    // e.g., { en: "Collections", es: "Colecciones", fr: "Collections" }
+        title: Localized;    // e.g., { en: "Collections", es: "Colecciones" }
         desc: Localized;     // Short description of the doc page
         slug: string;        // Markdown file name, e.g., "collections"
     }
@@ -175,7 +174,7 @@ The heart of the application is located at `data/languages.ts`. This file acts a
     }
 
     interface Category {
-        category: Localized; // e.g., { en: "Backend", es: "Backend", fr: "Backend" }
+        category: Localized; // e.g., { en: "Backend", es: "Backend" }
         items: LanguageItem[];
     }
 ```
@@ -200,9 +199,9 @@ A language with at least one entry in `frameworks.ts` automatically gets a colla
 
 ### 3. Translations
 
-The site is available in English (default, no URL prefix), Spanish (`/es/`) and French (`/fr/`).
+The site is available in English (default, no URL prefix) and Spanish (`/es/`).
 
-- **Guides:** each guide exists once per language, with the same file name: `src/content/docs/en/java/oop.md`, `src/content/docs/es/java/oop.md`, `src/content/docs/fr/java/oop.md`. If a translation is missing, the English version is shown with a notice.
+- **Guides:** each guide exists once per language, with the same file name: `src/content/docs/en/java/oop.md`, `src/content/docs/es/java/oop.md`. If a translation is missing, the English version is shown with a notice.
 
 - **Interface texts** (buttons, labels, 404 page...): `src/i18n/ui.ts`.
 

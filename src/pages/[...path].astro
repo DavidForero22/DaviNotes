@@ -13,10 +13,10 @@ import { getAllLanguageItems, getFrameworksForLanguage, languageHref } from "../
 /**
  * Generates every page of the site for every language from a single file:
  *
- *   /                    /es/                    /fr/                     -> home
- *   /java                /es/java                /fr/java                 -> language landing page
- *   /java/oop            /es/java/oop            /fr/java/oop             -> guide (Markdown)
- *   /php/laravel/routing /es/php/laravel/routing /fr/php/laravel/routing  -> framework guide (Markdown)
+ *   /                    /es/                     -> home
+ *   /java                /es/java                 -> language landing page
+ *   /java/oop            /es/java/oop             -> guide (Markdown)
+ *   /php/laravel/routing /es/php/laravel/routing  -> framework guide (Markdown)
  *
  * Guides are read from `src/content/docs/<lang>/<language>/<page>.md`, and framework guides
  * from `src/content/docs/<lang>/<language>/<framework>/<page>.md`. When a translation does not

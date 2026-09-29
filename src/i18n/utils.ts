@@ -43,7 +43,7 @@ export function stripLang(pathname: string): string {
 }
 
 /**
- * Builds a path for the given language ("/java/oop" + "fr" -> "/fr/java/oop").
+ * Builds a path for the given language ("/java/oop" + "es" -> "/es/java/oop").
  */
 export function localizePath(path: string, lang: Lang): string {
 	const clean = stripLang(path);

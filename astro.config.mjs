@@ -5,10 +5,10 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 	/**
 	 * English is served without a prefix (/java/oop), while the other
-	 * languages live under their own folder (/es/java/oop, /fr/java/oop).
+	 * languages live under their own folder (/es/java/oop).
 	 */
 	i18n: {
-		locales: ['en', 'es', 'fr'],
+		locales: ['en', 'es'],
 		defaultLocale: 'en',
 		routing: {
 			prefixDefaultLocale: false,

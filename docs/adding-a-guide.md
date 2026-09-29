@@ -9,7 +9,7 @@ This document explains how to add a new guide (topic/concept) to an existing tec
 Each documentation page ("guide") is made of two things:
 
 1. **Metadata** in [`src/data/languages.ts`](../src/data/languages.ts) — the title, description and `slug` of the guide, nested under its technology.
-2. **Content** as a Markdown file in `src/content/docs/<locale>/<technology>/<slug>.md`, duplicated once per supported locale (`en`, `es`, `fr`).
+2. **Content** as a Markdown file in `src/content/docs/<locale>/<technology>/<slug>.md`, duplicated once per supported locale (`en`, `es`).
 
 The `slug` defined in `languages.ts` must match the Markdown file name exactly, since it is what the router (`src/pages/[...path].astro`) uses to resolve `/<technology>/<slug>` to its content file.
 
@@ -23,17 +23,16 @@ Open [`src/data/languages.ts`](../src/data/languages.ts) and find the `LanguageI
 
 ```typescript
 {
-    title: { en: "Collections", es: "Colecciones", fr: "Collections" },
+    title: { en: "Collections", es: "Colecciones" },
     desc: {
         en: "Arrays, stacks, queues, ArrayList, HashMap and the Stream API.",
         es: "Arrays, pilas, colas, ArrayList, HashMap y la API Stream.",
-        fr: "Tableaux, piles, files, ArrayList, HashMap et l'API Stream.",
     },
     slug: "collections",
 },
 ```
 
-- `title` and `desc` must be filled in **all three locales** (`en`, `es`, `fr`) — these strings power the sidebar and the language landing page directly, they are not translated automatically.
+- `title` and `desc` must be filled in **both locales** (`en`, `es`) — these strings power the sidebar and the language landing page directly, they are not translated automatically.
 - `slug` should be a short, kebab-case identifier. It will become part of the URL (`/<technology>/<slug>`) and must match the Markdown file name in the next step.
 
 ### 2. Create the Markdown file for each locale
@@ -43,7 +42,6 @@ Create one file per locale, all sharing the same file name:
 ```
 src/content/docs/en/<technology>/<slug>.md
 src/content/docs/es/<technology>/<slug>.md
-src/content/docs/fr/<technology>/<slug>.md
 ```
 
 For example, adding a `collections` guide under `java` requires:
@@ -51,7 +49,6 @@ For example, adding a `collections` guide under `java` requires:
 ```
 src/content/docs/en/java/collections.md
 src/content/docs/es/java/collections.md
-src/content/docs/fr/java/collections.md
 ```
 
 Each file only needs a `title` in its frontmatter, followed by the guide content in Markdown:
@@ -68,7 +65,7 @@ Content goes here...
 
 The `title` is validated by the `docs` collection schema in [`src/content.config.ts`](../src/content.config.ts) and is only used for metadata (e.g. page `<title>`); it does not need to match the `title` used in `languages.ts`.
 
-> **If a translation isn't ready yet:** you can skip the `es` and/or `fr` file for now. The site falls back to the English version and shows a notice to the reader. Avoid leaving the `en` file missing, since English is the default fallback for every locale.
+> **If a translation isn't ready yet:** you can skip the `es` file for now. The site falls back to the English version and shows a notice to the reader. Avoid leaving the `en` file missing, since English is the default fallback for every locale.
 
 ### 3. Verify locally
 
@@ -81,7 +78,7 @@ npm run dev
 Check that:
 
 - The new topic appears in the technology's landing page and in the sidebar, with the correct title/description in each locale you filled in.
-- The guide renders correctly at `/<technology>/<slug>` (and `/es/<technology>/<slug>`, `/fr/<technology>/<slug>` if translated).
+- The guide renders correctly at `/<technology>/<slug>` (and `/es/<technology>/<slug>` if translated).
 - Internal links, headings and the table of contents (if you added one) work as expected.
 - The guide shows up in the language's search results (`DocSearch`), since the search index is generated at build time from the rendered content.
 
@@ -101,7 +98,7 @@ Check that:
 
 If the goal is to introduce a technology that doesn't exist yet (e.g. a new language card on the home page), you additionally need to:
 
-1. Add a new `LanguageItem` object to the relevant `Category` (or a new `Category`) in `src/data/languages.ts`, filling in `title`, `desc`, `intro`, `color`, `theme`, `slug`, `icon`, `difficulty` and `prerequisites`. A `Category`'s own `category` label is `Localized` too (`{ en, es, fr }`), since it is shown translated in the sidebar and on the home page.
+1. Add a new `LanguageItem` object to the relevant `Category` (or a new `Category`) in `src/data/languages.ts`, filling in `title`, `desc`, `intro`, `color`, `theme`, `slug`, `icon`, `difficulty` and `prerequisites`. A `Category`'s own `category` label is `Localized` too (`{ en, es }`), since it is shown translated in the sidebar and on the home page.
 2. Create the technology's folder under `src/content/docs/<locale>/<new-technology>/` for each locale.
 3. Every technology conventionally includes an `installation-guide.md` guide, whose slug is exported as `INSTALLATION_GUIDE_SLUG` in `languages.ts` — add it as your first concept for consistency with the rest of the site.
 4. Follow the "Adding a new guide" steps above for each topic you want to document under the new technology.
@@ -123,7 +120,6 @@ Open [`src/data/frameworks.ts`](../src/data/frameworks.ts) and add a new entry t
     desc: {
         en: "The most popular PHP framework, for building elegant, full-featured web applications fast.",
         es: "El framework de PHP más popular, para crear aplicaciones web elegantes y completas con rapidez.",
-        fr: "Le framework PHP le plus populaire, pour créer rapidement des applications web élégantes et complètes.",
     },
     difficulty: "Intermediate", // Same DifficultyLevel type used by languages
     slug: "laravel", // URL segment, nested under its language: /php/laravel
@@ -141,7 +137,6 @@ Framework guides are nested one level deeper than a language's own guides, under
 ```
 src/content/docs/en/<language-slug>/<framework-slug>/<concept-slug>.md
 src/content/docs/es/<language-slug>/<framework-slug>/<concept-slug>.md
-src/content/docs/fr/<language-slug>/<framework-slug>/<concept-slug>.md
 ```
 
 For example, a `routing` guide under Laravel (nested under `php`) requires:
@@ -149,7 +144,6 @@ For example, a `routing` guide under Laravel (nested under `php`) requires:
 ```
 src/content/docs/en/php/laravel/routing.md
 src/content/docs/es/php/laravel/routing.md
-src/content/docs/fr/php/laravel/routing.md
 ```
 
 Each file follows the same convention as any other guide (a `title` in its frontmatter, then Markdown content); see step 2 of "Adding a new guide" above. Link to the framework's own official documentation somewhere in the content, using the site's external-link style: `<a href="https://laravel.com/docs" class="doc-link" target="_blank" rel="noopener noreferrer" title="...">official documentation</a>`.

@@ -32,7 +32,6 @@ export const frameworks: Framework[] = [
         desc: {
             en: "The most popular PHP framework, for building elegant, full-featured web applications fast.",
             es: "El framework de PHP más popular, para crear aplicaciones web elegantes y completas con rapidez.",
-            fr: "Le framework PHP le plus populaire, pour créer rapidement des applications web élégantes et complètes.",
         },
         difficulty: "Intermediate",
         icon: "/images/logos/framework/laravel-logo.svg",
@@ -42,12 +41,10 @@ export const frameworks: Framework[] = [
                 title: {
                     en: "Fundamentals & MVC Architecture",
                     es: "Fundamentos y Arquitectura MVC",
-                    fr: "Fondamentaux et architecture MVC",
                 },
                 desc: {
                     en: "Understand Laravel's workflow, the MVC pattern, and building dynamic interfaces with Blade.",
                     es: "Comprende el flujo de trabajo de Laravel, el patrón MVC y la creación de interfaces dinámicas con Blade.",
-                    fr: "Comprenez le flux de travail de Laravel, le patron MVC et la création d'interfaces dynamiques avec Blade.",
                 },
                 slug: "fundamentals-mvc-architecture",
             },
@@ -55,12 +52,10 @@ export const frameworks: Framework[] = [
                 title: {
                     en: "Database, Eloquent & Business Logic",
                     es: "Base de Datos, Eloquent y Lógica",
-                    fr: "Base de données, Eloquent et logique métier",
                 },
                 desc: {
                     en: "Master data persistence without raw SQL, ensure data integrity, and apply robust business logic.",
                     es: "Domina la persistencia de datos sin escribir SQL puro, asegura la integridad de la información y aplica lógica de negocio robusta.",
-                    fr: "Maîtrisez la persistance des données sans SQL brut, garantissez l'intégrité des données et appliquez une logique métier robuste.",
                 },
                 slug: "database-eloquent-logic",
             },
@@ -68,12 +63,10 @@ export const frameworks: Framework[] = [
                 title: {
                     en: "Ecosystem, APIs & Advanced Level",
                     es: "Ecosistema, APIs y Nivel Avanzado",
-                    fr: "Écosystème, API et niveau avancé",
                 },
                 desc: {
                     en: "Prepare the application for the real world, connect it to modern frontends, and use Laravel's official ecosystem.",
                     es: "Prepara la aplicación para el mundo real, comunícala con frontends modernos e integra el ecosistema oficial de Laravel.",
-                    fr: "Préparez l'application pour le monde réel, connectez-la à des frontends modernes et utilisez l'écosystème officiel de Laravel.",
                 },
                 slug: "ecosystem-apis-advanced",
             },
