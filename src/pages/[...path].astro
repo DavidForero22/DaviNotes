@@ -9,6 +9,7 @@ import { frameworks } from "../data/frameworks";
 import { defaultLang, type Lang } from "../i18n/ui";
 import { langs, pick, useTranslations } from "../i18n/utils";
 import { getAllLanguageItems, getFrameworksForLanguage, languageHref } from "../utils/utils";
+import { descriptionFromMarkdown } from "../utils/description";
 
 /**
  * Generates every page of the site for every language from a single file:
@@ -175,7 +176,12 @@ const Content = props.kind === "doc" ? (await render(props.entry)).Content : nul
 
 {
 	props.kind === "doc" && Content && (
-		<DocInfoLayout title={props.entry.data.title} lang={props.lang}>
+		<DocInfoLayout
+			title={props.entry.data.title}
+			description={props.entry.data.description ?? descriptionFromMarkdown(props.entry.body ?? "")}
+			lang={props.lang}
+			type="article"
+		>
 			{props.untranslated && <p class="untranslated-notice">{t("doc.untranslated")}</p>}
 			{/* A guide that falls back to English inside a translated page is marked as such (WCAG 3.1.2) */}
 			{props.untranslated ? (

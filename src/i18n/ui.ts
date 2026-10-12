@@ -3,8 +3,8 @@
  * which is served without a URL prefix.
  */
 export const locales = {
-	en: { label: "English", short: "EN" },
-	es: { label: "Español", short: "ES" },
+	en: { label: "English", short: "EN", og: "en_US" },
+	es: { label: "Español", short: "ES", og: "es_ES" },
 } as const;
 
 export type Lang = keyof typeof locales;
@@ -24,6 +24,7 @@ export const ui = {
 	en: {
 		"site.description": "DaviNotes - Development Notes",
 		"home.subtitle": "My own personal documentation.",
+		"home.description": "Beginner-friendly programming guides and learning paths: Java, Python, PHP, React, HTML, Git, Node.js, MySQL, MongoDB and Astro.",
 		"nav.home": "Home",
 		"nav.goHome": "Go to home page",
 		"nav.goTo": "Go to {lang}",
@@ -91,6 +92,7 @@ export const ui = {
 	es: {
 		"site.description": "DaviNotes - Apuntes de desarrollo",
 		"home.subtitle": "Mi propia documentación personal.",
+		"home.description": "Guías y rutas de aprendizaje de programación para empezar desde cero: Java, Python, PHP, React, HTML, Git, Node.js, MySQL, MongoDB y Astro.",
 		"nav.home": "Inicio",
 		"nav.goHome": "Ir a la página de inicio",
 		"nav.goTo": "Ir a {lang}",

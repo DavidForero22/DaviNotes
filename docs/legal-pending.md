@@ -18,8 +18,10 @@ done (and update [ASSETS.md](../ASSETS.md)) when it is resolved.
     recolored versions.
   - [ ] If logos are redrawn, avoid copying the official shapes too closely, and note in
     `ASSETS.md` that the new files are own work.
-- [ ] **Confirm the favicon.** `public/favicon.svg` looks like the Astro starter favicon
-  (MIT). Confirm it, or replace it with an own icon.
+- [x] **Favicon.** The default (starter template) favicon was replaced by an own placeholder
+  icon, generated from `assets-src/`.
+- [ ] **Final icon design.** Replace the placeholder masters in `assets-src/` (icon, maskable
+  icon and social image) and run `npm run generate:icons`. See `docs/favicon-guide.md`.
 - [x] **Java Collections diagram.** Replaced by an own SVG (`public/images/java-collections.svg`);
   the third-party image from akcoding.com was removed.
 - [x] `CONTENT_LICENSE.md` now excludes logos and third-party material.

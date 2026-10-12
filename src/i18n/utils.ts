@@ -7,11 +7,21 @@ export function isLang(value: string | undefined): value is Lang {
 }
 
 /**
+ * Returns the public URL path of a page: no ".html" extension, no "/index" and no trailing
+ * slash ("/java/oop.html" -> "/java/oop", "/index.html" -> "/"). With `build.format: "file"`
+ * the pathname seen while building still carries the ".html".
+ */
+export function normalizePath(pathname: string): string {
+	const clean = pathname.replace(/\.html$/, "").replace(/\/index$/, "").replace(/\/+$/, "");
+	return clean === "" ? "/" : clean;
+}
+
+/**
  * Reads the language from the first URL segment ("/es/java" -> "es").
  * Paths without a language prefix belong to the default language.
  */
 export function getLangFromUrl(url: URL): Lang {
-	const [, first] = url.pathname.split("/");
+	const [, first] = normalizePath(url.pathname).split("/");
 	return isLang(first) ? first : defaultLang;
 }
 
@@ -48,5 +58,5 @@ export function stripLang(pathname: string): string {
 export function localizePath(path: string, lang: Lang): string {
 	const clean = stripLang(path);
 	if (lang === defaultLang) return clean;
-	return clean === "/" ? `/${lang}/` : `/${lang}${clean}`;
+	return clean === "/" ? `/${lang}` : `/${lang}${clean}`;
 }

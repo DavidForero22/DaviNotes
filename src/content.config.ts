@@ -10,6 +10,8 @@ const docs = defineCollection({
 	loader: glob({ pattern: "**/*.md", base: "./src/content/docs" }),
 	schema: z.object({
 		title: z.string(),
+		/** Optional meta description. When missing, it is taken from the first paragraph of the guide. */
+		description: z.string().optional(),
 	}),
 });
 

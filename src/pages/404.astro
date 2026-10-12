@@ -27,7 +27,7 @@ const translations = Object.fromEntries(
 );
 ---
 
-<HomeLayout title={`DaviNotes | ${t("404.title")}`} lang={defaultLang} alternates={false}>
+<HomeLayout title={`DaviNotes | ${t("404.title")}`} description={t("404.description")} lang={defaultLang} noindex>
 	<div class="error-container" data-translations={JSON.stringify(translations)}>
 		<div class="content">
 			<h1 class="error-code">4<span class="text-gradient">0</span>4</h1>

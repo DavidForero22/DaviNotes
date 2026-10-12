@@ -1,28 +1,26 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import AlternateLinks from "../components/AlternateLinks.astro";
+import SeoHead from "../components/SeoHead.astro";
 import type { Lang } from "../i18n/ui";
-import { useTranslations } from "../i18n/utils";
 
 interface Props {
 	title: string;
-	/** Set to false on pages that have no translated URLs (e.g. 404). */
-	alternates?: boolean;
+	description: string;
+	/** Keeps the page out of search results and skips canonical/hreflang/Open Graph (e.g. 404). */
+	noindex?: boolean;
+	jsonLd?: Record<string, unknown>[];
 	lang: Lang;
 }
 
-const { title, lang, alternates = true } = Astro.props;
-const t = useTranslations(lang);
+const { title, description, lang, noindex = false, jsonLd = [] } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="description" content={t("site.description")} />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		{alternates && <AlternateLinks />}
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<SeoHead title={title} description={description} lang={lang} noindex={noindex} jsonLd={jsonLd} />
 		<title>{title}</title>
 
 		<ClientRouter />

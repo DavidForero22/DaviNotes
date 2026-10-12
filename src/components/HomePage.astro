@@ -16,9 +16,22 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const sortedLanguages = getSortedCategories(languages);
+
+/** The home page describes the site as a whole (WebSite structured data). */
+const jsonLd = [
+	{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		name: "DaviNotes",
+		url: new URL(lang === "en" ? "/" : `/${lang}`, Astro.site).href,
+		description: t("home.description"),
+		inLanguage: lang,
+		author: { "@type": "Person", name: "Davitroon" },
+	},
+];
 ---
 
-<HomeLayout title="DaviNotes" lang={lang}>
+<HomeLayout title="DaviNotes" description={t("home.description")} lang={lang} jsonLd={jsonLd}>
 	<div
 		class="home-top-bar"
 		style="display: flex; gap: 0.75rem; align-items: center;"

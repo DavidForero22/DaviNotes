@@ -37,7 +37,7 @@ const installLink = languageHref(item, lang, INSTALLATION_GUIDE_SLUG);
 const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 ---
 
-<DocsLayout title={item.title} lang={lang}>
+<DocsLayout title={item.title} description={pick(item.intro, lang)} lang={lang}>
 	<div class="landing-container">
 		<h1 class="title">{titleBefore}<span class="text-highlight">{item.title}</span>{titleAfter}</h1>
 		<p class="intro">{pick(item.intro, lang)}</p>

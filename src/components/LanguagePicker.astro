@@ -1,6 +1,6 @@
 ---
 import { locales, type Lang } from "../i18n/ui";
-import { langs, localizePath, useTranslations } from "../i18n/utils";
+import { langs, localizePath, normalizePath, useTranslations } from "../i18n/utils";
 
 interface Props {
 	lang: Lang;
@@ -17,7 +17,7 @@ const options = langs.map((code) => ({
 	code,
 	label: locales[code].label,
 	short: locales[code].short,
-	href: localizePath(Astro.url.pathname, code),
+	href: localizePath(normalizePath(Astro.url.pathname), code),
 }));
 ---
 

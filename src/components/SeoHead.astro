@@ -1,0 +1,71 @@
+---
+import { defaultLang, locales, type Lang } from "../i18n/ui";
+import { langs, localizePath, normalizePath, useTranslations } from "../i18n/utils";
+
+/**
+ * Everything search engines and link previews read from the <head>: canonical URL,
+ * hreflang alternates, description, Open Graph / X card, icons and JSON-LD.
+ * All URLs are absolute and built from `site` in astro.config.mjs.
+ */
+interface Props {
+	title: string;
+	description: string;
+	lang: Lang;
+	/** Open Graph type: "website" for the home and landing pages, "article" for guides. */
+	type?: "website" | "article";
+	/** Keeps the page out of search results and skips canonical, hreflang and Open Graph (e.g. 404). */
+	noindex?: boolean;
+	/** Schema.org objects rendered as JSON-LD. */
+	jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, lang, type = "website", noindex = false, jsonLd = [] } = Astro.props;
+const t = useTranslations(lang);
+
+const path = normalizePath(Astro.url.pathname);
+const absolute = (value: string) => new URL(value, Astro.site).href;
+const url = absolute(path);
+const image = absolute("/og-image.png");
+const imageAlt = t("site.description");
+
+/** JSON-LD is embedded as text, so "<" is escaped to keep the content from closing the tag. */
+const serialize = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");
+---
+
+
+<meta name="description" content={description} />
+
+{
+	noindex ? (
+		<meta name="robots" content="noindex" />
+	) : (
+		<>
+			<link rel="canonical" href={url} />
+			{langs.map((code) => (
+				<link rel="alternate" hreflang={code} href={absolute(localizePath(path, code))} />
+			))}
+			<link rel="alternate" hreflang="x-default" href={absolute(localizePath(path, defaultLang))} />
+
+			<meta property="og:site_name" content="DaviNotes" />
+			<meta property="og:type" content={type} />
+			<meta property="og:title" content={title} />
+			<meta property="og:description" content={description} />
+			<meta property="og:url" content={url} />
+			<meta property="og:locale" content={locales[lang].og} />
+			{langs.filter((code) => code !== lang).map((code) => <meta property="og:locale:alternate" content={locales[code].og} />)}
+			<meta property="og:image" content={image} />
+			<meta property="og:image:width" content="1200" />
+			<meta property="og:image:height" content="630" />
+			<meta property="og:image:alt" content={imageAlt} />
+			<meta name="twitter:card" content="summary_large_image" />
+		</>
+	)
+}
+
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#13151a" />
+
+{jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={serialize(data)} />)}

@@ -1,5 +1,5 @@
 ---
-title: "Base de datos, Eloquent y lógica de negocio en Laravel"
+title: "Base de datos, Eloquent y lógica en Laravel"
 ---
 
 # Base de Datos, Eloquent y Lógica de Negocio

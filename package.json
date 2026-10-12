@@ -7,9 +7,14 @@
     "build": "astro build",
     "preview": "astro preview",
     "check:third-party": "node scripts/check-third-party.mjs",
+    "generate:icons": "node scripts/generate-icons.mjs",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
     "astro": "^5.16.6"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.5"
   }
 }
