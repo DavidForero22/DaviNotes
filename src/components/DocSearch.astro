@@ -421,7 +421,7 @@ const indexJson = JSON.stringify(index).replace(/</g, "\\u003c");
 		width: 100%;
 		padding: 0.85rem 2.75rem;
 		background: #1e2127;
-		border: 1px solid rgba(255, 255, 255, 0.1);
+		border: 1px solid var(--border-control, #7a7a85);
 		border-radius: 8px;
 		color: white;
 		font: inherit;
@@ -433,13 +433,14 @@ const indexJson = JSON.stringify(index).replace(/</g, "\\u003c");
 	}
 
 	input::placeholder {
-		color: #71717a;
+		color: var(--text-muted, #94949e);
 	}
 
 	input:focus {
 		outline: none;
 		border-color: var(--themeColor, #a78bfa);
-		box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+		/* White ring keeps the focus indicator >= 3:1 even with dark theme colors (Python, MySQL) */
+		box-shadow: 0 0 0 2px #fff;
 	}
 
 	/* Cuando el desplegable está abierto, aplanamos las esquinas inferiores del input */

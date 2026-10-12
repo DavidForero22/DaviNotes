@@ -24,6 +24,8 @@ const t = useTranslations(lang);
 const color = item.theme.color;
 const colorDark = item.theme.dark;
 const btnTextColor = getTextColorForBackground(color);
+/** The hover background is darker, so its text color is computed separately to keep the contrast. */
+const btnHoverTextColor = getTextColorForBackground(colorDark);
 
 /**
  * The translated title contains a `{lang}` placeholder (e.g. "Apuntes de {lang}").
@@ -152,6 +154,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 		themeColor: color,
 		themeColorDark: colorDark,
 		themeTextColor: btnTextColor,
+		themeHoverTextColor: btnHoverTextColor,
 	}}
 >
 	/*
@@ -175,6 +178,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 
 	.framework-list {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 1rem;
 	}
 
@@ -195,6 +199,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		flex-wrap: wrap;
 		gap: 1rem;
 		padding: 1.25rem 1.5rem;
 		cursor: pointer;
@@ -203,6 +208,11 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 
 	.framework-item summary::-webkit-details-marker {
 		display: none;
+	}
+
+	.framework-summary-main {
+		flex: 1 1 14rem;
+		min-width: 0;
 	}
 
 	.framework-summary-main h3 {
@@ -245,7 +255,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		color: #666;
+		color: var(--text-muted);
 	}
 
 	.framework-concepts .topic-list {
@@ -264,6 +274,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 
 	.install-btn:hover {
 		background-color: var(--themeColorDark);
+		color: var(--themeHoverTextColor);
 	}
 
 	.framework-header {

@@ -7,6 +7,10 @@
 	--dark-bg: #13151a;
 	--card-bg: #23262d;
 	--text-color: #ffffff;
+	/* Secondary text: >= 4.5:1 on every dark surface of the site */
+	--text-muted: #94949e;
+	/* Borders of form controls: >= 3:1 against the control's background */
+	--border-control: #7a7a85;
 }
 
 /* ================================
@@ -79,6 +83,12 @@ main {
 }
 
 
+@media (max-width: 846px) {
+	.tech-section {
+		width: calc(100% - 2.5rem);
+	}
+}
+
 .tech-section:last-child {
 	margin-bottom: 5rem;
 }
@@ -100,10 +110,12 @@ hr {
    Headings & Typography
    ================================ */
 h1 {
-	font-size: 4rem;
+	/* Scales down on narrow screens so long titles never overflow at 320px (WCAG 1.4.10) */
+	font-size: clamp(2rem, 8vw + 0.5rem, 4rem);
 	font-weight: 700;
 	line-height: 1;
 	margin-bottom: 0.5em;
+	overflow-wrap: break-word;
 }
 
 h1,
@@ -187,6 +199,10 @@ p, li {
    Tables
    ================================ */
 table {
+	/* Wide tables scroll inside themselves instead of the whole page (WCAG 1.4.10) */
+	display: block;
+	overflow-x: auto;
+	max-width: 100%;
 	width: 100%;
 	border-collapse: collapse;
 	margin: 1.5rem 0;

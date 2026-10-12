@@ -12,11 +12,11 @@ const { lang, difficulty } = Astro.props;
 const t = useTranslations(lang);
 
 const getDifficultyColor = (level: string) => {
-    if (level === "Fundamental") return "#3b82f6"; // Blue
+    if (level === "Fundamental") return "#60a5fa"; // Blue
     if (level === "Beginner") return "#10b981"; // Green
     if (level === "Elementary") return "#84cc16"; // Lime
     if (level === "Intermediate") return "#f59e0b"; // Orange
-    if (level === "Advanced") return "#ef4444"; // Red
+    if (level === "Advanced") return "#f87171"; // Red
     return "#888";
 };
 

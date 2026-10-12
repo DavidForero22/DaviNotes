@@ -92,7 +92,7 @@ const translations = Object.fromEntries(
     Typography & Text Styles
    ========================================= */
 .error-code {
-  font-size: 8rem;
+  font-size: clamp(4rem, 25vw, 8rem);
   font-weight: 800;
   line-height: 1;
   margin: 0;
@@ -121,6 +121,7 @@ const translations = Object.fromEntries(
   border-radius: 8px;
   padding: 1.5rem 2rem;
   margin: 2rem 0;
+  box-sizing: border-box;
   width: 100%;
   max-width: 400px;
   text-align: left;

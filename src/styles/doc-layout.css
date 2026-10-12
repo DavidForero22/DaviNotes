@@ -175,7 +175,7 @@
 
 #content-table a:visited,
 .doc-link:visited {
-    color: #7e678b;
+    color: #c4b5fd;
 }
 
 #content-table a:hover,
@@ -288,6 +288,11 @@
     /* Show hamburger menu on mobile */
     .menu-btn {
         display: flex;
+    }
+
+    /* Less side padding so the text keeps enough width at 320px */
+    .page-content {
+        padding: 2rem 1.25rem;
     }
 
     /* Let the top bar wrap so the language picker fits on small screens */
