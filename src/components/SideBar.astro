@@ -29,7 +29,7 @@ const isActive = (href: string) => {
 
 <div class="sidebar-overlay"></div>
 
-<aside class="sidebar">
+<aside class="sidebar" id="site-sidebar">
 	<div class="sidebar-header">
 		<div class="logo">
 			<a href={homeHref} title={t("nav.goHome")}
@@ -273,12 +273,16 @@ const isActive = (href: string) => {
 			width: 80%;
 			max-width: 300px;
 			height: 100%;
-			transition: left 0.3s ease-in-out;
+			/* Hidden menus are removed from the tab order once the slide-out finishes */
+			visibility: hidden;
+			transition: left 0.3s ease-in-out, visibility 0s linear 0.3s;
 			box-shadow: 4px 0 15px rgba(0, 0, 0, 0.5);
 			border-right: none;
 		}
 
 		.sidebar.open {
+			visibility: visible;
+			transition-delay: 0s;
 			left: 0; /* Slide in */
 		}
 

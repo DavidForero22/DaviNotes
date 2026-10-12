@@ -305,6 +305,8 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 	 * once it finishes (closing) or right before it starts (opening), so CSS driven by `[open]`
 	 * (border color, chevron rotation) stays in sync with what is visually happening.
 	 */
+	const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 	function setupFrameworkAccordions() {
 		document.querySelectorAll<HTMLDetailsElement>(".framework-item").forEach((details) => {
 			if (details.dataset.animated) return;
@@ -335,7 +337,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 				const endHeight = `${summary!.offsetHeight}px`;
 
 				animation?.cancel();
-				animation = details.animate({ height: [startHeight, endHeight] }, { duration: 250, easing: "ease-out" });
+				animation = details.animate({ height: [startHeight, endHeight] }, { duration: reduceMotion() ? 0 : 250, easing: "ease-out" });
 				animation.onfinish = () => onAnimationFinish(false);
 				animation.oncancel = () => (isClosing = false);
 			}
@@ -352,7 +354,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 				const endHeight = `${summary!.offsetHeight + content!.offsetHeight}px`;
 
 				animation?.cancel();
-				animation = details.animate({ height: [startHeight, endHeight] }, { duration: 250, easing: "ease-out" });
+				animation = details.animate({ height: [startHeight, endHeight] }, { duration: reduceMotion() ? 0 : 250, easing: "ease-out" });
 				animation.onfinish = () => onAnimationFinish(true);
 				animation.oncancel = () => (isExpanding = false);
 			}

@@ -32,11 +32,12 @@ const currentPath = Astro.url.pathname;
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <AlternateLinks />
-    <title>{title}</title>
+    <title>DaviNotes | {title}</title>
     {/* Enables Astro's View Transitions for SPA-like navigation */}
     <ClientRouter />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">{t("nav.skipToContent")}</a>
     <div class="layout-container">
       {
         /* 'transition:persist' keeps the Sidebar state (scroll position, open folders)
@@ -61,6 +62,8 @@ const currentPath = Astro.url.pathname;
             <button
               id="menu-toggle"
               class="menu-btn"
+              aria-controls="site-sidebar"
+              aria-expanded="false"
               aria-label={t("nav.openMenu")}
               title={t("nav.openMenu")}
             >
@@ -101,7 +104,7 @@ const currentPath = Astro.url.pathname;
         </header>
 
         {/* Main Content Slot */}
-        <main class="page-content">
+        <main class="page-content" id="main-content" tabindex="-1">
           <slot />
         </main>
 
@@ -113,33 +116,55 @@ const currentPath = Astro.url.pathname;
 
     <script>
       /**
-       * Handles Mobile Menu Logic.
-       * The 'astro:page-load' ensures the script re-runs correctly after every View Transition navigation.
+       * Handles the mobile menu. The 'astro:page-load' event makes it re-run after every
+       * View Transition navigation; the previous listeners are removed first so they never pile up.
+       * While the menu is open the page behind it is inert, Esc closes it and the focus goes back
+       * to the button that opened it.
        */
+      let menuController: AbortController | null = null;
+
       document.addEventListener("astro:page-load", () => {
-        // DOM Elements
+        menuController?.abort();
+        menuController = new AbortController();
+        const { signal } = menuController;
+
         const menuBtn = document.getElementById("menu-toggle");
-        const sidebar = document.querySelector(".sidebar");
+        const sidebar = document.querySelector<HTMLElement>(".sidebar");
         const overlay = document.querySelector(".sidebar-overlay");
         const closeBtn = document.getElementById("sidebar-close");
+        const content = document.querySelector<HTMLElement>(".content-area");
+        const desktop = window.matchMedia("(min-width: 847px)");
 
-        // Actions
-        function toggleMenu() {
-          sidebar?.classList.toggle("open");
-          overlay?.classList.toggle("active");
+        const isOpen = () => !!sidebar?.classList.contains("open");
+
+        function setOpen(open: boolean, moveFocus = true) {
+          sidebar?.classList.toggle("open", open);
+          overlay?.classList.toggle("active", open);
+          menuBtn?.setAttribute("aria-expanded", String(open));
+          if (content) content.inert = open;
+
+          if (!moveFocus) return;
+          if (open) closeBtn?.focus();
+          else menuBtn?.focus();
         }
 
-        function closeMenu() {
-          sidebar?.classList.remove("open");
-          overlay?.classList.remove("active");
-        }
+        // A navigation always starts with the menu closed
+        setOpen(false, false);
 
-        // Event Listeners
-        menuBtn?.addEventListener("click", toggleMenu);
-        closeBtn?.addEventListener("click", closeMenu);
+        menuBtn?.addEventListener("click", () => setOpen(!isOpen()), { signal });
+        closeBtn?.addEventListener("click", () => setOpen(false), { signal });
+        overlay?.addEventListener("click", () => setOpen(false), { signal });
 
-        // Close menu when clicking the backdrop overlay
-        overlay?.addEventListener("click", closeMenu);
+        document.addEventListener(
+          "keydown",
+          (event) => {
+            if (event.key === "Escape" && isOpen()) setOpen(false);
+          },
+          { signal },
+        );
+
+        // Resizing to desktop must not leave the page behind an open (now hidden) menu
+        desktop.addEventListener("change", () => desktop.matches && setOpen(false, false), { signal });
       });
     </script>
   </body>

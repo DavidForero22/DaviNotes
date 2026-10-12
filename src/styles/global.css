@@ -21,6 +21,37 @@ html {
 	background: var(--dark-bg);
 	color: var(--text-color);
 	scroll-behavior: smooth;
+	/* Keeps focused elements and anchor targets clear of the sticky top bar and the scroll-to-top button (WCAG 2.4.11) */
+	scroll-padding-top: 5rem;
+	scroll-padding-bottom: 4rem;
+}
+
+@media (max-width: 846px) {
+	/* The top bar wraps into several rows on small screens */
+	html {
+		scroll-padding-top: 9rem;
+	}
+}
+
+/* Consistent, high-contrast keyboard focus indicator (WCAG 2.4.7) */
+:focus-visible {
+	outline: 2px solid #a78bfa;
+	outline-offset: 2px;
+}
+
+/* WCAG 2.3.3 / respects the user's reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0s !important;
+		transition-duration: 0.01ms !important;
+	}
 }
 
 body {
@@ -116,15 +147,6 @@ h1 {
 	line-height: 1;
 	margin-bottom: 0.5em;
 	overflow-wrap: break-word;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-	scroll-margin-top: 70px;
 }
 
 .subtitle {

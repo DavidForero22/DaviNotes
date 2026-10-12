@@ -540,9 +540,13 @@ const indexJson = JSON.stringify(index).replace(/</g, "\\u003c");
 			background-color 0.2s;
 	}
 
+	.search-results :global(a:focus-visible) {
+		outline: 2px solid #a78bfa;
+		outline-offset: -2px;
+	}
+
 	.search-results :global(a:hover),
 	.search-results :global(a:focus-visible) {
-		outline: none;
 		background: rgba(255, 255, 255, 0.06);
 		border-color: var(--themeColor, #a78bfa);
 	}

@@ -21,6 +21,25 @@
     margin-top: 0px;
 }
 
+/* Skip link: hidden until it receives keyboard focus (WCAG 2.4.1) */
+.skip-link {
+    position: absolute;
+    top: 0;
+    left: 1rem;
+    z-index: 200;
+    padding: 0.6rem 1rem;
+    border-radius: 0 0 8px 8px;
+    background: #a78bfa;
+    color: #13151a;
+    font-weight: bold;
+    text-decoration: none;
+    transform: translateY(-120%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
 /* =========================================
    Typography & Content Utilities
    ========================================= */
@@ -310,4 +329,9 @@
         flex: 1 1 12rem;
         min-width: 0;
     }
+}
+
+/* The main region only receives focus programmatically (skip link), so it needs no ring */
+.page-content:focus {
+    outline: none;
 }

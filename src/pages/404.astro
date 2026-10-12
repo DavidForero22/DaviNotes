@@ -27,7 +27,7 @@ const translations = Object.fromEntries(
 );
 ---
 
-<HomeLayout title={t("404.title")} lang={defaultLang} alternates={false}>
+<HomeLayout title={`DaviNotes | ${t("404.title")}`} lang={defaultLang} alternates={false}>
 	<div class="error-container" data-translations={JSON.stringify(translations)}>
 		<div class="content">
 			<h1 class="error-code">4<span class="text-gradient">0</span>4</h1>
@@ -59,7 +59,7 @@ const translations = Object.fromEntries(
 		if (!texts) return;
 
 		document.documentElement.lang = prefix;
-		document.title = texts.title;
+		document.title = `DaviNotes | ${texts.title}`;
 		container.querySelectorAll<HTMLElement>("[data-i18n]").forEach((element) => {
 			element.textContent = texts[element.dataset.i18n!];
 		});

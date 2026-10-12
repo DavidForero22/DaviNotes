@@ -273,16 +273,31 @@ const t = useTranslations(lang);
 
         // Función para cerrar con animación y restaurar scroll
         const closeModal = () => {
+            if (modal.classList.contains("closing")) return;
             modal.classList.add("closing");
-            modal.addEventListener("animationend", function handler() {
+            const finish = () => {
+                if (!modal.classList.contains("closing")) return;
                 modal.classList.remove("closing");
                 modal.close();
-                document.body.style.overflow = ""; // ← Devuelve el scroll al cerrar
-                modal.removeEventListener("animationend", handler);
-            });
+                document.body.style.overflow = "";
+            };
+            modal.addEventListener("animationend", finish, { once: true });
+            // Fallback in case the animation never runs (hidden tab, reduced motion...)
+            setTimeout(finish, 400);
         };
 
         closeBtn.addEventListener("click", closeModal);
+
+        // Esc fires "cancel": reuse the animated close instead of the abrupt native one
+        modal.addEventListener("cancel", (e) => {
+            e.preventDefault();
+            if (!modal.classList.contains("closing")) closeModal();
+        });
+
+        // Whatever closes the dialog (button, backdrop, Esc), the page scroll is always restored
+        modal.addEventListener("close", () => {
+            document.body.style.overflow = "";
+        });
 
         // Cerrar si se hace click fuera del modal (en el ::backdrop)
         modal.addEventListener("click", (e) => {
