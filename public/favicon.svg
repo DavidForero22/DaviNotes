@@ -1,15 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <!--
-    PLACEHOLDER icon (own work: a "D" monogram in the site's violet-to-teal gradient).
-    Replace it with the final design and run `npm run generate:icons`.
-    Rounded version: used for favicon.svg, favicon.ico and the 192/512 PNG icons.
+    Simplified icon for tiny sizes (favicon.svg and favicon.ico: 16, 32 and 48 px).
+    The full logo (assets-src/icon.svg) loses its binder rings and the outlined "D" at 16 px,
+    and its dark cover disappears on dark browser tabs, so this variant keeps only the
+    essentials: a violet tile with a bold "D".
   -->
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#a78bfa"/>
-      <stop offset="1" stop-color="#2dd4bf"/>
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#g)"/>
-  <path fill="#13151a" fill-rule="evenodd" d="M168 128H264C352 128 408 184 408 256C408 328 352 384 264 384H168ZM232 188V324H262C310 324 344 296 344 256C344 216 310 188 262 188Z"/>
+  <rect width="64" height="64" rx="14" fill="#a78bfa"/>
+  <path fill="#13151a" fill-rule="evenodd" d="M17 12H33C47 12 56 21 56 32C56 43 47 52 33 52H17ZM27 22V42H32C38 42 44 38 44 32C44 26 38 22 32 22Z"/>
 </svg>

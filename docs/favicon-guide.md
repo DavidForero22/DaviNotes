@@ -1,16 +1,17 @@
 # Icons and social image guide
 
 The site needs one small icon family and one social preview image. All of them are
-**generated from three SVG masters** in `assets-src/`, so the only thing to design is:
+**generated from three SVG masters** in `assets-src/`, so the only things to design are:
 
 | Master (you design it) | Canvas | Rules |
 |---|---|---|
-| `assets-src/icon.svg` | square, `viewBox="0 0 512 512"` | Main icon. Keep it simple: it must stay recognizable at 16 px. May have rounded corners and transparency. |
-| `assets-src/icon-maskable.svg` | square, `viewBox="0 0 512 512"` | Same artwork, but **full-bleed background** (no rounded corners, no transparency) with the important part inside the central 80% (the "safe zone"), because Android/iOS crop it into circles, squircles, etc. |
-| `assets-src/og-image.svg` | `viewBox="0 0 1200 630"` | Preview shown when a link is shared (WhatsApp, X, LinkedIn, Discord...). Large text, high contrast, nothing important near the edges. |
+| `assets-src/icon.svg` | square, here `viewBox="-21.5 0 392 392"` | The full logo (notebook with a "D"). Transparent background. Used for the 192/512 icons, and centered on a violet background for the maskable and Apple icons. |
+| `assets-src/icon-small.svg` | square, `viewBox="0 0 64 64"` | **Simplified** variant for tiny sizes (16/32/48 px): violet tile with a bold "D". The full logo loses its binder rings and the outlined "D" at 16 px, and its dark cover disappears on dark browser tabs. |
+| `assets-src/og-image.svg` | `viewBox="0 0 1200 630"` | Preview shown when a link is shared (WhatsApp, X, LinkedIn, Discord...). Contains a copy of the logo paths, so update it if `icon.svg` changes. |
 
-> The three files that exist now are **placeholders** (a "D" monogram in the site's
-> violet-to-teal gradient, own work). Replace them with the final design.
+The maskable and Apple icons have no master of their own: the script centers `icon.svg` on the
+violet background (`#a78bfa`, constant `BACKGROUND` in `scripts/generate-icons.mjs`), at 60% of
+the canvas for the maskable icon (inside Android's safe zone) and 72% for the Apple icon.
 
 After editing a master, regenerate everything with:
 
@@ -22,12 +23,12 @@ npm run generate:icons
 
 | File | Format | Size (px) | Used for | Generated from | Linked in |
 |---|---|---|---|---|---|
-| `favicon.ico` | ICO (contains 3 PNG images) | 16×16, 32×32, 48×48 | Legacy browsers, tabs, bookmarks, and the default `/favicon.ico` request many crawlers make. The 48×48 image satisfies Google's "multiple of 48" recommendation | `icon.svg` | `<link rel="icon" href="/favicon.ico" sizes="48x48">` |
-| `favicon.svg` | SVG | Scalable (square) | Modern browsers: sharp at any size, also accepted by Google Search | `icon.svg` | `<link rel="icon" href="/favicon.svg" type="image/svg+xml">` |
-| `apple-touch-icon.png` | PNG, **opaque** (no transparency) | 180×180 | iPhone/iPad "Add to Home Screen" | `icon-maskable.svg` | `<link rel="apple-touch-icon" href="/apple-touch-icon.png">` |
+| `favicon.ico` | ICO (contains 3 PNG images) | 16×16, 32×32, 48×48 | Legacy browsers, tabs, bookmarks, and the default `/favicon.ico` request many crawlers make. The 48×48 image satisfies Google's "multiple of 48" recommendation | `icon-small.svg` | `<link rel="icon" href="/favicon.ico" sizes="48x48">` |
+| `favicon.svg` | SVG | Scalable (square) | Modern browsers: sharp at any size, also accepted by Google Search | `icon-small.svg` | `<link rel="icon" href="/favicon.svg" type="image/svg+xml">` |
+| `apple-touch-icon.png` | PNG, **opaque** (no transparency) | 180×180 | iPhone/iPad "Add to Home Screen" | `icon.svg` on violet | `<link rel="apple-touch-icon" href="/apple-touch-icon.png">` |
 | `icon-192.png` | PNG | 192×192 | Android / PWA manifest icon | `icon.svg` | `site.webmanifest` |
 | `icon-512.png` | PNG | 512×512 | Manifest icon, splash screens, store/install dialogs | `icon.svg` | `site.webmanifest` |
-| `icon-maskable-512.png` | PNG, **opaque** | 512×512 | Android adaptive ("maskable") icon | `icon-maskable.svg` | `site.webmanifest` (`"purpose": "maskable"`) |
+| `icon-maskable-512.png` | PNG, **opaque** | 512×512 | Android adaptive ("maskable") icon | `icon.svg` on violet | `site.webmanifest` (`"purpose": "maskable"`) |
 | `og-image.png` | PNG (or JPG), under 8 MB | **1200×630** (1.91:1) | `og:image` / X card (`summary_large_image`) when sharing any page | `og-image.svg` | `<meta property="og:image">` in `SeoHead.astro` |
 | `site.webmanifest` | JSON | — | Declares name, colors and the three manifest icons above | written by hand | `<link rel="manifest" href="/site.webmanifest">` |
 
@@ -37,7 +38,7 @@ from `site.webmanifest`: if you rename one, update both.
 
 ## Design checklist
 
-- [ ] Recognizable at **16×16** (check `favicon.ico` zoomed in). If the logo has fine detail, draw a simplified variant for the master.
+- [x] Recognizable at **16×16**: done with the simplified `icon-small.svg`. Re-check `favicon.ico` zoomed in if you change it.
 - [ ] Square canvas, artwork centered; the master `icon.svg` has the same aspect ratio 1:1 (Google requires it).
 - [ ] Good contrast on both light and dark browser tabs (avoid pure-white or pure-black artwork without an outline/background).
 - [ ] **Maskable:** all important artwork inside the central 80% circle; background fills the full square.

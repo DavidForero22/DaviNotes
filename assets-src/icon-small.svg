@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!--
+    Simplified icon for tiny sizes (favicon.svg and favicon.ico: 16, 32 and 48 px).
+    The full logo (assets-src/icon.svg) loses its binder rings and the outlined "D" at 16 px,
+    and its dark cover disappears on dark browser tabs, so this variant keeps only the
+    essentials: a violet tile with a bold "D".
+  -->
+  <rect width="64" height="64" rx="14" fill="#a78bfa"/>
+  <path fill="#13151a" fill-rule="evenodd" d="M17 12H33C47 12 56 21 56 32C56 43 47 52 33 52H17ZM27 22V42H32C38 42 44 38 44 32C44 26 38 22 32 22Z"/>
+</svg>

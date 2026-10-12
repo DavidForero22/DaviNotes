@@ -2,9 +2,11 @@
  * Generates every icon and the social preview image of the site from the master files in
  * `assets-src/`, into `public/`:
  *
- *   icon.svg           -> favicon.svg, favicon.ico (16/32/48), icon-192.png, icon-512.png
- *   icon-maskable.svg  -> icon-maskable-512.png, apple-touch-icon.png (180)
- *   og-image.svg       -> og-image.png (1200x630)
+ *   icon-small.svg  -> favicon.svg, favicon.ico (16/32/48)   simplified, for tiny sizes
+ *   icon.svg        -> icon-192.png, icon-512.png             full logo, transparent background
+ *   icon.svg        -> icon-maskable-512.png, apple-touch-icon.png (180)
+ *                      the full logo centered on a violet, opaque background
+ *   og-image.svg    -> og-image.png (1200x630)
  *
  * To change the design, edit the SVG masters and run: npm run generate:icons
  * See docs/favicon-guide.md for the full list of files and their purpose.
@@ -15,18 +17,34 @@ import sharp from "sharp";
 const SRC = "assets-src";
 const OUT = "public";
 
-const png = (file, size, out, options = {}) =>
+/** Background of the maskable and Apple icons (the site's accent violet). */
+const BACKGROUND = "#a78bfa";
+
+/** Rasterizes an SVG master at a square size (or at width x height) keeping transparency. */
+const render = (file, width, height = width) =>
 	sharp(readFileSync(`${SRC}/${file}`), { density: 384 })
-		.resize(size, options.height ?? size)
-		.flatten(options.opaque ? { background: "#13151a" } : false)
+		.resize(width, height, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+		.png()
+		.toBuffer();
+
+const png = async (file, size, out, height = size) => writeFileSync(`${OUT}/${out}`, await render(file, size, height));
+
+/**
+ * Full-bleed, opaque icon: the logo is centered on a solid background and sized so that all of
+ * it stays inside the central safe zone (`logoRatio` of the canvas) that Android/iOS never crop.
+ */
+async function onBackground(file, size, out, logoRatio) {
+	const logo = await render(file, Math.round(size * logoRatio));
+	await sharp({ create: { width: size, height: size, channels: 3, background: BACKGROUND } })
+		.composite([{ input: logo, gravity: "center" }])
+		.removeAlpha()
 		.png()
 		.toFile(`${OUT}/${out}`);
+}
 
 /** Builds an .ico container holding PNG images (supported by every current browser). */
 async function buildIco(file, sizes, out) {
-	const images = await Promise.all(
-		sizes.map((size) => sharp(readFileSync(`${SRC}/${file}`), { density: 384 }).resize(size, size).png().toBuffer()),
-	);
+	const images = await Promise.all(sizes.map((size) => render(file, size)));
 	const header = Buffer.alloc(6);
 	header.writeUInt16LE(0, 0); // reserved
 	header.writeUInt16LE(1, 2); // type: icon
@@ -48,13 +66,12 @@ async function buildIco(file, sizes, out) {
 	writeFileSync(`${OUT}/${out}`, Buffer.concat([header, ...entries, ...images]));
 }
 
-copyFileSync(`${SRC}/icon.svg`, `${OUT}/favicon.svg`);
-await buildIco("icon.svg", [16, 32, 48], "favicon.ico");
+copyFileSync(`${SRC}/icon-small.svg`, `${OUT}/favicon.svg`);
+await buildIco("icon-small.svg", [16, 32, 48], "favicon.ico");
 await png("icon.svg", 192, "icon-192.png");
 await png("icon.svg", 512, "icon-512.png");
-// iOS and maskable icons must not contain transparency
-await png("icon-maskable.svg", 512, "icon-maskable-512.png", { opaque: true });
-await png("icon-maskable.svg", 180, "apple-touch-icon.png", { opaque: true });
-await png("og-image.svg", 1200, "og-image.png", { height: 630 });
+await onBackground("icon.svg", 512, "icon-maskable-512.png", 0.6); // inside the 80% safe circle
+await onBackground("icon.svg", 180, "apple-touch-icon.png", 0.72); // iOS rounds the corners itself
+await png("og-image.svg", 1200, "og-image.png", 630);
 
 console.log("✓ Icons and social image generated in public/");
