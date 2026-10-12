@@ -64,35 +64,52 @@ const breadcrumbs = segments.map((segment, index) => {
 ---
 
 <nav class="breadcrumb" aria-label={t("nav.breadcrumb")}>
-    <a href={localizePath("/", lang)} class="crumb-link">{t("nav.home")}</a>
+    <ol>
+        <li>
+            <a href={localizePath("/", lang)} class="crumb-link">{t("nav.home")}</a>
+        </li>
 
-    {
-        breadcrumbs.map((crumb, index) => {
-            const isLast = index === breadcrumbs.length - 1;
+        {
+            breadcrumbs.map((crumb, index) => {
+                const isLast = index === breadcrumbs.length - 1;
 
-            return (
-                <>
-                    <span class="separator">/</span>
-                    {isLast ? (
-                        <span class="crumb-text">{crumb.label}</span>
-                    ) : (
-                        <a href={crumb.href} class="crumb-link">
-                            {crumb.label}
-                        </a>
-                    )}
-                </>
-            );
-        })
-    }
+                return (
+                    <li>
+                        <span class="separator" aria-hidden="true">/</span>
+                        {isLast ? (
+                            <span class="crumb-text" aria-current="page">{crumb.label}</span>
+                        ) : (
+                            <a href={crumb.href} class="crumb-link">
+                                {crumb.label}
+                            </a>
+                        )}
+                    </li>
+                );
+            })
+        }
+    </ol>
 </nav>
 
 <style>
     .breadcrumb {
+        font-size: 0.9rem;
+    }
+
+    .breadcrumb ol {
         display: flex;
         align-items: center;
         flex-wrap: wrap;
         gap: 0.5rem;
-        font-size: 0.9rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .breadcrumb li {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
     }
 
     .crumb-link {

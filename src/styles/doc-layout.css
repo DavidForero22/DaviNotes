@@ -305,9 +305,9 @@
         gap: 0.75rem 1rem;
     }
 
-    /* First row: menu, back button and language picker. Second row: breadcrumbs */
+    /* Visual order follows the DOM order (menu, back, breadcrumbs, tools); items wrap naturally */
     .breadcrumb-container .breadcrumb {
-        order: 1;
-        flex-basis: 100%;
+        flex: 1 1 12rem;
+        min-width: 0;
     }
 }

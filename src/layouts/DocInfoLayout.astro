@@ -51,7 +51,8 @@ const currentPath = Astro.url.pathname;
         transition:persist={`sidebar-${lang}`}
       />
 
-      <main class="content-area">
+      {/* header and footer live outside <main> so they are exposed as the banner and contentinfo landmarks */}
+      <div class="content-area">
         <header class="top-bar">
           <div class="breadcrumb-container">
             {
@@ -64,6 +65,7 @@ const currentPath = Astro.url.pathname;
               title={t("nav.openMenu")}
             >
               <svg
+                aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
                 height="24"
@@ -82,7 +84,7 @@ const currentPath = Astro.url.pathname;
 
             {/* Native browser history navigation */}
             <button class="back-button" onclick="history.back()">
-              <span class="arrow-icon">←</span>
+              <span class="arrow-icon" aria-hidden="true">←</span>
               {t("nav.back")}
             </button>
 
@@ -99,12 +101,12 @@ const currentPath = Astro.url.pathname;
         </header>
 
         {/* Main Content Slot */}
-        <div class="page-content">
+        <main class="page-content">
           <slot />
-        </div>
+        </main>
 
         <Footer lang={lang} />
-      </main>
+      </div>
     </div>
 
     <ScrollToTop lang={lang} />

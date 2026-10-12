@@ -273,11 +273,21 @@ Introducidos en Java 8, los **Streams** («flujos») permiten procesar una colec
 
 Java ofrece muchas más estructuras de datos que las vistas aquí. La imagen muestra el árbol completo del Collections Framework y cómo se relacionan sus interfaces principales (Set, List, Queue, Map).
 
-<div class="doc-img">
+<figure class="doc-img">
 
-![Jerarquía de colecciones de Java](/images/java-collections.webp "Créditos de la imagen: akcoding.com")
+![Diagrama de la jerarquía del Java Collections Framework: Iterable, Collection, List, Queue, Set y Map con sus implementaciones principales. Debajo se incluye una versión en texto.](/images/java-collections.webp)
 
-</div>
+<figcaption>Créditos de la imagen: akcoding.com</figcaption>
+
+</figure>
+
+Versión en texto del diagrama (las interfaces se indican como tales; todo lo demás son clases):
+
+- `Iterable` (interfaz) es extendida por `Collection` (interfaz), que a su vez es extendida por tres interfaces:
+  - `List`: implementada por `ArrayList`, `LinkedList`, `Vector` y `Stack`.
+  - `Queue`: implementada por `PriorityQueue`. Su subinterfaz `Deque` es implementada por `ArrayDeque` y `LinkedList`.
+  - `Set`: implementada por `HashSet` y `LinkedHashSet`. Su subinterfaz `SortedSet` es implementada por `TreeSet`.
+- `Map` (interfaz) es independiente de `Collection`: la implementan `HashTable`, `LinkedHashMap` y `HashMap`. Su subinterfaz `SortedMap` es implementada por `TreeMap`.
 
 Solo hemos visto las estructuras **más habituales**.
 

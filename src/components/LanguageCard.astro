@@ -17,10 +17,10 @@ const { href, title, description, color, icon } = Astro.props;
 <a href={href} class="lang-card" style={`--glow-color: ${color}`}>
   <div class="content">
     <div class="card-header">
-      <img src={icon} alt={`Logo de ${title}`} class="lang-icon" aria-hidden="true" />
+      <img src={icon} alt="" class="lang-icon" />
       <h2>
         {title}
-        <span>&rarr;</span>
+        <span aria-hidden="true">&rarr;</span>
       </h2>
     </div>
     <p>

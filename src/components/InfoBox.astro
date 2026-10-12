@@ -14,25 +14,27 @@ const { lang, difficulty, prerequisites } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<div class="info-box">
+<dl class="info-box">
 	<div class="info-item">
-		<span class="label">{t("info.difficulty")}</span>
-		{difficulty && <DifficultyBadge lang={lang} difficulty={difficulty} />}
+		<dt class="label">{t("info.difficulty")}</dt>
+		<dd>{difficulty && <DifficultyBadge lang={lang} difficulty={difficulty} />}</dd>
 	</div>
 
 	{
 		prerequisites && (
 			<div class="info-item">
-				<span class="label">{t("info.prerequisites")}</span>
-				<div class="prereq-tags">
-					{prerequisites.map((req) => (
-						<span class="tag">{pick(req, lang).trim()}</span>
-					))}
-				</div>
+				<dt class="label">{t("info.prerequisites")}</dt>
+				<dd>
+					<ul class="prereq-tags">
+						{prerequisites.map((req) => (
+							<li class="tag">{pick(req, lang).trim()}</li>
+						))}
+					</ul>
+				</dd>
 			</div>
 		)
 	}
-</div>
+</dl>
 
 <style>
 	.info-box {
@@ -44,6 +46,11 @@ const t = useTranslations(lang);
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
+	}
+
+	.info-box dd,
+	.info-box dt {
+		margin: 0;
 	}
 
 	.info-item {
@@ -61,12 +68,16 @@ const t = useTranslations(lang);
 	}
 
 	.prereq-tags {
+		list-style: none;
+		margin: 0;
+		padding: 0;
 		display: flex;
 		gap: 0.5rem;
 		flex-wrap: wrap;
 	}
 
 	.tag {
+		margin: 0;
 		background: #23262d;
 		color: #a1a1aa;
 		padding: 0.2rem 0.6rem;

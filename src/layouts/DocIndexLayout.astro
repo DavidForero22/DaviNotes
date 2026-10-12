@@ -84,7 +84,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 									<summary>
 										<div class="framework-summary-main">
 											<div class="framework-header">
-												<img src={framework.icon} alt={`Logo de ${framework.name}`} class="framework-icon" aria-hidden="true" />
+												<img src={framework.icon} alt="" class="framework-icon" />
 												<h3>{framework.name}</h3>
 											</div>
 											<p>{pick(framework.desc, lang)}</p>
@@ -142,7 +142,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 					class="install-btn"
 					title={t("index.installTitle", { lang: item.title })}
 				>
-					{t("index.installGuide")} <span>&rarr;</span>
+					{t("index.installGuide")} <span aria-hidden="true">&rarr;</span>
 				</a>
 			</div>
 		</section>

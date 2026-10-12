@@ -23,7 +23,7 @@ const t = useTranslations(lang);
 		<nav class="lesson-nav">
 			{previous && (
 				<a class="lesson-link prev" href={previous.href} title={t("doc.previousLessonTitle", { lesson: previous.title })}>
-					<span class="arrow">&larr;</span>
+					<span class="arrow" aria-hidden="true">&larr;</span>
 					<span class="text">
 						<span class="label">{t("doc.previousLesson")}</span>
 						<span class="lesson">{previous.title}</span>
@@ -37,7 +37,7 @@ const t = useTranslations(lang);
 						<span class="label">{t("doc.nextLesson")}</span>
 						<span class="lesson">{next.title}</span>
 					</span>
-					<span class="arrow">&rarr;</span>
+					<span class="arrow" aria-hidden="true">&rarr;</span>
 				</a>
 			) : (
 				discoverFrameworks && (
@@ -50,7 +50,7 @@ const t = useTranslations(lang);
 							<span class="label">{t("doc.discoverFrameworks")}</span>
 							<span class="lesson">{t("doc.discoverFrameworksCta", { lang: discoverFrameworks.languageName })}</span>
 						</span>
-						<span class="arrow">&rarr;</span>
+						<span class="arrow" aria-hidden="true">&rarr;</span>
 					</a>
 				)
 			)}
