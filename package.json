@@ -6,6 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check:third-party": "node scripts/check-third-party.mjs",
     "astro": "astro"
   },
   "dependencies": {

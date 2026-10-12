@@ -16,3 +16,9 @@ Under the following terms:
 
 Full license text:
 https://creativecommons.org/licenses/by-nc/4.0/
+
+## Exclusions
+
+This license covers only the text written by the author. Logos, trademarks and any
+other third-party material shown on the site belong to their respective owners and
+remain under their own terms. See [ASSETS.md](ASSETS.md) for the list of assets.

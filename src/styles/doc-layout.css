@@ -64,7 +64,9 @@
 }
 
 .doc-img img {
-    width: 70%;
+    width: 100%;
+    max-width: 864px;
+    height: auto;
 }
 
 /* =========================================

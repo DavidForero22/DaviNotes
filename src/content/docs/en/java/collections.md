@@ -275,9 +275,9 @@ Java offers many more data structures than the ones covered here. The image belo
 
 <figure class="doc-img">
 
-![Diagram of the Java Collections Framework hierarchy: Iterable, Collection, List, Queue, Set and Map with their main implementations. A text version follows below.](/images/java-collections.webp)
+![Diagram of the Java Collections Framework hierarchy, drawn left to right: Iterable, Collection, List, Queue, Set and Map with their main implementations. Interfaces are outlined pills and classes are filled rectangles. A text version follows below.](/images/java-collections.svg)
 
-<figcaption>Image credit: akcoding.com</figcaption>
+<figcaption>Hierarchy of the Java Collections Framework (own diagram).</figcaption>
 
 </figure>
 
@@ -287,7 +287,7 @@ Text version of the diagram (interfaces are marked as such; everything else is a
   - `List`: implemented by `ArrayList`, `LinkedList`, `Vector` and `Stack`.
   - `Queue`: implemented by `PriorityQueue`. Its sub-interface `Deque` is implemented by `ArrayDeque` and `LinkedList`.
   - `Set`: implemented by `HashSet` and `LinkedHashSet`. Its sub-interface `SortedSet` is implemented by `TreeSet`.
-- `Map` (interface) is separate from `Collection`: it is implemented by `HashTable`, `LinkedHashMap` and `HashMap`. Its sub-interface `SortedMap` is implemented by `TreeMap`.
+- `Map` (interface) is separate from `Collection`: it is implemented by `Hashtable`, `LinkedHashMap` and `HashMap`. Its sub-interface `SortedMap` is implemented by `TreeMap`.
 
 We have only explored the **most common** structures.
 
