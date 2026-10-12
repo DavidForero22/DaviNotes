@@ -20,7 +20,7 @@ const t = useTranslations(lang);
 
 {
 	(previous || next || discoverFrameworks) && (
-		<nav class="lesson-nav">
+		<nav class="lesson-nav" aria-label={t("doc.lessonNav")}>
 			{previous && (
 				<a class="lesson-link prev" href={previous.href} title={t("doc.previousLessonTitle", { lesson: previous.title })}>
 					<span class="arrow" aria-hidden="true">&larr;</span>

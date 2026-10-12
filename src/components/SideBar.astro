@@ -16,6 +16,17 @@ const sortedLanguages = getSortedCategories(languages);
 const homeHref = localizePath("/", lang);
 
 /**
+ * Value of `aria-current` for a link: "page" when it is the exact page being read,
+ * "true" when it is a parent section of it, and none otherwise.
+ */
+const currentState = (href: string) => {
+	if (!isActive(href)) return undefined;
+	const path = currentPath.replace(/\/$/, "") || "/";
+	const target = href.replace(/\/$/, "") || "/";
+	return path === target ? "page" : "true";
+};
+
+/**
  * Returns true if the href matches the current path or is a parent route.
  */
 const isActive = (href: string) => {
@@ -62,6 +73,7 @@ const isActive = (href: string) => {
 					href={homeHref}
 					title={t("nav.goHome")}
 					class={isActive(homeHref) ? "active" : ""}
+						aria-current={currentState(homeHref)}
 				>
 					<span class="icon" aria-hidden="true">🏠</span>
 					{t("nav.home")}
@@ -84,6 +96,7 @@ const isActive = (href: string) => {
 											class={
 												isActive(href) ? "active" : ""
 											}
+												aria-current={currentState(href)}
 											title={t("nav.goTo", {
 												lang: language.title,
 											})}
@@ -132,6 +145,8 @@ const isActive = (href: string) => {
 					? current === target
 					: current === target || current.startsWith(target + "/");
 			link.classList.toggle("active", active);
+			if (active) link.setAttribute("aria-current", current === target ? "page" : "true");
+			else link.removeAttribute("aria-current");
 		});
 	});
 </script>

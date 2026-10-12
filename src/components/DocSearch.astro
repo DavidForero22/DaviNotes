@@ -79,10 +79,13 @@ const indexJson = JSON.stringify(index).replace(/</g, "\\u003c");
 		</div>
 
 		<div class="search-dropdown">
-			<p class="search-status" aria-live="polite"></p>
+			<p class="search-status" aria-hidden="true"></p>
 			<ul id={`${inputId}-results`} class="search-results"></ul>
 		</div>
 	</div>
+
+	{/* Always-rendered live region: the visible dropdown is hidden while closed, which would swallow announcements */}
+	<p class="sr-only" role="status" data-search-announcer></p>
 
 	<script
 		is:inline
@@ -239,6 +242,11 @@ const indexJson = JSON.stringify(index).replace(/</g, "\\u003c");
 		const clear = root.querySelector<HTMLButtonElement>(".search-clear")!;
 		const status = root.querySelector<HTMLElement>(".search-status")!;
 		const list = root.querySelector<HTMLUListElement>(".search-results")!;
+		const announcer = root.querySelector<HTMLElement>("[data-search-announcer]")!;
+		// Mirrors every status message into the screen-reader-only live region (WCAG 4.1.3)
+		new MutationObserver(() => {
+			announcer.textContent = status.textContent;
+		}).observe(status, { childList: true, characterData: true, subtree: true });
 		const messages = JSON.parse(root.dataset.messages ?? "{}");
 		const sections: SearchSection[] = JSON.parse(
 			root.querySelector("[data-search-index]")?.textContent ?? "[]",
@@ -517,6 +525,18 @@ const indexJson = JSON.stringify(index).replace(/</g, "\\u003c");
 		padding: 0.75rem 1rem 0.25rem; /* Ajuste de espaciado interno */
 		font-size: 0.85rem;
 		color: #888;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
 	}
 
 	.search-status:empty {
