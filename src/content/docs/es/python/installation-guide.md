@@ -34,9 +34,9 @@ La forma más sencilla de instalar Python en Windows es con el instalador oficia
     Abre el archivo descargado.
   </li>
   <li>
-    <strong>IMPORTANTE:</strong> Antes de pulsar «Install Now», marca la casilla que dice:
+    <strong>IMPORTANTE:</strong> Antes de pulsar «<span lang="en">Install Now</span>», marca la casilla que dice:
     <blockquote>
-      <strong>Add python.exe to PATH</strong>
+      <strong><span lang="en">Add python.exe to PATH</span></strong>
     </blockquote>
     <em>El PATH es la lista de carpetas en las que Windows busca programas. Si te saltas este paso, la terminal no encontrará Python.</em>
   </li>

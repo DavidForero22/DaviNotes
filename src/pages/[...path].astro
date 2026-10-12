@@ -177,7 +177,14 @@ const Content = props.kind === "doc" ? (await render(props.entry)).Content : nul
 	props.kind === "doc" && Content && (
 		<DocInfoLayout title={props.entry.data.title} lang={props.lang}>
 			{props.untranslated && <p class="untranslated-notice">{t("doc.untranslated")}</p>}
-			<Content />
+			{/* A guide that falls back to English inside a translated page is marked as such (WCAG 3.1.2) */}
+			{props.untranslated ? (
+				<div lang={defaultLang}>
+					<Content />
+				</div>
+			) : (
+				<Content />
+			)}
 			<LessonNav
 				lang={props.lang}
 				previous={props.previous}

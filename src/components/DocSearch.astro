@@ -26,6 +26,7 @@ const messages = {
 	resultMany: t("search.resultMany"),
 	showing: t("search.showing"),
 	noResults: t("search.noResults"),
+	minChars: t("search.minChars"),
 };
 
 /** "<" is escaped so the text of the guides can never close the <script> tag early. */
@@ -266,6 +267,14 @@ const indexJson = JSON.stringify(index).replace(/</g, "\\u003c");
 			];
 
 			// Lógica para cerrar el desplegable y activar la animación de salida
+			if (query.length === 1) {
+				// Tell the visitor why nothing is shown yet instead of staying silent
+				list.innerHTML = "";
+				status.textContent = messages.minChars;
+				root.classList.add("is-open");
+				return;
+			}
+
 			if (query.length < 2 || terms.length === 0) {
 				root.classList.remove("is-open");
 				// No limpiamos el innerHTML aquí para que la animación de salida tenga contenido que mostrar

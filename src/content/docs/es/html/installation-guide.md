@@ -103,6 +103,6 @@ Si instalaste la extensión Live Server en Visual Studio Code:
 
 1. Haz clic derecho en `index.html` en la lista de archivos.
 
-2. Selecciona **«Open with Live Server»**.
+2. Selecciona **«<span lang="en">Open with Live Server</span>»**.
 
 3. El navegador abrirá la página y la actualizará automáticamente cada vez que guardes.

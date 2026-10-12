@@ -39,7 +39,7 @@ Varios pasos usan la **terminal** (también llamada *línea de comandos*, *Símb
     Ejecuta el archivo <code>.msi</code> o <code>.exe</code> descargado y sigue las instrucciones en pantalla.
   </li>
   <li>
-    <strong>Importante:</strong> si el instalador ofrece las opciones <strong>«Add to PATH»</strong> o <strong>«Set JAVA_HOME variable»</strong>, actívalas. El PATH es la lista de carpetas en las que el ordenador busca programas, y es lo que te permite escribir <code>java</code> en cualquier terminal.
+    <strong>Importante:</strong> si el instalador ofrece las opciones <strong>«<span lang="en">Add to PATH</span>»</strong> o <strong>«<span lang="en">Set JAVA_HOME variable</span>»</strong>, actívalas. El PATH es la lista de carpetas en las que el ordenador busca programas, y es lo que te permite escribir <code>java</code> en cualquier terminal.
   </li>
 </ol>
 
