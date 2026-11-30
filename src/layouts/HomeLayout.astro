@@ -10,9 +10,11 @@ interface Props {
 	noindex?: boolean;
 	jsonLd?: Record<string, unknown>[];
 	lang: Lang;
+	/** Leaves out the dotted background and the <main> wrapper: the page brings its own landmarks. */
+	plain?: boolean;
 }
 
-const { title, description, lang, noindex = false, jsonLd = [] } = Astro.props;
+const { title, description, lang, noindex = false, jsonLd = [], plain = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -26,9 +28,17 @@ const { title, description, lang, noindex = false, jsonLd = [] } = Astro.props;
 		<ClientRouter />
 	</head>
 	<body>
-		<div class="background-grid"></div>
-		<main>
-			<slot />
-		</main>
+		{
+			plain ? (
+				<slot />
+			) : (
+				<>
+					<div class="background-grid" />
+					<main>
+						<slot />
+					</main>
+				</>
+			)
+		}
 	</body>
 </html>

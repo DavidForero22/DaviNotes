@@ -30,15 +30,15 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 ### 1. Texto con degradado
 
-- **Dónde:** "Notes" en el logotipo (portada y menú lateral) y el "0" del 404. Estilo en [global.css](../src/styles/global.css) (`.text-gradient`).
+- **Dónde:** "Notes" en el logotipo (portada y menú lateral) y el "0" del 404.
 - **Por qué parece genérico:** es un efecto decorativo muy repetido en webs generadas con IA.
-- **Solución:** pendiente.
+- **Solución (hecho):** "Davi" va en blanco y "Notes" en morado liso (`.brand-mark` en [global.css](../src/styles/global.css)).
 
 ### 2. Página 404 con terminal falsa
 
-- **Dónde:** [404.astro](../src/pages/404.astro).
+- **Dónde:** [404.astro](../src/pages/404.astro) y [NotFound.astro](../src/components/NotFound.astro).
 - **Por qué parece genérico:** acumula varios clichés a la vez (ventana con tres puntos, resplandor en el número, degradado y botón en forma de píldora). Además no se parece al resto del sitio.
-- **Solución:** pendiente.
+- **Solución (hecho):** header del sitio, el icono del cuaderno, un mensaje, el buscador y un enlace al inicio.
 
 ### 3. Tarjetas para todo
 
@@ -54,7 +54,7 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 ### 5. Rejilla de puntos de fondo
 
-- **Dónde:** portada y 404 (`.background-grid` en [global.css](../src/styles/global.css)).
+- **Dónde:** portada (`.background-grid` en [global.css](../src/styles/global.css)).
 - **Por qué parece genérico:** adorno de plantilla que no aporta nada al contenido.
 - **Solución:** pendiente.
 

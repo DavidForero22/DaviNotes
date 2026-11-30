@@ -1,0 +1,98 @@
+---
+import Footer from "./Footer.astro";
+import HelpModal from "./HelpModal.astro";
+import LanguagePicker from "./LanguagePicker.astro";
+import SiteSearch from "./SiteSearch.astro";
+import type { Lang } from "../i18n/ui";
+import { localizePath, useTranslations } from "../i18n/utils";
+
+/** The whole "page not found" screen in one language: header, message, search and footer. */
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const homeHref = localizePath("/", lang);
+---
+
+<div class="layout-container no-sidebar">
+	<div class="content-area">
+		<header class="top-bar">
+			<div class="top-bar-main">
+				<a class="brand" href={homeHref} title={t("nav.goHome")}>
+					Davi<span class="brand-mark">Notes</span>
+				</a>
+
+				<div class="top-bar-end">
+					<HelpModal lang={lang} />
+					{/* There is no translation of a missing page: the languages lead to their home */}
+					<LanguagePicker lang={lang} path="/" />
+				</div>
+			</div>
+		</header>
+
+		<main class="page-content not-found">
+			<img src="/icon-192.png" alt="" width="112" height="112" class="notebook" />
+			<h1>{t("404.heading")}</h1>
+			<p class="not-found-text">{t("404.description")}</p>
+
+			<div class="not-found-search">
+				<SiteSearch lang={lang} variant="page" />
+			</div>
+
+			<a href={homeHref} class="home-link">{t("404.home")}</a>
+		</main>
+
+		<Footer lang={lang} />
+	</div>
+</div>
+
+<style>
+	/* The page is short: the footer stays at the bottom of the screen */
+	.content-area {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.not-found {
+		flex: 1;
+		width: 100%;
+		margin-block: 0;
+		min-height: 0;
+		text-align: center;
+	}
+
+	/* Slightly tilted, like a notebook left on the desk */
+	.notebook {
+		transform: rotate(-6deg);
+	}
+
+	h1 {
+		margin: 1rem 0 0.5rem;
+		font-size: clamp(1.75rem, 5vw, 2.25rem);
+		line-height: 1.2;
+		text-wrap: balance;
+	}
+
+	.not-found-text {
+		max-width: 46ch;
+		margin: 0 auto;
+	}
+
+	.not-found-search {
+		max-width: 30rem;
+		margin: 1.75rem auto 1rem;
+		text-align: left;
+	}
+
+	.home-link {
+		color: #c4b5fd;
+		font-weight: 600;
+		text-underline-offset: 0.2em;
+	}
+
+	.home-link:hover {
+		color: white;
+	}
+</style>

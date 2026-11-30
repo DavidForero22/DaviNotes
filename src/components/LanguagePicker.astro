@@ -4,9 +4,11 @@ import { langs, localizePath, normalizePath, useTranslations } from "../i18n/uti
 
 interface Props {
 	lang: Lang;
+	/** Page the options lead to, when it is not the one being read. */
+	path?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, path = normalizePath(Astro.url.pathname) } = Astro.props;
 const t = useTranslations(lang);
 
 /**
@@ -17,7 +19,7 @@ const options = langs.map((code) => ({
 	code,
 	label: locales[code].label,
 	short: locales[code].short,
-	href: localizePath(normalizePath(Astro.url.pathname), code),
+	href: localizePath(path, code),
 }));
 ---
 

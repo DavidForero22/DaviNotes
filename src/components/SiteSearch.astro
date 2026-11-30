@@ -18,7 +18,8 @@ const { lang, variant = "header" } = Astro.props;
 const t = useTranslations(lang);
 
 /** The full list of languages and tools lives at the end of the home page. */
-const allHref = `${variant === "page" ? "" : localizePath("/", lang)}#technologies`;
+const homeHref = localizePath("/", lang);
+const allHref = `${normalizePath(Astro.url.pathname) === homeHref ? "" : homeHref}#technologies`;
 
 /** Slug of the language being read ("php" in /es/php/fundamentals): its results go first. */
 const current = stripLang(normalizePath(Astro.url.pathname)).split("/")[1] ?? "";
@@ -513,6 +514,10 @@ const messages = {
 	.search-clear:hover {
 		color: white;
 		background: rgba(255, 255, 255, 0.05);
+	}
+
+	.site-search.is-page {
+		margin-left: 0;
 	}
 
 	.is-page input {

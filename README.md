@@ -126,7 +126,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `DocInfoLayout.astro:` The main wrapper for documentation content. It includes the `ClientRouter` (for View Transitions), the header (logo, `SiteSearch`, help, `LanguagePicker` and, below them, the `Breadcrumbs`) and, in guides, the `SideBar`. Language landing pages have no sidebar.
 
-- `SideBar.astro:` The menu of a guide. It only lists the lessons of the current language or framework, in order, with the index of the page (built from its headings) under the lesson being read.
+- `SideBar.astro:` The menu of a guide. It only lists the lessons of the current language or framework, in order, with the index of the page (built from its headings) under the lesson being read. The index highlights the section on screen while scrolling.
 
 - `LanguagePicker.astro:` Links to the current page in every available language. It is shown on the home page and in the header of every other page.
 
@@ -135,6 +135,8 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 - `DiscoverFrameworks.astro:` Shown instead of the "next lesson" button at the bottom of a language's very last guide, when that language has at least one framework. Links back to the "Frameworks" section of the language's landing page.
 
 - `HelpModal.astro:` A native HTML `<dialog>` component that acts as a quick-reference guide for beginners. It features custom entry/exit animations, backdrop click-to-close behavior, and full multi-language support.
+
+- `NotFound.astro:` The "page not found" screen: header, notebook icon, search and a link home. `pages/404.astro` renders it once per locale and shows the one matching the missing URL.
 
 ### 2. Core Data Model
 
