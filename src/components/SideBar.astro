@@ -87,6 +87,77 @@ const homeHref = localizePath("/", lang);
 	</nav>
 </aside>
 
+<script>
+	/**
+	 * Marks in the page index the section being read: the last heading that has gone past the
+	 * header while scrolling. The listeners of the previous page are removed after every navigation.
+	 */
+	let controller: AbortController | null = null;
+
+	document.addEventListener("astro:page-load", () => {
+		controller?.abort();
+		controller = new AbortController();
+		const { signal } = controller;
+
+		const sidebar = document.querySelector<HTMLElement>(".sidebar");
+		const entries = [...(sidebar?.querySelectorAll<HTMLAnchorElement>(".toc a") ?? [])].flatMap((link) => {
+			const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+			return heading ? [{ link, heading }] : [];
+		});
+		if (!sidebar || !entries.length) return;
+
+		let current: HTMLAnchorElement | undefined;
+		let frame = 0;
+
+		function findCurrent() {
+			// Anchor links leave their heading exactly at the scroll padding, so the limit is just below it
+			const limit = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 8 || 120;
+			const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+
+			if (atBottom) {
+				// The last sections may be too short to reach the top: trust the one the visitor chose
+				const chosen = entries.find(
+					({ link, heading }) => link.hash === location.hash && heading.getBoundingClientRect().top >= 0,
+				);
+				return (chosen ?? entries[entries.length - 1]).link;
+			}
+
+			return entries.filter(({ heading }) => heading.getBoundingClientRect().top <= limit).pop()?.link;
+		}
+
+		/** Long indexes scroll inside the sidebar: keeps the active entry in view without moving the page. */
+		function reveal(link: HTMLAnchorElement) {
+			const box = sidebar!.getBoundingClientRect();
+			const rect = link.getBoundingClientRect();
+			if (rect.top < box.top) sidebar!.scrollTop -= box.top - rect.top + rect.height;
+			else if (rect.bottom > box.bottom) sidebar!.scrollTop += rect.bottom - box.bottom + rect.height;
+		}
+
+		function update() {
+			frame = 0;
+			const next = findCurrent();
+			if (next === current) return;
+
+			current?.removeAttribute("aria-current");
+			next?.setAttribute("aria-current", "location");
+			if (next) reveal(next);
+			current = next;
+		}
+
+		const schedule = () => {
+			frame ||= requestAnimationFrame(update);
+		};
+
+		window.addEventListener("scroll", schedule, { passive: true, signal });
+		window.addEventListener("resize", schedule, { signal });
+		// Choosing a section that is already in place changes the address without scrolling
+		sidebar.addEventListener("click", schedule, { signal });
+		signal.addEventListener("abort", () => cancelAnimationFrame(frame));
+
+		update();
+	});
+</script>
+
 <style>
 	/* =========================================
      Base Sidebar Layout (Desktop)
@@ -194,6 +265,12 @@ const homeHref = localizePath("/", lang);
 
 	.nav-div .toc a.subsection {
 		padding-left: 1.25rem;
+	}
+
+	/* The section being read, set by the script while scrolling */
+	.nav-div .toc a[aria-current="location"] {
+		background: rgba(136, 58, 234, 0.15);
+		color: #c4b5fd;
 	}
 
 	/* =========================================
