@@ -13,17 +13,17 @@
 
 ---
 
-## 📚 Table of Contents
-- [📝 Description](#-description "Learn more about the game's concept and purpose")
-- [⚙️ Installation](#️-installation "Instructions to install and run the project locally")
-- [🕹️ How to Use](#%EF%B8%8F-how-to-use "Step-by-step guide on how to use the website")
-- [🔧 Architecture](#-architecture "Understand the structure and logic behind the proyect")
-- [🧠 Technologies](#-technologies "See which technologies were used to build the project")
+## Table of Contents
+- [Description](#description "Learn more about the game's concept and purpose")
+- [Installation](#installation "Instructions to install and run the project locally")
+- [How to Use](#how-to-use "Step-by-step guide on how to use the website")
+- [Architecture](#architecture "Understand the structure and logic behind the proyect")
+- [Technologies](#technologies "See which technologies were used to build the project")
 
 ---
 
 
-## 📝 Description
+## Description
 
 Originally conceived as an academic assignment, **DaviNotes** evolved into a comprehensive personal knowledge base. It functions as a structured documentation hub for the technologies and programming languages I have worked with.
 
@@ -31,7 +31,7 @@ The main objective is to guide the user through different technologies in a basi
 
 ---
 
-## ⚙️ Installation
+## Installation
 
 To run this project locally, you will need **Node.js** installed. This project uses the standard Astro setup.
 
@@ -58,7 +58,7 @@ Open your browser and navigate to `http://localhost:4321`.
 
 ---
 
-## 🕹️ How to Use
+## How to Use
 
 Navigating through DaviNotes is intuitive and designed for quick access to information:
 
@@ -86,7 +86,7 @@ Navigating through DaviNotes is intuitive and designed for quick access to infor
 
 ---
 
-## 🔧 Architecture
+## Architecture
 
 ### 1. Proyect Structure
 The project is built with **Astro**. The guides are Markdown files stored in a **content collection**, and a single dynamic route generates every page of the site in every supported language (English and Spanish).
@@ -144,7 +144,7 @@ The heart of the application is located at `data/languages.ts`. This file acts a
 
 - **Routing:** Maps each technology and concept to its URL and Markdown file (e.g., `java` + `basic-syntax` → `/java/basic-syntax`).
 
-- **Theming:** Defines specific colors (`#f89820`) and icons (`☕`) for each technology.
+- **Theming:** Defines specific colors (`#f89820`) and icons for each technology.
 
 - **Metadata:** Stores difficulty levels and prerequisites.
 
@@ -224,7 +224,7 @@ The site is available in English (default, no URL prefix) and Spanish (`/es/`).
 
 ---
 
-## 🧠 Technologies
+## Technologies
 
 This project is built with modern web standards, focusing on performance and type safety.
 
