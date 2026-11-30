@@ -10,21 +10,6 @@ Antes de los Hooks, estas capacidades solo existían en los *componentes de clas
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. ¿Qué son los Hooks?](#1-qué-son-los-hooks "Los superpoderes de los componentes de función")
-- [2. useState](#2-usestate "Gestionar el estado local de un componente")
-- [3. useEffect](#3-useeffect "Efectos secundarios como cargar datos o suscripciones")
-- [4. useMemo](#4-usememo "Guardar resultados de cálculos costosos")
-- [5. useCallback](#5-usecallback "Recordar funciones para evitar renderizados innecesarios")
-- [6. Reglas de los Hooks](#6-reglas-de-los-hooks "Reglas obligatorias para usar Hooks")
-
-</div>
-
----
-
 ## 1. ¿Qué son los Hooks?
 
 Un componente de React es una función que se ejecuta cada vez que hay que dibujarlo en pantalla (cada ejecución se llama **renderizado** o *render*). Las variables normales de una función se pierden al terminar, así que un componente no tiene memoria propia. Los Hooks lo resuelven: conectan la función con funcionalidades que gestiona React, como el estado (memoria), los efectos secundarios o los datos compartidos.

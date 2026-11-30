@@ -22,14 +22,14 @@ html {
 	color: var(--text-color);
 	scroll-behavior: smooth;
 	/* Keeps focused elements and anchor targets clear of the sticky top bar and the scroll-to-top button (WCAG 2.4.11) */
-	scroll-padding-top: 5rem;
+	scroll-padding-top: 7rem;
 	scroll-padding-bottom: 4rem;
 }
 
 @media (max-width: 846px) {
-	/* The top bar wraps into several rows on small screens */
+	/* The breadcrumbs of the top bar can wrap into a second line on small screens */
 	html {
-		scroll-padding-top: 9rem;
+		scroll-padding-top: 7.5rem;
 	}
 }
 
@@ -90,15 +90,12 @@ main {
 }
 
 /*
- * Language picker of the home page. It is fixed to the top-right corner with the
- * same spacing as the top bar of the documentation pages, and it stays out of the
- * normal flow so the rest of the home page keeps its original position.
+ * Language picker of the home page, with the same spacing as the top bar of the documentation
+ * pages. It takes its own row, so it never covers the title on small screens.
  */
 .home-top-bar {
-	position: fixed;
-	top: 0;
-	right: 0;
-	z-index: 10;
+	display: flex;
+	justify-content: flex-end;
 	padding: 1rem 3rem;
 }
 
@@ -180,7 +177,7 @@ p, li {
     gap: 1.5rem;
     padding: 0;
 }
-.link-card-grid h2 {
+.link-card-grid h4 {
 	margin: 0;
 	display: flex;
 	justify-content: space-between;

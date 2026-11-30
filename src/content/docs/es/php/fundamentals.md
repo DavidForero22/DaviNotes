@@ -10,25 +10,6 @@ Es justo lo contrario que **JavaScript** en el navegador, que se envía al dispo
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Sintaxis básica](#1-sintaxis-básica "Introducción a la sintaxis de PHP")
-    - [1.1. Insertar PHP en HTML](#11-insertar-php-en-html "Cómo incluir código PHP dentro de un documento HTML")
-- [2. Variables y constantes](#2-variables-y-constantes "Definir y usar variables y constantes en PHP")
-    - [2.1. Reglas de las variables](#21-reglas-de-las-variables "Normas para nombrar y usar variables")
-    - [2.2. Constantes](#22-constantes "Cómo crear y usar constantes")
-- [3. Tipos de datos](#3-tipos-de-datos "Los tipos de datos de PHP")
-- [4. Operadores](#4-operadores "Operadores aritméticos, de comparación y lógicos")
-- [5. Estructuras de control](#5-estructuras-de-control "Controlar el flujo con condiciones y bucles")
-    - [5.1. Condicionales](#51-condicionales "Uso de if, elseif y else")
-    - [5.2. Bucles](#52-bucles "Repetir código con bucles")
-
-</div>
-
----
-
 ## 1. Sintaxis básica
 
 Un archivo PHP (terminado en `.php`) suele mezclar HTML normal con fragmentos de código PHP. El código PHP va entre las etiquetas `<?php` y `?>`: todo lo que hay dentro se ejecuta en el servidor, y todo lo que hay fuera se envía al navegador tal cual.

@@ -8,20 +8,6 @@ El último paso es preparar una aplicación para el mundo real: exponerla como u
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [3.1. Desarrollo de APIs RESTful](#31-desarrollo-de-apis-restful "Rutas API y API Resources")
-- [3.2. Autenticación moderna](#32-autenticación-moderna "Tokens, SPAs y login social")
-- [3.3. Eventos y WebSockets](#33-eventos-y-websockets "Aplicaciones en tiempo real")
-- [3.4. Trabajos en segundo plano y tareas programadas](#34-trabajos-en-segundo-plano-y-tareas-programadas "Queues, Jobs y el planificador de tareas")
-- [3.5. Despliegue y optimización de caché](#35-despliegue-y-optimización-de-caché "Preparar una aplicación para producción")
-
-</div>
-
----
-
 ## 3.1. Desarrollo de APIs RESTful
 
 Las rutas pensadas para una API (en lugar de un navegador que renderiza HTML) viven en `routes/api.php`, con el prefijo `/api` automático y sin el estado basado en sesiones/cookies, ya que se espera que los clientes de una API no tengan estado.

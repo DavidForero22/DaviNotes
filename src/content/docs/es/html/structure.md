@@ -10,19 +10,6 @@ Piensa en una página web como un documento organizado igual que un árbol genea
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Etiquetas y elementos](#1-etiquetas-y-elementos "Diferencia entre etiquetas de apertura, de cierre y elementos")
-- [2. Atributos](#2-atributos "Añadir información extra a los elementos")
-- [3. Anidamiento](#3-anidamiento "Relaciones padre-hijo entre elementos")
-- [4. El esqueleto básico](#4-el-esqueleto-básico "La estructura obligatoria de todo documento HTML5")
-
-</div>
-
----
-
 ## 1. Etiquetas y elementos
 
 HTML se escribe con **etiquetas**. Una etiqueta es una palabra clave entre los símbolos `<` y `>`, como `<p>` (de *paragraph*, «párrafo»). La mayoría van en pareja: una **etiqueta de apertura**, que marca dónde empieza algo, y una **etiqueta de cierre** (con una barra `/`), que marca dónde termina.

@@ -8,20 +8,6 @@ Llevar MongoDB de un proyecto en tu propio ordenador a una base de datos de la q
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [3.1. Transacciones multi-documento](#31-transacciones-multi-documento "Agrupar varios cambios en una unidad segura")
-- [3.2. Replica Sets y Sharding](#32-replica-sets-y-sharding "Alta disponibilidad y escalabilidad horizontal")
-- [3.3. Seguridad: Autenticación, RBAC y cifrado](#33-seguridad-autenticación-rbac-y-cifrado "Controlar quién puede acceder a qué")
-- [3.4. Despliegue en la nube con MongoDB Atlas](#34-despliegue-en-la-nube-con-mongodb-atlas "Hosting gestionado y copias de seguridad")
-- [3.5. Integración con Node.js](#35-integración-con-nodejs "El driver oficial de Node.js y el ODM Mongoose")
-
-</div>
-
----
-
 ## 3.1. Transacciones multi-documento
 
 Como MongoDB se usa a menudo con documentos embebidos (sección 1.5), un único `updateOne` sobre un documento ya es **atómico** por defecto: o tiene éxito por completo, o falla por completo, sin estados intermedios, incluso sin hacer nada extra. Pero algunas operaciones todavía necesitan cambiar **varios documentos separados** juntos como una unidad de todo-o-nada, de la misma forma que una transferencia bancaria necesita que dos cuentas se actualicen juntas (ver la sección 2.3 de la guía de MySQL para la misma idea en SQL).

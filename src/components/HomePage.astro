@@ -2,12 +2,13 @@
 import HomeLayout from "../layouts/HomeLayout.astro";
 import LanguageCard from "./LanguageCard.astro";
 import LanguagePicker from "./LanguagePicker.astro";
+import DifficultyBadge from "./DifficultyBadge.astro";
+import SiteSearch from "./SiteSearch.astro";
 import "../styles/global.css";
-import { languages } from "../data/languages";
-import type { Lang } from "../i18n/ui";
+import { languages, type DifficultyLevel } from "../data/languages";
+import type { Lang, UIKey } from "../i18n/ui";
 import { pick, useTranslations } from "../i18n/utils";
-import { getSortedCategories, languageHref } from "../utils/utils";
-import HelpModal from "./HelpModal.astro";
+import { getAllLanguageItems, getSortedCategories, languageHref } from "../utils/utils";
 
 interface Props {
 	lang: Lang;
@@ -16,6 +17,34 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const sortedLanguages = getSortedCategories(languages);
+
+/** How the notes are organized, in the order a visitor meets each part. */
+const organization: { title: UIKey; text: UIKey }[] = [
+	{ title: "home.indexTitle", text: "home.indexText" },
+	{ title: "home.pathTitle", text: "home.pathText" },
+	{ title: "home.lessonTitle", text: "home.lessonText" },
+	{ title: "home.findTitle", text: "home.findText" },
+];
+
+const levels: { level: DifficultyLevel; text: UIKey }[] = [
+	{ level: "Fundamental", text: "help.diff.fund" },
+	{ level: "Beginner", text: "help.diff.beg" },
+	{ level: "Elementary", text: "help.diff.elem" },
+	{ level: "Intermediate", text: "help.diff.int" },
+	{ level: "Advanced", text: "help.diff.adv" },
+];
+
+/** Suggested first steps for somebody who has never programmed. */
+const startingPoints = (
+	[
+		["html", "home.startHtml"],
+		["python", "home.startPython"],
+		["astro", "home.startAstro"],
+	] as const
+).flatMap(([slug, text]) => {
+	const item = getAllLanguageItems(languages).find((language) => language.slug === slug);
+	return item ? [{ item, text }] : [];
+});
 
 /** The home page describes the site as a whole (WebSite structured data). */
 const jsonLd = [
@@ -32,37 +61,185 @@ const jsonLd = [
 ---
 
 <HomeLayout title="DaviNotes" description={t("home.description")} lang={lang} jsonLd={jsonLd}>
-	<div
-		class="home-top-bar"
-		style="display: flex; gap: 0.75rem; align-items: center;"
-	>
-		<HelpModal lang={lang} />
+	<div class="home-top-bar">
 		<LanguagePicker lang={lang} />
 	</div>
 
-	<header class="hero">
+	<header class="hero home-column">
 		<h1>Davi<span class="text-gradient">Notes</span></h1>
 		<p class="subtitle">{t("home.subtitle")}</p>
+		<p class="home-intro">{t("home.intro")}</p>
+
+		<div class="home-search">
+			<p class="home-search-title">{t("home.searchTitle")}</p>
+			<SiteSearch lang={lang} variant="page" />
+			<a class="home-link" href="#technologies">{t("search.all")}</a>
+		</div>
 	</header>
 
-	{
-		sortedLanguages.map((section) => (
-			<section class="tech-section">
-				<h2 class="section-title">{pick(section.category, lang)}</h2>
-				<hr />
+	<section class="home-column" aria-labelledby="organization-title">
+		<h2 class="section-title" id="organization-title">{t("home.organizationTitle")}</h2>
+		<hr />
+		<ul class="home-list">
+			{organization.map(({ title, text }) => (
+				<li>
+					<strong>{t(title)}</strong> {t(text)}
+				</li>
+			))}
+		</ul>
+	</section>
 
-				<div class="link-card-grid">
-					{section.items.map((item) => (
-						<LanguageCard
-							href={languageHref(item, lang)}
-							title={item.title}
-							description={pick(item.desc, lang)}
-							color={item.color}
-							icon={item.icon}
-						/>
-					))}
+	<section class="home-column" aria-labelledby="levels-title">
+		<h2 class="section-title" id="levels-title">{t("home.levelsTitle")}</h2>
+		<hr />
+		<dl class="level-list">
+			{levels.map(({ level, text }) => (
+				<div>
+					<dt>
+						<DifficultyBadge lang={lang} difficulty={level} />
+					</dt>
+					<dd>{t(text)}</dd>
 				</div>
-			</section>
-		))
-	}
+			))}
+		</dl>
+	</section>
+
+	<section class="home-column" aria-labelledby="start-title">
+		<h2 class="section-title" id="start-title">{t("home.startTitle")}</h2>
+		<hr />
+		<p>{t("home.startText")}</p>
+		<ul class="home-list">
+			{startingPoints.map(({ item, text }) => (
+				<li>
+					<a class="home-link" href={languageHref(item, lang)}>{item.title}</a> {t(text)}
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section class="home-column all-technologies" id="technologies" aria-labelledby="technologies-title">
+		<h2 class="all-title" id="technologies-title">{t("home.allTitle")}</h2>
+
+		{
+			sortedLanguages.map((section) => (
+				<div class="tech-section">
+					<h3 class="section-title">{pick(section.category, lang)}</h3>
+					<hr />
+
+					<div class="link-card-grid">
+						{section.items.map((item) => (
+							<LanguageCard
+								href={languageHref(item, lang)}
+								title={item.title}
+								description={pick(item.desc, lang)}
+								color={item.color}
+								icon={item.icon}
+							/>
+						))}
+					</div>
+				</div>
+			))
+		}
+	</section>
 </HomeLayout>
+
+<style>
+	.home-column {
+		width: min(52rem, calc(100% - 2.5rem));
+		margin-inline: auto;
+	}
+
+	section.home-column {
+		margin-bottom: 2.5rem;
+	}
+
+	.home-column p,
+	.home-column li,
+	.home-column dd {
+		line-height: 1.6;
+	}
+
+	.home-intro {
+		max-width: 55ch;
+		margin: 1rem auto 0;
+	}
+
+	.home-search {
+		max-width: 34rem;
+		margin: 2.5rem auto 0;
+	}
+
+	.home-search-title {
+		margin: 0 0 0.75rem;
+		color: white;
+		font-size: 1.1rem;
+		font-weight: 600;
+	}
+
+	/* The results drop over the page, aligned to the left like any list */
+	.home-search :global(.site-search) {
+		margin-bottom: 0.75rem;
+		text-align: left;
+	}
+
+	.home-link {
+		color: #c4b5fd;
+		font-weight: 600;
+		text-underline-offset: 0.2em;
+	}
+
+	.home-link:hover {
+		color: white;
+	}
+
+	.home-list {
+		max-width: 68ch;
+		padding-left: 1.25rem;
+	}
+
+	.home-list li + li {
+		margin-top: 0.75rem;
+	}
+
+	.home-list strong {
+		color: white;
+	}
+
+	.level-list {
+		margin: 0;
+	}
+
+	.level-list div {
+		display: grid;
+		grid-template-columns: 11rem 1fr;
+		align-items: baseline;
+		gap: 0.25rem 1rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.level-list dd {
+		margin: 0;
+		color: #a1a1aa;
+	}
+
+	@media (max-width: 600px) {
+		.level-list div {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	.all-technologies {
+		margin-top: 4rem;
+	}
+
+	.all-title {
+		color: white;
+		text-align: center;
+		font-size: 2rem;
+	}
+
+	/* The list already sits inside the page column */
+	.all-technologies .tech-section {
+		width: 100%;
+	}
+</style>

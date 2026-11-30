@@ -8,20 +8,6 @@ Before building anything with Node.js, it helps to understand what it actually i
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1.1. Introduction to Node.js and the V8 Engine](#11-introduction-to-nodejs-and-the-v8-engine "What Node.js is and how it runs JavaScript")
-- [1.2. Installation & Environment Setup](#12-installation--environment-setup "npm and nvm, beyond the initial install")
-- [1.3. Architecture: Event Loop & Async Model](#13-architecture-event-loop--async-model "Non-blocking I/O explained")
-- [1.4. Essential Core Modules](#14-essential-core-modules "fs, path, os and events")
-- [1.5. Package Management](#15-package-management "package.json and dependencies")
-
-</div>
-
----
-
 ## 1.1. Introduction to Node.js and the V8 Engine
 
 **Node.js** is not a language and not a framework: it is a **runtime environment** that lets you execute JavaScript code outside a web browser. Before Node.js existed (2009), JavaScript could only run inside browsers, which meant it could not be used to build servers, command-line tools, or scripts that touch the file system.

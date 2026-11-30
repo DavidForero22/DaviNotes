@@ -8,19 +8,6 @@ Before collaborating with anyone else, it is worth understanding how Git thinks 
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1.1. Core Concepts](#11-core-concepts "What is a distributed VCS and the 3 states of Git")
-- [1.2. Initial Configuration](#12-initial-configuration "Set your identity for every commit")
-- [1.3. Creating & Initializing Projects](#13-creating--initializing-projects "git init and git clone")
-- [1.4. The Daily Work Cycle](#14-the-daily-work-cycle "status, add, commit and log")
-
-</div>
-
----
-
 ## 1.1. Core Concepts
 
 ### What is a distributed version control system?

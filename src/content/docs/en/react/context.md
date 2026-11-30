@@ -10,20 +10,6 @@ In React, data normally travels from parent to child through props. That works w
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. The Problem: Prop Drilling](#1-the-problem-prop-drilling "Why do we need Context?")
-- [2. How it Works](#2-how-it-works "The three main steps of Context")
-- [3. Creating Context](#3-creating-context "Initializing the Context object")
-- [4. Providing Context](#4-providing-context "Wrapping the component tree")
-- [5. Consuming Context](#5-consuming-context "Accessing data with useContext")
-
-</div>
-
----
-
 ## 1. The Problem: Prop Drilling
 
 **Prop drilling** happens when you need to send data from a component at the top of the application to one buried deep inside. The data has to be passed as a prop through every component in between, even though those components **do not use it** themselves.

@@ -1,27 +1,10 @@
 import { getCollection } from "astro:content";
-import { INSTALLATION_GUIDE_SLUG, type LanguageItem } from "../data/languages";
+import { INSTALLATION_GUIDE_SLUG, languages } from "../data/languages";
 import { frameworks } from "../data/frameworks";
 import { defaultLang, type Lang } from "../i18n/ui";
 import { pick, useTranslations } from "../i18n/utils";
-import { CELL_SEPARATOR } from "./search-shared";
-import { getFrameworksForLanguage, languageHref } from "./utils";
-
-/**
- * A searchable part of a guide: the text under one heading, until the next heading.
- */
-export interface SearchSection {
-	/** Title of the guide the section belongs to, e.g. "PHP Fundamentals". */
-	page: string;
-	/** URL of the guide, already localized. */
-	href: string;
-	/** Heading of the section, e.g. "2. Variables and Constants". */
-	heading: string;
-	/** Id of the heading, used to link directly to the section. */
-	slug: string;
-	/** Paragraphs, list items and table rows of the section as plain text (code blocks excluded). */
-	blocks: string[];
-}
-
+import { CELL_SEPARATOR, type SearchIndex } from "./search-shared";
+import { getAllLanguageItems, getFrameworksForLanguage, languageHref } from "./utils";
 
 const NAMED_ENTITIES: Record<string, string> = {
 	amp: "&",
@@ -66,66 +49,85 @@ function toBlocks(html: string): string[] {
  * Splits the rendered HTML of a guide into sections, one per heading.
  * The rendered HTML is used (instead of the Markdown source) so the indexed text is exactly
  * what the visitor reads, including typographic quotes, and the ids match the real headings.
- * Code blocks and the table of contents are skipped because they only add noise to the results.
+ * Code blocks are skipped because they only add noise to the results.
  */
 function splitIntoSections(html: string) {
 	const withoutCode = html.replace(/<pre\b[\s\S]*?<\/pre>/gi, "");
 	const parts = withoutCode.split(/(<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]>)/i);
 
-	const sections: { heading: string; slug: string; blocks: string[]; isTableOfContents: boolean }[] = [];
+	const sections: { heading: string; slug: string; blocks: string[] }[] = [];
 
 	for (const part of parts) {
 		const heading = part.match(/^<h[1-6]\b([^>]*)>([\s\S]*?)<\/h[1-6]>$/i);
 
 		if (heading) {
 			const slug = heading[1].match(/\bid="([^"]*)"/)?.[1] ?? "";
-			sections.push({ heading: stripTags(heading[2]), slug, blocks: [], isTableOfContents: false });
+			sections.push({ heading: stripTags(heading[2]), slug, blocks: [] });
 			continue;
 		}
 
-		const current = sections[sections.length - 1];
-		if (!current) continue;
-
-		if (part.includes('id="content-table"')) current.isTableOfContents = true;
-		current.blocks.push(...toBlocks(part));
+		sections[sections.length - 1]?.blocks.push(...toBlocks(part));
 	}
 
-	return sections
-		.filter((section) => !section.isTableOfContents)
-		.map(({ heading, slug, blocks }) => ({ heading, slug, blocks }));
+	return sections;
 }
 
 /**
- * Builds the search index of one language (e.g. PHP) in the visitor's language.
- * It includes every lesson, the installation guide, and every lesson of that language's
- * frameworks (e.g. Laravel), falling back to English when a translation is missing.
+ * Builds the search index of the whole site in one language: every language, tool and framework,
+ * their lessons, and the text of their guides (falling back to English when a translation is missing).
  */
-export async function buildSearchIndex(item: LanguageItem, lang: Lang): Promise<SearchSection[]> {
+export async function buildSearchIndex(lang: Lang): Promise<SearchIndex> {
 	const t = useTranslations(lang);
 	const docs = await getCollection("docs");
+	const index: SearchIndex = { technologies: [], lessons: [], sections: [] };
 
-	const languagePages = [
-		...item.concepts.map((concept) => ({ slug: concept.slug, title: pick(concept.title, lang) })),
-		{ slug: INSTALLATION_GUIDE_SLUG, title: t("index.installGuide") },
-	];
+	for (const item of getAllLanguageItems(languages)) {
+		const tech = item.slug;
+		const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 
-	const frameworkPages = getFrameworksForLanguage(frameworks, item.slug).flatMap((framework) =>
-		framework.concepts.map((concept) => ({
-			slug: `${framework.slug}/${concept.slug}`,
-			title: `${framework.name} — ${pick(concept.title, lang)}`,
-		})),
-	);
+		index.technologies.push(
+			{ name: item.title, href: languageHref(item, lang), icon: item.icon, tech },
+			...itemFrameworks.map((framework) => ({
+				name: framework.name,
+				href: `${languageHref(item, lang)}#frameworks`,
+				icon: framework.icon,
+				tech,
+			})),
+		);
 
-	const pages = [...languagePages, ...frameworkPages];
+		/** Every guide of the language, in the order of its learning paths. */
+		const pages = [
+			{ slug: INSTALLATION_GUIDE_SLUG, title: t("index.installGuide"), desc: "", course: item.title },
+			...item.concepts.map((concept) => ({
+				slug: concept.slug,
+				title: pick(concept.title, lang),
+				desc: pick(concept.desc, lang),
+				course: item.title,
+			})),
+			...itemFrameworks.flatMap((framework) =>
+				framework.concepts.map((concept) => ({
+					slug: `${framework.slug}/${concept.slug}`,
+					title: pick(concept.title, lang),
+					desc: pick(concept.desc, lang),
+					course: framework.name,
+				})),
+			),
+		];
 
-	return pages.flatMap((page) => {
-		const id = `${item.slug}/${page.slug}`;
-		const entry =
-			docs.find((doc) => doc.id === `${lang}/${id}`) ?? docs.find((doc) => doc.id === `${defaultLang}/${id}`);
-		const html = entry?.rendered?.html;
-		if (!html) return [];
+		for (const { slug, title, desc, course } of pages) {
+			const id = `${item.slug}/${slug}`;
+			const entry =
+				docs.find((doc) => doc.id === `${lang}/${id}`) ?? docs.find((doc) => doc.id === `${defaultLang}/${id}`);
+			const html = entry?.rendered?.html;
+			if (!html) continue;
 
-		const href = languageHref(item, lang, page.slug);
-		return splitIntoSections(html).map((section) => ({ page: page.title, href, ...section }));
-	});
+			const href = languageHref(item, lang, slug);
+			index.lessons.push({ title, desc, href, course, tech });
+			index.sections.push(
+				...splitIntoSections(html).map((section) => ({ page: `${course} — ${title}`, href, tech, ...section })),
+			);
+		}
+	}
+
+	return index;
 }

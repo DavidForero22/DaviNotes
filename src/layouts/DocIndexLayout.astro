@@ -1,7 +1,6 @@
 ---
 import DocsLayout from "./DocInfoLayout.astro";
 import InfoBox from "../components/InfoBox.astro";
-import DocSearch from "../components/DocSearch.astro";
 import DifficultyBadge from "../components/DifficultyBadge.astro";
 import { INSTALLATION_GUIDE_SLUG, type LanguageItem } from "../data/languages";
 import { frameworks } from "../data/frameworks";
@@ -47,8 +46,6 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 			difficulty={item.difficulty}
 			prerequisites={item.prerequisites}
 		/>
-
-		<DocSearch item={item} lang={lang} />
 
 		<hr class="divider" />
 

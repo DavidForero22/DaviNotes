@@ -10,19 +10,6 @@ The real power of PHP is its ability to react to what users do. This guide cover
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. The Superglobals](#1-the-superglobals "Understand $_GET and $_POST variables")
-- [2. Handling Form Submissions](#2-handling-form-submissions "How to access form data")
-- [3. Security: Sanitization & Validation](#3-security-sanitization--validation "Prevent XSS and validate inputs")
-- [4. Complete Form Example](#4-complete-form-example "A full working example")
-
-</div>
-
----
-
 ## 1. The Superglobals
 
 When a browser asks the server for a page, it sends a **request** that can include data. PHP automatically stores that data in special variables called **superglobals**, which are available anywhere in your code. The two most important ones for forms are `$_GET` and `$_POST`.

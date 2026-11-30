@@ -62,7 +62,7 @@ Open your browser and navigate to `http://localhost:4321`.
 
 Navigating through DaviNotes is intuitive and designed for quick access to information:
 
-- **Home Page:** Upon loading the site, you will see a categorized grid of buttons/cards representing different technologies (e.g., Java, Python, React, HTML).
+- **Home Page:** A welcome page: what the site is, how the notes are organized, what each difficulty level means and where to start, with a search to check whether a technology has notes. The categorized grid of every technology (e.g., Java, Python, React, HTML) is at the end.
 
 ![Home page swhocase](/public/images/docs/home-showcase.png)
 
@@ -80,7 +80,7 @@ Navigating through DaviNotes is intuitive and designed for quick access to infor
 
 - **Documentation Pages:** Inside a topic (e.g., "Basic Syntax" or "Hooks"), you can read the detailed documentation.
 
-- **Help System:** A built-in, accessible help modal is located next to the language selector in the top bar. It provides quick guidance for newcomers, explaining the site's purpose, a breakdown of difficulty levels, and recommended starting paths.
+- **Help System:** A built-in, accessible help modal is located next to the language selector in the header of every page except the home page, which shows that information itself. It provides quick guidance for newcomers, explaining the site's purpose, a breakdown of difficulty levels, and recommended starting paths.
 
 ![Language documentation showcase](/public/images/docs/doc-showcase.png)
 
@@ -124,13 +124,13 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `DocIndexLayout.astro:` The "Landing Page" of a specific language. It receives the language item from `languages.ts` and uses its colors to theme the UI (buttons, text highlights).
 
-- `DocInfoLayout.astro:` The main wrapper for documentation content. It includes the `ClientRouter` (for View Transitions), the `SideBar`, the `Breadcrumbs` and the `LanguagePicker`, ensuring the navigation state persists across page loads.
+- `DocInfoLayout.astro:` The main wrapper for documentation content. It includes the `ClientRouter` (for View Transitions), the header (logo, `SiteSearch`, help, `LanguagePicker` and, below them, the `Breadcrumbs`) and, in guides, the `SideBar`. Language landing pages have no sidebar.
 
-- `SideBar.astro:` Handles the navigation menu, allowing users to browse through the hierarchy of documentation pages.
+- `SideBar.astro:` The menu of a guide. It only lists the lessons of the current language or framework, in order, with the index of the page (built from its headings) under the lesson being read.
 
-- `LanguagePicker.astro:` Links to the current page in every available language. It is shown on the home page and in the top bar of every guide.
+- `LanguagePicker.astro:` Links to the current page in every available language. It is shown on the home page and in the header of every other page.
 
-- `DocSearch.astro:` Keyword search on each language landing page, limited to the guides of that language (and, transparently, the guides of that language's frameworks). The index is generated at build time from the rendered guides (`utils/search.ts`), so searching runs instantly in the browser. Each result links to its section and, in browsers that support text fragments, highlights the searched word.
+- `SiteSearch.astro:` The only search of the site, placed in the header. It lists the matching languages and tools first, then lessons, then matches in the text of the guides. The index of each locale is a static file generated at build time (`pages/search/[lang].json.ts`, built by `utils/search.ts`) and downloaded the first time the field is used. Text matches link to their section and, in browsers that support text fragments, highlight the searched word.
 
 - `DiscoverFrameworks.astro:` Shown instead of the "next lesson" button at the bottom of a language's very last guide, when that language has at least one framework. Links back to the "Frameworks" section of the language's landing page.
 
@@ -140,7 +140,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 The heart of the application is located at `data/languages.ts`. This file acts as the single source of truth for the entire site. It exports a strictly typed JSON-like structure that dictates:
 
-- **Navigation:** Populates the `SideBar` and `HomeLayout`.
+- **Navigation:** Populates the home page and the lesson list of the `SideBar`.
 
 - **Routing:** Maps each technology and concept to its URL and Markdown file (e.g., `java` + `basic-syntax` → `/java/basic-syntax`).
 
@@ -233,7 +233,7 @@ This project is built with modern web standards, focusing on performance and typ
 | ![Astro](https://img.shields.io/badge/Astro-Core-FF5F00?logo=astro&logoColor=white) | The core web framework used for its performance and content-focused approach. |
 | ![TypeScript](https://img.shields.io/badge/TypeScript-Logic-007ACC?logo=typescript&logoColor=white) | Used for logic, components, and ensuring type safety across the project (interfaces for props, data structures). |
 | ![CSS](https://img.shields.io/badge/CSS-Styling-1572B6?logo=css&logoColor=white) | Custom vanilla CSS variables and scoping are used for styling. |
-| ![View Transitions](https://img.shields.io/badge/View%20Transitions-SPA-6E5494?logo=astro&logoColor=white) | Provides a SPA-like feel (smooth fading, persistent sidebar) while maintaining the benefits of a multi-page application using Astro ClientRouter. |
+| ![View Transitions](https://img.shields.io/badge/View%20Transitions-SPA-6E5494?logo=astro&logoColor=white) | Provides a SPA-like feel (smooth fading between pages) while maintaining the benefits of a multi-page application using Astro ClientRouter. |
 | ![Markdown](https://img.shields.io/badge/Markdown-Content-000000?logo=markdown&logoColor=white) | Used for the actual documentation content, making it easy to write and format technical notes. |
 
 Want to contribute a guide? See [Adding or Updating a Language Guide](docs/adding-a-guide.md) for the step-by-step process.

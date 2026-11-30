@@ -10,20 +10,6 @@ Building a form involves two things: creating the controls people interact with 
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. The Form Element](#1-the-form-element "Understanding action and method attributes")
-- [2. Input Types](#2-input-types "Common input fields like text, password, and email")
-  - [2.1 Button Types](#21-button-types "Difference between submit, button, and reset")
-- [3. Labels & Accessibility](#3-labels--accessibility "Linking labels to inputs for screen readers")
-- [4. Basic Validation](#4-basic-validation "Using built-in HTML attributes to enforce rules")
-
-</div>
-
----
-
 ## 1. The Form Element
 
 The `<form>` element is a container for all the controls of a form. It defines **where** the data goes and **how** it is sent.

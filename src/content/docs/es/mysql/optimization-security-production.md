@@ -8,20 +8,6 @@ Una base de datos que funciona en tu propio ordenador con datos de prueba todav�
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [3.1. Análisis y optimización de consultas lentas con EXPLAIN](#31-análisis-y-optimización-de-consultas-lentas-con-explain "Entender cómo ejecuta MySQL una consulta")
-- [3.2. Usuarios, roles, permisos y seguridad](#32-usuarios-roles-permisos-y-seguridad "GRANT y REVOKE")
-- [3.3. Estrategias de Backup y Restauración](#33-estrategias-de-backup-y-restauración "mysqldump y copias lógicas frente a físicas")
-- [3.4. Alta disponibilidad: Replicación y clustering](#34-alta-disponibilidad-replicación-y-clustering "Fundamentos de la replicación Master-Slave")
-- [3.5. Integración con Node.js](#35-integración-con-nodejs "mysql2 y ORMs como Sequelize o Prisma")
-
-</div>
-
----
-
 ## 3.1. Análisis y optimización de consultas lentas con EXPLAIN
 
 Cuando una consulta va lenta, adivinar la causa casi nunca funciona: MySQL puede mostrarte exactamente lo que planea hacer. Poner `EXPLAIN` antes de cualquier `SELECT` le pide a MySQL que describa su plan de ejecución en lugar de ejecutar realmente la consulta.

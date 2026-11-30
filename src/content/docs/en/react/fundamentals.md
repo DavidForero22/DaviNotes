@@ -15,19 +15,6 @@ Understanding the difference between them is essential, because it defines how d
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. JSX Fundamentals](#1-jsx-fundamentals "Structure, Lists, and Events")
-- [2. Props](#2-props "Passing data from parent to child")
-- [3. State](#3-state "Managing changing data within a component")
-- [4. One-Way Data Flow](#4-one-way-data-flow "Understanding the direction of data")
-
-</div>
-
----
-
 ## 1. JSX Fundamentals
 
 **JSX** (JavaScript XML) is the syntax you will use to describe what each component shows. It lets you write something that looks like HTML directly inside JavaScript code. It looks familiar, but it has a few rules of its own.

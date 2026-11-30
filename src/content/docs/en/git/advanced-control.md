@@ -8,18 +8,6 @@ Mistakes happen to everyone. This section gives you the tools to solve common pr
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [3.1. Temporary Work & Discarding Changes](#31-temporary-work--discarding-changes "restore and stash")
-- [3.2. Rewriting History & Fixing Mistakes](#32-rewriting-history--fixing-mistakes "amend, reset and revert")
-- [3.3. Advanced Reorganization (Rebase & Cherry-pick)](#33-advanced-reorganization-rebase--cherry-pick "When to rebase and how to cherry-pick")
-
-</div>
-
----
-
 ## 3.1. Temporary Work & Discarding Changes
 
 Sometimes you want to throw away changes you have not committed yet, or set them aside without committing them at all.

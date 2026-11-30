@@ -2,15 +2,19 @@
    Layout & Structural Containers
    ========================================= */
 .layout-container {
+    /* Width of the content column; the header is aligned to it */
+    --column: 56rem;
     display: grid;
-    grid-template-columns: 250px 1fr;
+    /* minmax(0, …) lets wide code blocks scroll instead of stretching the column */
+    grid-template-columns: 250px minmax(0, 1fr);
     min-height: 100vh;
     background-color: #0d0f14;
     color: white;
 }
 
 .page-content {
-    max-width: 1200px;
+    box-sizing: border-box;
+    max-width: var(--column);
     margin: auto;
     padding: 3rem;
     line-height: 1.6;
@@ -18,7 +22,18 @@
 }
 
 .content-area {
-    margin-top: 0px;
+    min-width: 0;
+}
+
+/* Landing pages: no sidebar */
+.no-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Guides: text lines stay around 75-80 characters, while code and tables use the whole column */
+.layout-container:not(.no-sidebar) .page-content > :is(p, ul, ol, blockquote),
+.layout-container:not(.no-sidebar) .page-content > [lang] > :is(p, ul, ol, blockquote) {
+    max-width: 66ch;
 }
 
 /* Skip link: hidden until it receives keyboard focus (WCAG 2.4.1) */
@@ -75,21 +90,74 @@
 .top-bar {
     position: sticky;
     top: 0;
-    z-index: 10;
-    padding: 1rem 3rem;
+    /* Above the "back to top" button, so the search results are never covered */
+    z-index: 60;
+    padding: 1rem max(3rem, calc((100% - var(--column)) / 2 + 3rem));
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     background-color: rgba(13, 15, 20, 0.95);
 }
 
-.breadcrumb-container {
+.top-bar-main {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 0.75rem;
+    margin-bottom: 0.25rem;
 }
 
-/* Pushes the language picker to the right edge of the top bar */
+.brand {
+    color: white;
+    font-size: 1.35rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* On wide screens the sidebar already shows the logo, so the search starts at the edge of the column */
+@media (min-width: 847px) {
+    .layout-container:not(.no-sidebar) .brand {
+        display: none;
+    }
+
+    .layout-container:not(.no-sidebar) .top-bar-main > [data-site-search] {
+        margin-left: 0;
+    }
+}
+
+/* Pushes the help button and the language picker to the right edge of the header */
 .top-bar-end {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-left: auto;
+}
+
+.top-bar .breadcrumb {
+    font-size: 0.8rem;
+}
+
+/* Only used on small screens, where the search field is folded */
+.search-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+}
+
+.search-toggle[aria-expanded="true"] {
+    border-color: #a78bfa;
+    color: #a78bfa;
+}
+
+/* At least 24px tall touch targets (WCAG 2.5.8) */
+.top-bar .crumb-link,
+.top-bar .crumb-text {
+    padding-block: 0.25rem;
 }
 
 /* Word highlighted by the browser when a guide is opened from a search result (#:~:text=) */
@@ -107,24 +175,7 @@
     color: #fbbf24;
 }
 
-/* Navigation Buttons (Back & Menu) */
-.back-button {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 6px;
-    padding: 0.35rem 0.75rem;
-    color: #aaa;
-    cursor: pointer;
-    font-size: 0.85rem;
-    transition: all 0.2s ease;
-}
-
-.back-button:hover {
-    color: white;
-    border-color: rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.05);
-}
-
+/* Mobile menu button */
 .menu-btn {
     display: none; /* Hidden on desktop by default */
     background: transparent;
@@ -132,7 +183,6 @@
     color: #a1a1aa;
     cursor: pointer;
     padding: 0.25rem;
-    margin-right: 0.5rem;
     transition: color 0.2s;
 }
 
@@ -185,7 +235,6 @@
    Inline Links & Interactions
    ========================================= */
 
-#content-table a,
 .doc-link {
     color: #ffffff;
     position: relative;
@@ -194,19 +243,16 @@
     transition: 0.2s ease;
 }
 
-#content-table a:visited,
 .doc-link:visited {
     color: #c4b5fd;
 }
 
-#content-table a:hover,
 .doc-link:hover {
     color: #a78bfa;
 }
 
 /* Underline Animation Logic */
-.doc-link::after,
-#content-table a::after {
+.doc-link::after {
     content: "";
     position: absolute;
     left: 0;
@@ -218,8 +264,7 @@
     transform-origin: left;
 }
 
-.doc-link:hover::after,
-#content-table a:hover::after {
+.doc-link:hover::after {
     animation: underline-in 0.25s ease-out forwards;
 }
 
@@ -316,20 +361,41 @@
         padding: 2rem 1.25rem;
     }
 
-    /* Let the top bar wrap so the language picker fits on small screens */
     .top-bar {
-        padding: 0.75rem 1.25rem;
+        padding: 0.5rem 1.25rem;
     }
 
-    .breadcrumb-container {
+    /* The first row must fit menu, logo, search, help and languages at 320px */
+    .top-bar-main,
+    .top-bar-end {
+        gap: 0.375rem;
+    }
+
+    .top-bar-main {
         flex-wrap: wrap;
-        gap: 0.75rem 1rem;
     }
 
-    /* Visual order follows the DOM order (menu, back, breadcrumbs, tools); items wrap naturally */
-    .breadcrumb-container .breadcrumb {
-        flex: 1 1 12rem;
-        min-width: 0;
+    .brand {
+        font-size: 1.2rem;
+    }
+
+    .search-toggle {
+        display: flex;
+    }
+}
+
+@media (max-width: 360px) {
+    .top-bar {
+        padding-inline: 0.75rem;
+    }
+
+    .top-bar-main,
+    .top-bar-end {
+        gap: 0.25rem;
+    }
+
+    .top-bar .top-bar-end .lang-picker a {
+        padding-inline: 0.4rem;
     }
 }
 

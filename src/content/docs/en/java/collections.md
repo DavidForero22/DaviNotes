@@ -10,22 +10,6 @@ Java offers the **Collections Framework**, a set of ready-made classes for stori
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. Basic Structures](#1-basic-structures "Learn the fundamental data structures in Java")
-  - [A) Arrays](#a-arrays "Understand fixed-size arrays and their pros/cons")
-  - [B) Stacks and Queues](#b-stacks-and-queues "Explore LIFO and FIFO processing with stacks and queues")
-- [2. ArrayList](#2-arraylist "Learn about dynamic lists and ArrayList usage")
-- [3. HashMap](#3-hashmap "Understand key-value mapping and fast lookups with HashMap")
-- [4. Stream API](#4-stream-api "Discover how to process collections declaratively with Streams")
-- [5. Other Collections](#5-other-collections "Research the different Java collections.")
-
-</div>
-
----
-
 ## 1. Basic Structures
 
 Before diving into the Collections Framework, let's look at the simplest structures and how Java differs from other languages.

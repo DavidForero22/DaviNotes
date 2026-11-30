@@ -10,20 +10,6 @@ The full reference for everything covered here lives in the <a href="https://lar
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1.1. Installation, Artisan CLI & Directory Structure](#11-installation-artisan-cli--directory-structure "Setting up a project and the .env file")
-- [1.2. Routing & Controllers](#12-routing--controllers "Mapping URLs to application logic")
-- [1.3. Views & Blade](#13-views--blade "Layouts and Components")
-- [1.4. The Request/Response Lifecycle](#14-the-requestresponse-lifecycle "How Laravel turns an HTTP request into a response")
-- [1.5. Dependency Injection & Service Providers](#15-dependency-injection--service-providers "How Laravel wires the pieces of an application together")
-
-</div>
-
----
-
 ## 1.1. Installation, Artisan CLI & Directory Structure
 
 A new Laravel project is created through **Composer**, PHP's package manager, which downloads Laravel itself along with every dependency it needs:

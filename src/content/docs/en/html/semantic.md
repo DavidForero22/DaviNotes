@@ -15,19 +15,6 @@ Using semantic tags is crucial for:
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. Why Semantics Matter](#1-why-semantics-matter "Moving away from div soup")
-- [2. Structural Elements](#2-structural-elements "Header, Nav, Main, and Footer")
-- [3. Content Containers](#3-content-containers "Article, Section, and Aside")
-- [4. Text Semantics](#4-text-semantics "Strong, Emphasis, and Headings")
-
-</div>
-
----
-
 ## 1. Why Semantics Matter
 
 In the past, developers used the `<div>` tag (a generic box with no meaning) for everything, creating what is known as "div soup". It can look fine once CSS styles are applied, but it tells machines nothing about the content.

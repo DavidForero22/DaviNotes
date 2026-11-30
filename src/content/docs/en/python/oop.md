@@ -12,20 +12,6 @@ Unlike **Java**, where all code must live inside a class, Python lets you mix si
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. Classes](#1-classes "Defining blueprints and instances")
-- [2. The `__init__` Method](#2-the-__init__-method "Constructors in Python")
-- [3. Methods and Self](#3-methods-and-self "Understanding the instance reference")
-- [4. Inheritance](#4-inheritance "Extending classes")
-- [5. Polymorphism](#5-polymorphism "Using the same interface with different classes")
-
-</div>
-
----
-
 ## 1. Classes
 
 A **class** is a blueprint for creating objects. It describes the data (**attributes**) and actions (**methods**) that every object of that type will have. An **object** (or *instance*) is a specific item built from that blueprint, just as many houses can be built from the same plan.

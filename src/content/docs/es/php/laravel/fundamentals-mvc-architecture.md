@@ -10,20 +10,6 @@ La referencia completa de todo lo que se trata aquí está en la <a href="https:
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [1.1. Instalación, CLI Artisan y estructura de directorios](#11-instalación-cli-artisan-y-estructura-de-directorios "Configurar un proyecto y el archivo .env")
-- [1.2. Enrutamiento y Controladores](#12-enrutamiento-y-controladores "Mapear URLs a la lógica de la aplicación")
-- [1.3. Vistas y Blade](#13-vistas-y-blade "Layouts y Componentes")
-- [1.4. El ciclo de vida de la petición y respuesta](#14-el-ciclo-de-vida-de-la-petición-y-respuesta "Cómo convierte Laravel una petición HTTP en una respuesta")
-- [1.5. Inyección de dependencias y Service Providers](#15-inyección-de-dependencias-y-service-providers "Cómo conecta Laravel las piezas de una aplicación")
-
-</div>
-
----
-
 ## 1.1. Instalación, CLI Artisan y estructura de directorios
 
 Un proyecto nuevo de Laravel se crea a través de **Composer**, el gestor de paquetes de PHP, que descarga el propio Laravel junto con todas las dependencias que necesita:

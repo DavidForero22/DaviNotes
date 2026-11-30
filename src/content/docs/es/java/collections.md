@@ -10,22 +10,6 @@ Java ofrece el **Collections Framework** («marco de colecciones»), un conjunto
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Estructuras básicas](#1-estructuras-básicas "Las estructuras de datos fundamentales de Java")
-  - [A) Arrays](#a-arrays "Arrays de tamaño fijo: ventajas e inconvenientes")
-  - [B) Pilas y colas](#b-pilas-y-colas "Procesamiento LIFO y FIFO con pilas y colas")
-- [2. ArrayList](#2-arraylist "Listas dinámicas con ArrayList")
-- [3. HashMap](#3-hashmap "Pares clave-valor y búsquedas rápidas con HashMap")
-- [4. API Stream](#4-api-stream "Procesar colecciones de forma declarativa con Streams")
-- [5. Otras colecciones](#5-otras-colecciones "Descubre el resto de colecciones de Java")
-
-</div>
-
----
-
 ## 1. Estructuras básicas
 
 Antes de entrar en el Collections Framework, veamos las estructuras más sencillas y en qué se diferencia Java de otros lenguajes.

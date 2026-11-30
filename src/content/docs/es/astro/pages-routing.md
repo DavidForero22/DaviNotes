@@ -10,21 +10,6 @@ Otras herramientas suelen necesitar un archivo de configuración aparte con la l
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Rutas basadas en archivos](#1-rutas-basadas-en-archivos "Cómo se convierten los archivos en URL")
-- [2. Rutas estáticas](#2-rutas-estáticas "Crear páginas normales")
-- [3. Rutas dinámicas](#3-rutas-dinámicas "Generar páginas a partir de datos")
-  - [3.1 La sintaxis [param]](#31-la-sintaxis-param "Usar corchetes para partes variables")
-  - [3.2 getStaticPaths()](#32-getstaticpaths "Definir las rutas que se generan")
-- [4. Página de error 404](#4-página-de-error-404 "Gestionar páginas que no existen")
-
-</div>
-
----
-
 ## 1. Rutas basadas en archivos
 
 Astro busca archivos compatibles dentro de `src/pages/`. Cada uno se convierte automáticamente en una página de tu web.

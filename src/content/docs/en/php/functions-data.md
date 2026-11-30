@@ -8,23 +8,6 @@ Once you know the basic syntax, the next step is to organize your code and work 
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. User-defined Functions](#1-user-defined-functions "Jump to user-defined functions section")
-- [2. Parameters and Return Values](#2-parameters-and-return-values "Learn about arguments and return values")
-- [3. String Manipulation](#3-string-manipulation "See string manipulation techniques")
-- [4. Working with Arrays](#4-working-with-arrays "Explore PHP array structures")
-    - [4.1. Indexed Arrays](#41-indexed-arrays "Arrays with numeric indexes for ordered data")
-    - [4.2. Associative Arrays](#42-associative-arrays "Arrays that use named keys to store values")
-    - [4.3. Multidimensional Arrays](#43-multidimensional-arrays "Arrays containing other arrays for complex data structures")
-- [5. Common Array Functions](#5-common-array-functions "View built-in array helper functions")
-
-</div>
-
----
-
 ## 1. User-defined Functions
 
 A **function** is a named block of instructions that you can run as many times as you want, just by writing its name. It is like a recipe: you write it once and follow it whenever you need it.

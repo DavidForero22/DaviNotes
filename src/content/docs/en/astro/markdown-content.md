@@ -10,20 +10,6 @@ Astro has excellent Markdown support. You can turn Markdown files into pages dir
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. Markdown Pages](#1-markdown-pages "Creating routes from .md files")
-- [2. Frontmatter & Layouts](#2-frontmatter--layouts "Adding metadata and styling")
-- [3. Content Collections](#3-content-collections "Type-safe content management")
-  - [3.1 Configuration](#31-configuration "Defining collections in content.config.ts")
-  - [3.2 Querying Content](#32-querying-content "Fetching data with getCollection")
-
-</div>
-
----
-
 ## 1. Markdown Pages
 
 The simplest way to create a page is to add a `.md` file to the `src/pages/` folder. Just like `.astro` files, its location determines its URL.

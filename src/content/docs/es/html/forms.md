@@ -10,20 +10,6 @@ Crear un formulario implica dos cosas: crear los controles con los que interact�
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. El elemento form](#1-el-elemento-form "Los atributos action y method")
-- [2. Tipos de campo](#2-tipos-de-campo "Campos habituales como texto, contraseña y email")
-  - [2.1 Tipos de botón](#21-tipos-de-botón "Diferencia entre submit, button y reset")
-- [3. Etiquetas y accesibilidad](#3-etiquetas-y-accesibilidad "Vincular etiquetas a los campos para lectores de pantalla")
-- [4. Validación básica](#4-validación-básica "Usar atributos de HTML para imponer reglas")
-
-</div>
-
----
-
 ## 1. El elemento form
 
 El elemento `<form>` es un contenedor para todos los controles de un formulario. Define **adónde** van los datos y **cómo** se envían.

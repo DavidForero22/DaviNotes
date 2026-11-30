@@ -18,10 +18,10 @@ const { href, title, description, color, icon } = Astro.props;
   <div class="content">
     <div class="card-header">
       <img src={icon} alt="" class="lang-icon" />
-      <h2>
+      <h4>
         {title}
         <span aria-hidden="true">&rarr;</span>
-      </h2>
+      </h4>
     </div>
     <p>
       {description}
@@ -60,8 +60,9 @@ const { href, title, description, color, icon } = Astro.props;
     margin-bottom: 0.5rem;
   }
 
-  .card-header h2 {
+  .card-header h4 {
     margin: 0;
+    font-size: 1.5rem;
     display: flex;
     align-items: center;
     gap: 8px;

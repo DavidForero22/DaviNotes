@@ -8,20 +8,6 @@ With the request/response flow and MVC structure in place, the next step is pers
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [2.1. Migrations & Seeders](#21-migrations--seeders "Database version control")
-- [2.2. Eloquent ORM I: Models & CRUD](#22-eloquent-orm-i-models--crud "Fluent create, read, update and delete operations")
-- [2.3. Eloquent ORM II: Relationships & Eager Loading](#23-eloquent-orm-ii-relationships--eager-loading "1:1, 1:N, N:M and the N+1 query problem")
-- [2.4. Validation & Exception Handling](#24-validation--exception-handling "Form Requests and handling errors gracefully")
-- [2.5. Middleware](#25-middleware "Filtering requests and protecting routes")
-
-</div>
-
----
-
 ## 2.1. Migrations & Seeders
 
 A **migration** is a PHP file that describes one change to the database schema (creating a table, adding a column...) in code instead of raw SQL, generated through Artisan and run in order.

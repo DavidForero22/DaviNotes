@@ -8,19 +8,6 @@ Antes de colaborar con nadie más, vale la pena entender la mentalidad de Git y 
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [1.1. Conceptos Fundamentales](#11-conceptos-fundamentales "Qué es un VCS distribuido y los 3 estados de Git")
-- [1.2. Configuración Inicial](#12-configuración-inicial "Define tu identidad para cada commit")
-- [1.3. Creación e Inicialización de Proyectos](#13-creación-e-inicialización-de-proyectos "git init y git clone")
-- [1.4. El Ciclo de Vida del Trabajo Diario](#14-el-ciclo-de-vida-del-trabajo-diario "status, add, commit y log")
-
-</div>
-
----
-
 ## 1.1. Conceptos Fundamentales
 
 ### ¿Qué es un sistema de control de versiones distribuido?

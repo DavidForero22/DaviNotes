@@ -8,20 +8,6 @@ Con el flujo de petición/respuesta y la estructura MVC ya vistos, el siguiente 
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [2.1. Migraciones y Seeders](#21-migraciones-y-seeders "Control de versiones de la base de datos")
-- [2.2. Eloquent ORM I: Modelos y CRUD](#22-eloquent-orm-i-modelos-y-crud "Operaciones fluidas de crear, leer, actualizar y eliminar")
-- [2.3. Eloquent ORM II: Relaciones y Eager Loading](#23-eloquent-orm-ii-relaciones-y-eager-loading "1:1, 1:N, N:M y el problema de las consultas N+1")
-- [2.4. Validación y manejo de excepciones](#24-validación-y-manejo-de-excepciones "Form Requests y gestionar errores con elegancia")
-- [2.5. Middlewares](#25-middlewares "Filtrado de peticiones y protección de rutas")
-
-</div>
-
----
-
 ## 2.1. Migraciones y Seeders
 
 Una **migración** es un archivo PHP que describe un cambio en el esquema de la base de datos (crear una tabla, añadir una columna...) mediante código en lugar de SQL en crudo, generado con Artisan y ejecutado en orden.

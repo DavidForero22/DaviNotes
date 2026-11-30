@@ -8,20 +8,6 @@ Antes de escribir una sola consulta, conviene entender qué es realmente una bas
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [1.1. Introducción a MySQL, arquitectura cliente-servidor y motor InnoDB](#11-introducción-a-mysql-arquitectura-cliente-servidor-y-motor-innodb "Qué es un servidor de base de datos y cómo se organiza MySQL")
-- [1.2. Tipos de datos, bases de datos y tablas (DDL)](#12-tipos-de-datos-bases-de-datos-y-tablas-ddl "Crear las estructuras que contendrán tus datos")
-- [1.3. Operaciones CRUD básicas (DML)](#13-operaciones-crud-básicas-dml "SELECT, INSERT, UPDATE, DELETE")
-- [1.4. Claves primarias, claves foráneas y restricciones](#14-claves-primarias-claves-foráneas-y-restricciones "Vincular tablas y proteger la integridad de los datos")
-- [1.5. Normalización y diseño E/R](#15-normalización-y-diseño-er "1FN, 2FN, 3FN y diagramas entidad-relación")
-
-</div>
-
----
-
 ## 1.1. Introducción a MySQL, arquitectura cliente-servidor y motor InnoDB
 
 Una **base de datos** es una colección organizada de información, almacenada de forma que se pueda buscar, filtrar y actualizar con fiabilidad; piénsala como una versión mucho más inteligente y rápida de una hoja de cálculo. **MySQL** es un software, llamado **sistema gestor de bases de datos relacionales (RDBMS)**, que crea, almacena y gestiona bases de datos formadas por **tablas**: cuadrículas de filas y columnas, muy parecidas a una pestaña de una hoja de cálculo, donde cada tabla suele guardar un tipo de cosa (clientes, productos, pedidos...).

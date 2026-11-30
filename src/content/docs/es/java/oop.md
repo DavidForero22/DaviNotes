@@ -10,19 +10,6 @@ En lugar de escribir una larga lista de instrucciones, modelas el programa como 
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Clases y objetos](#1-clases-y-objetos "Clases y objetos en Java")
-- [2. Herencia](#2-herencia "Cómo funciona la herencia en Java")
-- [3. Polimorfismo](#3-polimorfismo "Qué es el polimorfismo y cómo se usa")
-- [4. Interfaces](#4-interfaces "Cómo definir e implementar interfaces")
-
-</div>
-
----
-
 ## 1. Clases y objetos
 
 Una **clase** es un plano o una plantilla: describe qué datos y qué comportamiento tendrá un tipo de objeto, pero no es un objeto en sí. Un **objeto** es una cosa concreta construida a partir de ese plano, con sus propios valores. Una clase puede producir tantos objetos como necesites, igual que una receta de tarta sirve para hacer muchas tartas.

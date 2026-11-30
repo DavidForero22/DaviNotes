@@ -10,24 +10,6 @@ Java is built around **classes**. A class is a named block of code that groups r
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. Structure](#1-structure "Learn the basic Java program structure")
-- [2. Variables](#2-variables "Overview of Java primitive and reference types")
-- [3. Control Structures](#3-control-structures "Learn how to control program flow in Java")
-  - [3.1 Conditional Statements](#31-conditional-statements "Using if and else statements")
-  - [3.2 Switch Statement](#32-switch-statement "Selecting code blocks based on a variable")
-  - [3.3 Loops](#33-loops "Repeating code blocks with for or while loops")
-    - [A) For Loop](#a-for-loop "Loop when number of iterations is known")
-    - [B) While Loop](#b-while-loop "Loop while a condition is true")
-- [4. Logical Operators](#4-logical-operators "Combining or negating boolean expressions")
-
-</div>
-
----
-
 ## 1. Structure
 
 Every Java application has a starting point called the `main` method (a *method* is a named block of instructions). When you run the program, Java looks for this method and executes the instructions inside it, from top to bottom. This example shows the skeleton of any Java program:

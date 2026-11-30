@@ -8,20 +8,6 @@ Con lo básico ya cubierto, toca combinar información repartida entre varias ta
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [2.1. Consultas multitabla: JOINs y subconsultas](#21-consultas-multitabla-joins-y-subconsultas "Combinar datos de varias tablas")
-- [2.2. Agregación de datos](#22-agregación-de-datos "GROUP BY, HAVING y funciones de agregación")
-- [2.3. Transacciones y propiedades ACID](#23-transacciones-y-propiedades-acid "COMMIT, ROLLBACK y aislamiento")
-- [2.4. Índices](#24-índices "Acelerar búsquedas con índices B-Tree, compuestos y UNIQUE")
-- [2.5. Vistas, Procedimientos Almacenados y Triggers](#25-vistas-procedimientos-almacenados-y-triggers "Automatizar lógica dentro de la base de datos")
-
-</div>
-
----
-
 ## 2.1. Consultas multitabla: JOINs y subconsultas
 
 Como una base de datos relacional divide la información entre varias tablas vinculadas (ver la sección 1.4 sobre claves foráneas), leer una imagen completa —como "cada pedido junto con el nombre del cliente"— normalmente requiere combinar, o **unir (join)**, dos o más tablas en una sola consulta.

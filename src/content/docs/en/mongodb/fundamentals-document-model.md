@@ -8,20 +8,6 @@ MongoDB organizes data very differently from a database like MySQL. Before writi
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1.1. Introduction to NoSQL & JSON/BSON Documents](#11-introduction-to-nosql--jsonbson-documents "What makes MongoDB different from a relational database")
-- [1.2. Using mongosh & MongoDB Compass](#12-using-mongosh--mongodb-compass "Talking to the database after installation")
-- [1.3. CRUD Operations on Collections](#13-crud-operations-on-collections "insertOne, find, updateMany, deleteOne")
-- [1.4. Query & Update Operators](#14-query--update-operators "$eq, $gt, $set, $push and more")
-- [1.5. Schema Design: Embedding vs. Referencing](#15-schema-design-embedding-vs-referencing "Deciding where related data should live")
-
-</div>
-
----
-
 ## 1.1. Introduction to NoSQL & JSON/BSON Documents
 
 **NoSQL** is a broad label for databases that store data differently from the tables-and-rows model used by MySQL (often called **SQL** or **relational** databases). MongoDB is the most popular **document database**: instead of rigid rows split across separate, linked tables, it stores each record as a single, flexible **document** — a structure that looks almost exactly like a JSON object, the same format used all over the web to exchange data.

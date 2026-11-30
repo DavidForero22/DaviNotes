@@ -8,18 +8,6 @@ A todo el mundo se le escapa algún error. Esta sección te da las herramientas 
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [3.1. Trabajo Temporal y Descarte de Cambios](#31-trabajo-temporal-y-descarte-de-cambios "restore y stash")
-- [3.2. Reescribir el Historial y Corregir Errores](#32-reescribir-el-historial-y-corregir-errores "amend, reset y revert")
-- [3.3. Reorganización Avanzada (Rebase & Cherry-pick)](#33-reorganización-avanzada-rebase--cherry-pick "Cuándo hacer rebase y cómo usar cherry-pick")
-
-</div>
-
----
-
 ## 3.1. Trabajo Temporal y Descarte de Cambios
 
 A veces quieres descartar cambios que aún no has confirmado, o apartarlos sin llegar a hacer un commit.

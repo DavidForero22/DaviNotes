@@ -8,20 +8,6 @@ Once an application works, the next step is making it scale, stay secure, and su
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [3.1. Streams & Buffers](#31-streams--buffers "Handling large volumes of data efficiently")
-- [3.2. Concurrency & Multiprocessing](#32-concurrency--multiprocessing "Worker Threads and Cluster")
-- [3.3. Authentication & Security](#33-authentication--security "JWT, HTTPS and Helmet")
-- [3.4. Testing](#34-testing "Jest, Vitest and node:test")
-- [3.5. Deployment & Monitoring](#35-deployment--monitoring "Environment variables, Docker and PM2")
-
-</div>
-
----
-
 ## 3.1. Streams & Buffers
 
 Loading an entire large file (a video, a big CSV export, a multi-gigabyte log) into memory before processing it can exhaust a server's available memory. A **Buffer** is a fixed chunk of raw binary data, and a **Stream** processes data as a sequence of small chunks over time instead of all at once.

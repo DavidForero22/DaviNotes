@@ -8,20 +8,6 @@ With the basics in place, it is time to combine information spread across severa
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [2.1. Multi-Table Queries: JOINs & Subqueries](#21-multi-table-queries-joins--subqueries "Combining data from several tables")
-- [2.2. Data Aggregation](#22-data-aggregation "GROUP BY, HAVING and aggregate functions")
-- [2.3. Transactions & ACID Properties](#23-transactions--acid-properties "COMMIT, ROLLBACK and isolation")
-- [2.4. Indexes](#24-indexes "Speeding up searches with B-Tree, composite and UNIQUE indexes")
-- [2.5. Views, Stored Procedures & Triggers](#25-views-stored-procedures--triggers "Automating logic inside the database")
-
-</div>
-
----
-
 ## 2.1. Multi-Table Queries: JOINs & Subqueries
 
 Because a relational database splits information across several linked tables (see section 1.4 on foreign keys), reading a complete picture — like "each order together with the customer's name" — usually requires combining, or **joining**, two or more tables in a single query.

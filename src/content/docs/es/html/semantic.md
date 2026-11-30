@@ -15,19 +15,6 @@ Usar etiquetas semánticas es fundamental para:
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Por qué importa la semántica](#1-por-qué-importa-la-semántica "Dejar atrás la sopa de divs")
-- [2. Elementos estructurales](#2-elementos-estructurales "Header, Nav, Main y Footer")
-- [3. Contenedores de contenido](#3-contenedores-de-contenido "Article, Section y Aside")
-- [4. Semántica del texto](#4-semántica-del-texto "Strong, énfasis y títulos")
-
-</div>
-
----
-
 ## 1. Por qué importa la semántica
 
 Antes, los desarrolladores usaban la etiqueta `<div>` (una caja genérica sin significado) para todo, creando lo que se conoce como «sopa de divs». Puede verse bien una vez aplicados los estilos CSS, pero no les dice nada a las máquinas sobre el contenido.

@@ -8,20 +8,6 @@ With the fundamentals in place, it is time to move from theory to practice: buil
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [2.1. Creating an HTTP Server from Scratch](#21-creating-an-http-server-from-scratch "Using Node's built-in http module")
-- [2.2. Frameworks](#22-frameworks "Express.js and Fastify")
-- [2.3. Routes, Middleware & Data Validation](#23-routes-middleware--data-validation "Structuring an API")
-- [2.4. Connecting & Persisting Data](#24-connecting--persisting-data "SQL and NoSQL databases")
-- [2.5. Global Error Handling & Logging](#25-global-error-handling--logging "Keeping a production app observable and stable")
-
-</div>
-
----
-
 ## 2.1. Creating an HTTP Server from Scratch
 
 Before reaching for a framework, it is worth seeing what one actually saves you from. Node's built-in `http` module can start a working web server with no external dependencies at all.

@@ -10,19 +10,6 @@ La verdadera potencia de PHP está en su capacidad para reaccionar a lo que hace
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Las superglobales](#1-las-superglobales "Las variables $_GET y $_POST")
-- [2. Procesar el envío de formularios](#2-procesar-el-envío-de-formularios "Cómo acceder a los datos de un formulario")
-- [3. Seguridad, limpieza y validación](#3-seguridad-limpieza-y-validación "Evitar XSS y validar los datos")
-- [4. Ejemplo completo de formulario](#4-ejemplo-completo-de-formulario "Un ejemplo completo que funciona")
-
-</div>
-
----
-
 ## 1. Las superglobales
 
 Cuando un navegador pide una página al servidor, envía una **petición** que puede incluir datos. PHP guarda automáticamente esos datos en unas variables especiales llamadas **superglobales**, disponibles en cualquier parte del código. Las dos más importantes para formularios son `$_GET` y `$_POST`.

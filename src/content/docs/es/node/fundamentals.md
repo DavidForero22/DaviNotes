@@ -8,20 +8,6 @@ Antes de construir nada con Node.js, conviene entender qué es realmente, cómo 
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [1.1. Introducción a Node.js y al motor V8](#11-introducción-a-nodejs-y-al-motor-v8 "Qué es Node.js y cómo ejecuta JavaScript")
-- [1.2. Instalación y configuración del entorno](#12-instalación-y-configuración-del-entorno "npm y nvm, más allá de la instalación inicial")
-- [1.3. Arquitectura: Event Loop y Modelo Asíncrono](#13-arquitectura-event-loop-y-modelo-asíncrono "Non-blocking I/O explicado")
-- [1.4. Módulos esenciales del sistema](#14-módulos-esenciales-del-sistema "fs, path, os y events")
-- [1.5. Gestión de paquetes](#15-gestión-de-paquetes "package.json y dependencias")
-
-</div>
-
----
-
 ## 1.1. Introducción a Node.js y al motor V8
 
 **Node.js** no es un lenguaje ni un framework: es un **entorno de ejecución** que te permite ejecutar código JavaScript fuera de un navegador web. Antes de que existiera Node.js (2009), JavaScript solo podía ejecutarse dentro de navegadores, lo que significaba que no se podía usar para construir servidores, herramientas de línea de comandos o scripts que accedieran al sistema de archivos.

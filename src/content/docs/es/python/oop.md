@@ -12,20 +12,6 @@ A diferencia de **Java**, donde todo el código debe estar dentro de una clase, 
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Clases](#1-clases "Definir planos e instancias")
-- [2. El método `__init__`](#2-el-método-__init__ "Constructores en Python")
-- [3. Métodos y self](#3-métodos-y-self "La referencia al propio objeto")
-- [4. Herencia](#4-herencia "Extender clases")
-- [5. Polimorfismo](#5-polimorfismo "Usar la misma interfaz con clases distintas")
-
-</div>
-
----
-
 ## 1. Clases
 
 Una **clase** es un plano para crear objetos. Describe los datos (**atributos**) y las acciones (**métodos**) que tendrá cada objeto de ese tipo. Un **objeto** (o *instancia*) es un elemento concreto construido a partir de ese plano, igual que con el mismo plano se pueden construir muchas casas.

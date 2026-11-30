@@ -21,19 +21,6 @@ To choose the right one, ask yourself three questions about your data:
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. Lists](#1-lists "Ordered and mutable collections")
-- [2. Tuples](#2-tuples "Ordered and immutable collections")
-- [3. Dictionaries](#3-dictionaries "Key-Value pairs (HashMaps)")
-- [4. Sets](#4-sets "Unordered collections of unique elements")
-
-</div>
-
----
-
 ## 1. Lists
 
 Lists are the most versatile structure in Python. They are **ordered**, **mutable** (changeable) and allow duplicate values. They are similar to `ArrayList` in Java, but a single list can mix different types of data.

@@ -12,23 +12,6 @@ Los componentes de Astro se guardan en archivos con la extensión `.astro` y tie
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Estructura de un componente](#1-estructura-de-un-componente "Anatomía de un archivo .astro")
-- [2. Props](#2-props "Pasar datos a los componentes")
-- [3. Layouts y slots](#3-layouts-y-slots "Insertar contenido dentro de los componentes")
-  - [3.1 Crear un layout](#31-crear-un-layout "Cómo crear plantillas de página reutilizables")
-  - [3.2 Slots con nombre](#32-slots-con-nombre "Insertar contenido en zonas concretas de un layout")
-- [4. Frameworks de interfaz](#4-frameworks-de-interfaz "Usar React, Vue o Svelte en Astro")
-  - [4.1 Importar componentes](#41-importar-componentes "Cómo usar componentes de otros frameworks")
-  - [4.2 Directivas de hidratación](#42-directivas-de-hidratación "Hacer que los componentes sean interactivos")
-
-</div>
-
----
-
 ## 1. Estructura de un componente
 
 Un componente de Astro se divide en dos partes mediante una **valla de código**: dos líneas de tres guiones (`---`).

@@ -21,19 +21,6 @@ Para elegir la adecuada, hazte tres preguntas sobre tus datos:
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Listas](#1-listas "Colecciones ordenadas y modificables")
-- [2. Tuplas](#2-tuplas "Colecciones ordenadas e inmutables")
-- [3. Diccionarios](#3-diccionarios "Pares clave-valor")
-- [4. Conjuntos (sets)](#4-conjuntos-sets "Colecciones sin orden de elementos únicos")
-
-</div>
-
----
-
 ## 1. Listas
 
 Las listas son la estructura más versátil de Python. Son **ordenadas**, **mutables** (se pueden modificar) y admiten valores duplicados. Se parecen a `ArrayList` de Java, pero una misma lista puede mezclar distintos tipos de datos.

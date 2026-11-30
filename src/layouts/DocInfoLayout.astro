@@ -1,4 +1,5 @@
 ---
+import type { MarkdownHeading } from "astro";
 import { ClientRouter } from "astro:transitions";
 import SideBar from "../components/SideBar.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
@@ -9,11 +10,12 @@ import LanguagePicker from "../components/LanguagePicker.astro";
 import SeoHead from "../components/SeoHead.astro";
 import "../styles/global.css";
 import "../styles/doc-layout.css";
-import { languages } from "../data/languages";
 import type { Lang } from "../i18n/ui";
 import { normalizePath, useTranslations } from "../i18n/utils";
 import { getBreadcrumbs } from "../utils/breadcrumbs";
+import type { Course } from "../utils/course";
 import HelpModal from "../components/HelpModal.astro";
+import SiteSearch from "../components/SiteSearch.astro";
 
 interface Props {
   title: string;
@@ -21,11 +23,17 @@ interface Props {
   lang: Lang;
   /** "article" for guides, "website" for landing pages. */
   type?: "website" | "article";
+  /** Only guides have one, and with it the sidebar. Landing pages navigate with the header alone. */
+  course?: Course;
+  /** Index of the page, shown in the sidebar under the current lesson. */
+  sections?: MarkdownHeading[];
+  sectionsLang?: Lang;
 }
 
-const { title, description, lang, type = "website" } = Astro.props;
+const { title, description, lang, type = "website", course, sections = [], sectionsLang } = Astro.props;
 const t = useTranslations(lang);
 const currentPath = normalizePath(Astro.url.pathname);
+const homeHref = lang === "en" ? "/" : `/${lang}`;
 
 /**
  * Structured data (JSON-LD). The BreadcrumbList mirrors the visible breadcrumbs; the crumb of a
@@ -34,7 +42,7 @@ const currentPath = normalizePath(Astro.url.pathname);
 const fullTitle = `DaviNotes | ${title}`;
 const pageUrl = new URL(currentPath, Astro.site).href;
 const crumbs = [
-  { label: t("nav.home"), href: lang === "en" ? "/" : `/${lang}` },
+  { label: t("nav.home"), href: homeHref },
   ...getBreadcrumbs(Astro.url.pathname, lang),
 ].filter((crumb) => !crumb.href.includes("#"));
 
@@ -79,69 +87,84 @@ if (type === "article") {
   </head>
   <body>
     <a class="skip-link" href="#main-content">{t("nav.skipToContent")}</a>
-    <div class="layout-container">
-      {
-        /* 'transition:persist' keeps the Sidebar state (scroll position, open folders)
-        intact while navigating between different documentation pages.
-        The name includes the language so switching language renders a translated sidebar.
-      */
-      }
-      <SideBar
-        languages={languages}
-        currentPath={currentPath}
-        lang={lang}
-        transition:persist={`sidebar-${lang}`}
-      />
+    <div class:list={["layout-container", { "no-sidebar": !course }]}>
+      {course && <SideBar course={course} sections={sections} sectionsLang={sectionsLang} lang={lang} />}
 
       {/* header and footer live outside <main> so they are exposed as the banner and contentinfo landmarks */}
       <div class="content-area">
+        {/* Two rows: site-wide controls and search first, and the breadcrumbs below in smaller text */}
         <header class="top-bar">
-          <div class="breadcrumb-container">
+          <div class="top-bar-main">
             {
-              /* Mobile Menu Toggle Button (Visible only on small screens via CSS) */
+              /* Mobile Menu Toggle Button (only on pages with a sidebar, visible on small screens via CSS) */
+              course && (
+                <button
+                  id="menu-toggle"
+                  class="menu-btn"
+                  aria-controls="site-sidebar"
+                  aria-expanded="false"
+                  aria-label={t("nav.openMenu")}
+                  title={t("nav.openMenu")}
+                >
+                  <svg
+                    aria-hidden="true"
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <line x1="3" x2="21" y1="6" y2="6" />
+                    <line x1="3" x2="21" y1="12" y2="12" />
+                    <line x1="3" x2="21" y1="18" y2="18" />
+                  </svg>
+                </button>
+              )
             }
-            <button
-              id="menu-toggle"
-              class="menu-btn"
-              aria-controls="site-sidebar"
-              aria-expanded="false"
-              aria-label={t("nav.openMenu")}
-              title={t("nav.openMenu")}
-            >
-              <svg
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
+
+            <a class="brand" href={homeHref} title={t("nav.goHome")}>
+              Davi<span class="text-gradient">Notes</span>
+            </a>
+
+            <SiteSearch lang={lang} />
+
+            <div class="top-bar-end">
+              {/* On small screens the search field is folded behind this button */}
+              <button
+                type="button"
+                class="search-toggle"
+                data-search-toggle
+                aria-controls="site-search"
+                aria-expanded="false"
+                aria-label={t("search.open")}
+                title={t("search.open")}
               >
-                <line x1="3" x2="21" y1="6" y2="6"></line>
-                <line x1="3" x2="21" y1="12" y2="12"></line>
-                <line x1="3" x2="21" y1="18" y2="18"></line>
-              </svg>
-            </button>
-
-            {/* Native browser history navigation */}
-            <button class="back-button" onclick="history.back()">
-              <span class="arrow-icon" aria-hidden="true">←</span>
-              {t("nav.back")}
-            </button>
-
-            <Breadcrumbs lang={lang} />
-
-            <div
-              class="top-bar-end"
-              style="display: flex; gap: 0.75rem; align-items: center;"
-            >
+                <svg
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </button>
               <HelpModal lang={lang} />
               <LanguagePicker lang={lang} />
             </div>
           </div>
+
+          <Breadcrumbs lang={lang} />
         </header>
 
         {/* Main Content Slot */}
@@ -195,6 +218,21 @@ if (type === "article") {
         menuBtn?.addEventListener("click", () => setOpen(!isOpen()), { signal });
         closeBtn?.addEventListener("click", () => setOpen(false), { signal });
         overlay?.addEventListener("click", () => setOpen(false), { signal });
+
+        // The page index points to the page itself: close the menu and move to the section
+        sidebar?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+          link.addEventListener(
+            "click",
+            () => {
+              if (!isOpen()) return;
+              setOpen(false, false);
+              const section = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+              section?.setAttribute("tabindex", "-1");
+              section?.focus({ preventScroll: true });
+            },
+            { signal },
+          );
+        });
 
         document.addEventListener(
           "keydown",

@@ -10,19 +10,6 @@ Think of a web page as a document organized like a family tree: the page contain
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. Tags vs Elements](#1-tags-vs-elements "Difference between opening tags, closing tags, and elements")
-- [2. Attributes](#2-attributes "Providing additional information to elements")
-- [3. Nesting](#3-nesting "Understanding parent-child relationships")
-- [4. The Basic Skeleton](#4-the-basic-skeleton "The required structure of every HTML5 document")
-
-</div>
-
----
-
 ## 1. Tags vs Elements
 
 HTML is written using **tags**. A tag is a keyword enclosed in angle brackets, like `<p>` (short for *paragraph*). Most tags come in pairs: an **opening tag** that marks where something starts and a **closing tag** (with a forward slash `/`) that marks where it ends.

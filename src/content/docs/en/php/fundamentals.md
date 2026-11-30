@@ -10,25 +10,6 @@ This is the opposite of **JavaScript** in the browser, which is sent to the visi
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. Basic Syntax](#1-basic-syntax "Introduction to PHP syntax")
-    - [1.1. Embedding PHP in HTML](#11-embedding-php-in-html "How to insert PHP code within HTML documents")
-- [2. Variables and Constants](#2-variables-and-constants "Defining and using variables and constants in PHP")
-    - [2.1. Variable Rules](#21-variable-rules "Rules for naming and using PHP variables")
-    - [2.2. Constants](#22-constants "How to create and use constants in PHP")
-- [3. Data Types](#3-data-types "Overview of PHP data types")
-- [4. Operators](#4-operators "Using arithmetic, comparison, and logical operators in PHP")
-- [5. Control Structures](#5-control-structures "Managing the flow of code with conditions and loops")
-    - [5.1. Conditional Statements](#51-conditional-statements "Using if, elseif, else to control execution")
-    - [5.2. Loops](#52-loops "Repeating code blocks using loops")
-
-</div>
-
----
-
 ## 1. Basic Syntax
 
 A PHP file (ending in `.php`) usually mixes normal HTML with pieces of PHP code. The PHP code goes between the tags `<?php` and `?>`: everything inside is executed on the server, and everything outside is sent to the browser as it is.

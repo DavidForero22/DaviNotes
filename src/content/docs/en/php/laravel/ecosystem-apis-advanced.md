@@ -8,20 +8,6 @@ The last step is preparing an application for the real world: exposing it as an 
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [3.1. Building RESTful APIs](#31-building-restful-apis "API routes and API Resources")
-- [3.2. Modern Authentication](#32-modern-authentication "Tokens, SPAs and social login")
-- [3.3. Events & WebSockets](#33-events--websockets "Real-time applications")
-- [3.4. Background Jobs & Scheduled Tasks](#34-background-jobs--scheduled-tasks "Queues, Jobs and the task scheduler")
-- [3.5. Deployment & Cache Optimization](#35-deployment--cache-optimization "Preparing an application for production")
-
-</div>
-
----
-
 ## 3.1. Building RESTful APIs
 
 Routes meant for an API (rather than a browser rendering HTML) live in `routes/api.php`, automatically prefixed with `/api` and stripped of session/cookie-based state, since API clients are expected to be stateless.

@@ -10,20 +10,6 @@ Astro tiene un soporte excelente para Markdown. Puedes convertir archivos Markdo
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Páginas Markdown](#1-páginas-markdown "Crear rutas a partir de archivos .md")
-- [2. Frontmatter y layouts](#2-frontmatter-y-layouts "Añadir metadatos y diseño")
-- [3. Colecciones de contenido](#3-colecciones-de-contenido "Gestión de contenido con tipos")
-  - [3.1 Configuración](#31-configuración "Definir colecciones en content.config.ts")
-  - [3.2 Consultar el contenido](#32-consultar-el-contenido "Obtener datos con getCollection")
-
-</div>
-
----
-
 ## 1. Páginas Markdown
 
 La forma más sencilla de crear una página es añadir un archivo `.md` a la carpeta `src/pages/`. Igual que con los archivos `.astro`, su ubicación determina su URL.

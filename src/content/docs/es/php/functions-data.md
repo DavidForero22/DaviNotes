@@ -8,23 +8,6 @@ Una vez conoces la sintaxis básica, el siguiente paso es organizar tu código y
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Funciones propias](#1-funciones-propias "Crear tus propias funciones")
-- [2. Parámetros y valores de retorno](#2-parámetros-y-valores-de-retorno "Argumentos y valores devueltos")
-- [3. Manipulación de textos](#3-manipulación-de-textos "Técnicas para trabajar con strings")
-- [4. Trabajar con arrays](#4-trabajar-con-arrays "Las estructuras de arrays de PHP")
-    - [4.1. Arrays indexados](#41-arrays-indexados "Arrays con índices numéricos para datos ordenados")
-    - [4.2. Arrays asociativos](#42-arrays-asociativos "Arrays que usan claves con nombre")
-    - [4.3. Arrays multidimensionales](#43-arrays-multidimensionales "Arrays que contienen otros arrays")
-- [5. Funciones de arrays habituales](#5-funciones-de-arrays-habituales "Funciones incorporadas para trabajar con arrays")
-
-</div>
-
----
-
 ## 1. Funciones propias
 
 Una **función** es un bloque de instrucciones con nombre que puedes ejecutar tantas veces como quieras, simplemente escribiendo su nombre. Es como una receta: la escribes una vez y la sigues cada vez que la necesitas.

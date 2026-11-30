@@ -10,6 +10,7 @@ import { defaultLang, type Lang } from "../i18n/ui";
 import { langs, pick, useTranslations } from "../i18n/utils";
 import { getAllLanguageItems, getFrameworksForLanguage, languageHref } from "../utils/utils";
 import { descriptionFromMarkdown } from "../utils/description";
+import { getPageSections, type Course } from "../utils/course";
 
 /**
  * Generates every page of the site for every language from a single file:
@@ -42,6 +43,7 @@ type Props =
 			lang: Lang;
 			entry: CollectionEntry<"docs">;
 			untranslated: boolean;
+			course: Course;
 			previous?: LessonLink;
 			next?: LessonLink;
 			discoverFrameworks?: DiscoverFrameworksLink;
@@ -99,6 +101,22 @@ export async function getStaticPaths() {
 				return { href: languageHref(item, lang, next.slug), title: pick(next.title, lang) };
 			};
 
+			/** The sidebar follows the order of the path, which starts with the installation guide. */
+			const getCourse = (currentSlug: string): Course => ({
+				title: item.title,
+				href: languageHref(item, lang),
+				icon: item.icon,
+				firstNumber: 0,
+				lessons: [
+					{ slug: INSTALLATION_GUIDE_SLUG, title: t("index.installGuide") },
+					...item.concepts.map((concept) => ({ slug: concept.slug, title: pick(concept.title, lang) })),
+				].map(({ slug, title }) => ({
+					href: languageHref(item, lang, slug),
+					title,
+					current: slug === currentSlug,
+				})),
+			});
+
 			const guides = slugs.flatMap((slug) => {
 				const id = `${item.slug}/${slug}`;
 				const translated = findDoc(lang, id);
@@ -114,6 +132,7 @@ export async function getStaticPaths() {
 						lang,
 						entry,
 						untranslated: !translated,
+						course: getCourse(slug),
 						previous: getPreviousLesson(slug),
 						next,
 						discoverFrameworks: next ? undefined : discoverFrameworks,
@@ -151,6 +170,17 @@ export async function getStaticPaths() {
 							lang,
 							entry,
 							untranslated: !translated,
+							course: {
+								title: framework.name,
+								href: `${languageHref(item, lang)}#frameworks`,
+								icon: framework.icon,
+								firstNumber: 1,
+								lessons: framework.concepts.map((lesson) => ({
+									href: languageHref(item, lang, `${framework.slug}/${lesson.slug}`),
+									title: pick(lesson.title, lang),
+									current: lesson.slug === concept.slug,
+								})),
+							},
 							previous: getFrameworkLesson(concept.slug, -1),
 							next: getFrameworkLesson(concept.slug, 1),
 						} as const,
@@ -167,7 +197,9 @@ export async function getStaticPaths() {
 
 const props = Astro.props;
 const t = useTranslations(props.lang);
-const Content = props.kind === "doc" ? (await render(props.entry)).Content : null;
+const rendered = props.kind === "doc" ? await render(props.entry) : null;
+const Content = rendered?.Content;
+const sections = getPageSections(rendered?.headings ?? []);
 ---
 
 {props.kind === "home" && <HomePage lang={props.lang} />}
@@ -181,6 +213,9 @@ const Content = props.kind === "doc" ? (await render(props.entry)).Content : nul
 			description={props.entry.data.description ?? descriptionFromMarkdown(props.entry.body ?? "")}
 			lang={props.lang}
 			type="article"
+			course={props.course}
+			sections={sections}
+			sectionsLang={props.untranslated ? defaultLang : undefined}
 		>
 			{props.untranslated && <p class="untranslated-notice">{t("doc.untranslated")}</p>}
 			{/* A guide that falls back to English inside a translated page is marked as such (WCAG 3.1.2) */}

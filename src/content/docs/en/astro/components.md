@@ -12,23 +12,6 @@ Astro components are saved in files with the `.astro` extension and have two par
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. Component Structure](#1-component-structure "Learn the anatomy of an .astro file")
-- [2. Props](#2-props "Passing data to components")
-- [3. Layouts & Slots](#3-layouts--slots "Injecting child content into components")
-  - [3.1 Creating a Layout](#31-creating-a-layout "How to create reusable layouts in Astro")
-  - [3.2 Named Slots](#32-named-slots "Injecting content into specific areas of a layout")
-- [4. UI Frameworks](#4-ui-frameworks "Using React, Vue, or Svelte in Astro")
-  - [4.1 Importing Components](#41-importing-components "How to use framework components")
-  - [4.2 Hydration Directives](#42-hydration-directives "Making components interactive")
-
-</div>
-
----
-
 ## 1. Component Structure
 
 An Astro component is split into two parts by a **code fence**: two lines of three dashes (`---`).

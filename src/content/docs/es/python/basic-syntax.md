@@ -14,22 +14,6 @@ A diferencia de **Java** o **C++**, Python no usa llaves `{}` para agrupar códi
 
 ---
 
-## Índice
-<div id="content-table">
-
-- [1. Estructura](#1-estructura "La sangría y la estructura del código en Python")
-- [2. Variables](#2-variables "Las variables en Python")
-- [3. Operadores](#3-operadores "Operadores aritméticos, de comparación y lógicos")
-- [4. Estructuras de control](#4-estructuras-de-control "Controlar el flujo con condiciones y bucles")
-  - [4.1 Condicionales](#41-condicionales "Uso de if, elif y else")
-  - [4.2 Bucles](#42-bucles "Repetir código con for o while")
-    - [A) Bucles for](#a-bucles-for "Recorrer secuencias o rangos de números")
-    - [B) Bucles while](#b-bucles-while "Repetir mientras una condición sea verdadera")
-
-</div>
-
----
-
 ## 1. Estructura
 
 En Python, la sangría no es solo estética: es una regla del lenguaje. Las líneas que pertenecen a un bloque (por ejemplo, las que solo deben ejecutarse *si* se cumple una condición) tienen que llevar el mismo número de espacios, normalmente 4.

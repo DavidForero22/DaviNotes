@@ -65,6 +65,8 @@ Content goes here...
 
 The `title` is validated by the `docs` collection schema in [`src/content.config.ts`](../src/content.config.ts) and is only used for metadata (e.g. page `<title>`); it does not need to match the `title` used in `languages.ts`.
 
+**Page index:** don't write a table of contents inside the guide. The sidebar builds it from the headings: every `##` heading appears in it, and deeper headings only when they are numbered (`### 1.1. Constants`) or lettered (`### A) Arrays`).
+
 > **If a translation isn't ready yet:** you can skip the `es` file for now. The site falls back to the English version and shows a notice to the reader. Avoid leaving the `en` file missing, since English is the default fallback for every locale.
 
 ### 3. Verify locally
@@ -79,8 +81,8 @@ Check that:
 
 - The new topic appears in the technology's landing page and in the sidebar, with the correct title/description in each locale you filled in.
 - The guide renders correctly at `/<technology>/<slug>` (and `/es/<technology>/<slug>` if translated).
-- Internal links, headings and the table of contents (if you added one) work as expected.
-- The guide shows up in the language's search results (`DocSearch`), since the search index is generated at build time from the rendered content.
+- Internal links, headings and the page index in the sidebar work as expected.
+- The guide shows up in the search of the header, since the search index is generated at build time from the rendered content.
 
 ---
 
@@ -98,7 +100,7 @@ Check that:
 
 If the goal is to introduce a technology that doesn't exist yet (e.g. a new language card on the home page), you additionally need to:
 
-1. Add a new `LanguageItem` object to the relevant `Category` (or a new `Category`) in `src/data/languages.ts`, filling in `title`, `desc`, `intro`, `color`, `theme`, `slug`, `icon`, `difficulty` and `prerequisites`. A `Category`'s own `category` label is `Localized` too (`{ en, es }`), since it is shown translated in the sidebar and on the home page.
+1. Add a new `LanguageItem` object to the relevant `Category` (or a new `Category`) in `src/data/languages.ts`, filling in `title`, `desc`, `intro`, `color`, `theme`, `slug`, `icon`, `difficulty` and `prerequisites`. A `Category`'s own `category` label is `Localized` too (`{ en, es }`), since it is shown translated on the home page.
 2. Create the technology's folder under `src/content/docs/<locale>/<new-technology>/` for each locale.
 3. Every technology conventionally includes an `installation-guide.md` guide, whose slug is exported as `INSTALLATION_GUIDE_SLUG` in `languages.ts` — add it as your first concept for consistency with the rest of the site.
 4. Follow the "Adding a new guide" steps above for each topic you want to document under the new technology.
@@ -155,7 +157,7 @@ Run `npm run dev` and check that:
 - The technology's landing page (`/<language-slug>`) shows a "Frameworks" section with a collapsible row for the framework, showing its name, short description and difficulty; expanding it lists its concepts, linking to `/<language-slug>/<framework-slug>/<concept-slug>`.
 - Each framework guide renders at that nested URL, with a breadcrumb of `Home / <Language> / <Framework> / <Concept>`, and links to the next lesson of the framework's own path.
 - The language's very last guide (its last `concepts` entry) now shows a "discover frameworks" prompt instead of a "next lesson" link, pointing back to the `#frameworks` section of the landing page.
-- The framework's content shows up in that language's search results (`DocSearch`), alongside the language's own guides.
+- The framework and its content show up in the search of the header.
 
 A framework does **not** get its own landing page (there is no `/<language-slug>/<framework-slug>` route) — the collapsible row on its language's page is the only entry point to it, besides direct links to its guides.
 

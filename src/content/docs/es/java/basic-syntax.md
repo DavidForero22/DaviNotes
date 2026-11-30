@@ -10,24 +10,6 @@ Java se organiza en **clases**. Una clase es un bloque de código con nombre que
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Estructura](#1-estructura "La estructura básica de un programa en Java")
-- [2. Variables](#2-variables "Tipos primitivos y tipos por referencia en Java")
-- [3. Estructuras de control](#3-estructuras-de-control "Controlar el flujo de un programa en Java")
-  - [3.1 Condicionales](#31-condicionales "Uso de if y else")
-  - [3.2 La sentencia switch](#32-la-sentencia-switch "Elegir un bloque de código según una variable")
-  - [3.3 Bucles](#33-bucles "Repetir código con for o while")
-    - [A) Bucle for](#a-bucle-for "Bucle cuando se sabe cuántas repeticiones habrá")
-    - [B) Bucle while](#b-bucle-while "Bucle mientras una condición sea verdadera")
-- [4. Operadores lógicos](#4-operadores-lógicos "Combinar o negar condiciones")
-
-</div>
-
----
-
 ## 1. Estructura
 
 Toda aplicación Java tiene un punto de partida llamado método `main` (un *método* es un bloque de instrucciones con nombre). Al ejecutar el programa, Java busca este método y ejecuta las instrucciones que contiene, de arriba abajo. Este ejemplo muestra el esqueleto de cualquier programa Java:

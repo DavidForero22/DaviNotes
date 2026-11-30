@@ -10,20 +10,6 @@ El **Context** («contexto») permite compartir valores como estos con cualquier
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. El problema del prop drilling](#1-el-problema-del-prop-drilling "¿Por qué necesitamos Context?")
-- [2. Cómo funciona](#2-cómo-funciona "Las tres partes de Context")
-- [3. Crear un contexto](#3-crear-un-contexto "Inicializar el objeto Context")
-- [4. Proveer el contexto](#4-proveer-el-contexto "Envolver el árbol de componentes")
-- [5. Consumir el contexto](#5-consumir-el-contexto "Leer los datos con useContext")
-
-</div>
-
----
-
 ## 1. El problema del prop drilling
 
 El **prop drilling** («perforar con props») ocurre cuando necesitas enviar datos desde un componente en lo alto de la aplicación hasta otro muy profundo. Los datos tienen que pasar como prop por todos los componentes intermedios, aunque esos componentes **no los usen**.

@@ -8,20 +8,6 @@ With the fundamentals in place, it is time to make searches faster with indexes 
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [2.1. Indexing in MongoDB](#21-indexing-in-mongodb "Simple, compound, text and geospatial indexes")
-- [2.2. Aggregation Pipeline I: Basic Stages](#22-aggregation-pipeline-i-basic-stages "$match, $project, $group, $sort")
-- [2.3. Aggregation Pipeline II: Joining & Unwinding](#23-aggregation-pipeline-ii-joining--unwinding "$lookup and $unwind")
-- [2.4. Schema Validation](#24-schema-validation "Enforcing structure with JSON Schema")
-- [2.5. NoSQL Design Patterns](#25-nosql-design-patterns "Bucket, Subset and Outlier patterns")
-
-</div>
-
----
-
 ## 2.1. Indexing in MongoDB
 
 Just like MySQL (section 2.4 of its guide), MongoDB has to scan every document in a collection to satisfy a query unless it can use an **index** — a separate structure that lets it jump straight to matching documents instead of checking each one.

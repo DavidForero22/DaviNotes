@@ -15,19 +15,6 @@ Entender la diferencia entre ambos es fundamental, porque define cómo se mueven
 
 ---
 
-## Índice
-
-<div id="content-table">
-
-- [1. Fundamentos de JSX](#1-fundamentos-de-jsx "Estructura, listas y eventos")
-- [2. Props](#2-props "Pasar datos de padre a hijo")
-- [3. Estado (state)](#3-estado-state "Gestionar datos que cambian dentro de un componente")
-- [4. Flujo de datos en un solo sentido](#4-flujo-de-datos-en-un-solo-sentido "La dirección en la que viajan los datos")
-
-</div>
-
----
-
 ## 1. Fundamentos de JSX
 
 **JSX** (JavaScript XML) es la sintaxis que usarás para describir lo que muestra cada componente. Permite escribir algo parecido a HTML directamente dentro del código JavaScript. Resulta familiar, pero tiene algunas reglas propias.

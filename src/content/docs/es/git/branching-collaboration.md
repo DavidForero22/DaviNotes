@@ -8,19 +8,6 @@ Una vez que te sientes cómodo trabajando en solitario, el siguiente paso es apr
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [2.1. Gestión de Ramas](#21-gestión-de-ramas "Por qué y cómo crear ramas")
-- [2.2. Integración de Cambios (Merging)](#22-integración-de-cambios-merging "Fast-forward vs. three-way merge")
-- [2.3. Resolución de Conflictos](#23-resolución-de-conflictos "Entender y corregir conflictos de merge")
-- [2.4. Sincronización Remota](#24-sincronización-remota "fetch, pull y push")
-
-</div>
-
----
-
 ## 2.1. Gestión de Ramas (Branching)
 
 Una **rama** es una línea de desarrollo independiente: te permite trabajar en una nueva característica o corrección sin tocar el código estable del que depende el resto del equipo. Por debajo, una rama no es más que un puntero móvil a un commit concreto, por eso crear una en Git es instantáneo y no cuesta nada.

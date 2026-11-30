@@ -10,19 +10,6 @@ Instead of writing a long list of instructions, you model the program as a set o
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. Classes and Objects](#1-classes-and-objects "Learn about Java classes and objects")
-- [2. Inheritance](#2-inheritance "Understand how inheritance works in Java")
-- [3. Polymorphism](#3-polymorphism "Explore polymorphism concepts and usage")
-- [4. Interfaces](#4-interfaces "Discover how to define and implement interfaces")
-
-</div>
-
----
-
 ## 1. Classes and Objects
 
 A **class** is a blueprint or template: it describes what data and behavior a type of object will have, but it is not an object itself. An **object** is a specific thing built from that blueprint, with its own actual values. One class can produce as many objects as you need, just as one cake recipe can produce many cakes.

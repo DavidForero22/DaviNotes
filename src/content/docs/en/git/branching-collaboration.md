@@ -8,19 +8,6 @@ Once you are comfortable working solo, the next step is learning to work in para
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [2.1. Branch Management](#21-branch-management "Why and how to create branches")
-- [2.2. Integrating Changes (Merging)](#22-integrating-changes-merging "Fast-forward vs. three-way merge")
-- [2.3. Resolving Conflicts](#23-resolving-conflicts "Understanding and fixing merge conflicts")
-- [2.4. Remote Synchronization](#24-remote-synchronization "fetch, pull and push")
-
-</div>
-
----
-
 ## 2.1. Branch Management
 
 A **branch** is an independent line of development: it lets you work on a new feature or a fix without touching the stable code other people depend on. Under the hood, a branch is just a movable pointer to a specific commit, which is why creating one in Git is instant and cheap.

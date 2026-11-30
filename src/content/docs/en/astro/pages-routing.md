@@ -10,21 +10,6 @@ Other tools often require a separate configuration file listing every route. In 
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1. File-Based Routing](#1-file-based-routing "Understanding how files map to URLs")
-- [2. Static Routes](#2-static-routes "Creating standard pages")
-- [3. Dynamic Routes](#3-dynamic-routes "Generating pages from data")
-  - [3.1 The [param] Syntax](#31-the-param-syntax "Using brackets for dynamic segments")
-  - [3.2 getStaticPaths()](#32-getstaticpaths "Defining paths for static builds")
-- [4. 404 Error Page](#4-404-error-page "Handling missing pages")
-
-</div>
-
----
-
 ## 1. File-Based Routing
 
 Astro looks for supported files inside `src/pages/`. Each one automatically becomes a page of your website.

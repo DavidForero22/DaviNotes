@@ -8,20 +8,6 @@ Before writing a single query, it helps to understand what a database actually i
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [1.1. Introduction to MySQL, Client-Server Architecture & InnoDB](#11-introduction-to-mysql-client-server-architecture--innodb "What a database server is and how MySQL is organized")
-- [1.2. Data Types, Databases & Tables (DDL)](#12-data-types-databases--tables-ddl "Creating the structures that will hold your data")
-- [1.3. Basic CRUD Operations (DML)](#13-basic-crud-operations-dml "SELECT, INSERT, UPDATE, DELETE")
-- [1.4. Primary Keys, Foreign Keys & Constraints](#14-primary-keys-foreign-keys--constraints "Linking tables together and protecting data integrity")
-- [1.5. Normalization & E/R Design](#15-normalization--er-design "1NF, 2NF, 3NF and entity-relationship diagrams")
-
-</div>
-
----
-
 ## 1.1. Introduction to MySQL, Client-Server Architecture & InnoDB
 
 A **database** is an organized collection of information, stored so it can be searched, filtered, and updated reliably — think of it as a much smarter, much faster version of a spreadsheet. **MySQL** is a piece of software, called a **relational database management system (RDBMS)**, that creates, stores, and manages databases made of **tables**: grids of rows and columns, very similar to a spreadsheet tab, where each table usually holds one type of thing (customers, products, orders...).

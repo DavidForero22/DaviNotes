@@ -8,20 +8,6 @@ Taking MongoDB from a project on your own computer to a database that real peopl
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [3.1. Multi-Document Transactions](#31-multi-document-transactions "Grouping several changes into one safe unit")
-- [3.2. Replica Sets & Sharding](#32-replica-sets--sharding "High availability and horizontal scalability")
-- [3.3. Security: Authentication, RBAC & Encryption](#33-security-authentication-rbac--encryption "Controlling who can access what")
-- [3.4. Cloud Deployment with MongoDB Atlas](#34-cloud-deployment-with-mongodb-atlas "Managed hosting and backups")
-- [3.5. Integration with Node.js](#35-integration-with-nodejs "The official Node.js driver and the Mongoose ODM")
-
-</div>
-
----
-
 ## 3.1. Multi-Document Transactions
 
 Because MongoDB is often used with embedded documents (section 1.5), a single `updateOne` on one document is already **atomic** by default — it either fully succeeds or fully fails, with no in-between state, even without doing anything extra. But some operations still need to change **several separate documents** together as one all-or-nothing unit, the same way a bank transfer needs two accounts to update together (see section 2.3 of the MySQL guide for the same idea in SQL).

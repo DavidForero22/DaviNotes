@@ -8,20 +8,6 @@ Con los fundamentos ya cubiertos, toca acelerar las búsquedas con índices y re
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [2.1. Indexación en MongoDB](#21-indexación-en-mongodb "Índices simples, compuestos, de texto y geoespaciales")
-- [2.2. Aggregation Pipeline I: Etapas básicas](#22-aggregation-pipeline-i-etapas-básicas "$match, $project, $group, $sort")
-- [2.3. Aggregation Pipeline II: Cruce y desestructuración](#23-aggregation-pipeline-ii-cruce-y-desestructuración "$lookup y $unwind")
-- [2.4. Validación de esquemas](#24-validación-de-esquemas "Forzar una estructura con JSON Schema")
-- [2.5. Patrones de diseño NoSQL](#25-patrones-de-diseño-nosql "Bucket, Subset y Outlier pattern")
-
-</div>
-
----
-
 ## 2.1. Indexación en MongoDB
 
 Igual que MySQL (sección 2.4 de su guía), MongoDB tiene que recorrer cada documento de una colección para satisfacer una consulta a menos que pueda usar un **índice**: una estructura separada que le permite saltar directamente a los documentos que coinciden en lugar de revisarlos uno a uno.

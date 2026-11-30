@@ -8,20 +8,6 @@ Con los fundamentos claros, toca pasar de la teoría a la práctica: construir A
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [2.1. Creación de un servidor HTTP desde cero](#21-creación-de-un-servidor-http-desde-cero "Usando el módulo http de Node")
-- [2.2. Frameworks de desarrollo](#22-frameworks-de-desarrollo "Express.js y Fastify")
-- [2.3. Rutas, Middleware y validación de datos](#23-rutas-middleware-y-validación-de-datos "Estructurar una API")
-- [2.4. Conexión y persistencia con Bases de Datos](#24-conexión-y-persistencia-con-bases-de-datos "Bases de datos SQL y NoSQL")
-- [2.5. Manejo global de errores y Logging](#25-manejo-global-de-errores-y-logging "Mantener una app en producción observable y estable")
-
-</div>
-
----
-
 ## 2.1. Creación de un servidor HTTP desde cero
 
 Antes de recurrir a un framework, vale la pena ver de qué te ahorra exactamente. El módulo `http` incorporado en Node puede levantar un servidor web funcional sin ninguna dependencia externa.

@@ -8,20 +8,6 @@ A database that works on your own computer with test data still needs several th
 
 ---
 
-## Table of Contents
-
-<div id="content-table">
-
-- [3.1. Analyzing & Optimizing Slow Queries with EXPLAIN](#31-analyzing--optimizing-slow-queries-with-explain "Understanding how MySQL executes a query")
-- [3.2. Users, Roles, Permissions & Security](#32-users-roles-permissions--security "GRANT and REVOKE")
-- [3.3. Backup & Restoration Strategies](#33-backup--restoration-strategies "mysqldump and logical vs. physical backups")
-- [3.4. High Availability: Replication & Clustering](#34-high-availability-replication--clustering "Master-Slave replication basics")
-- [3.5. Integration with Node.js](#35-integration-with-nodejs "mysql2 and ORMs like Sequelize or Prisma")
-
-</div>
-
----
-
 ## 3.1. Analyzing & Optimizing Slow Queries with EXPLAIN
 
 When a query feels slow, guessing at the cause rarely works — MySQL can instead show you exactly what it plans to do. Placing `EXPLAIN` before any `SELECT` asks MySQL to describe its execution plan instead of actually running the query.

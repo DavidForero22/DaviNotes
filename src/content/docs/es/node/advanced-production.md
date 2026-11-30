@@ -8,20 +8,6 @@ Una vez que una aplicación funciona, el siguiente paso es hacer que escale, se 
 
 ---
 
-## Tabla de Contenidos
-
-<div id="content-table">
-
-- [3.1. Programación con Streams y Buffers](#31-programación-con-streams-y-buffers "Manejar grandes volúmenes de datos de forma eficiente")
-- [3.2. Concurrencia y multiprocesamiento](#32-concurrencia-y-multiprocesamiento "Worker Threads y Cluster")
-- [3.3. Autenticación y Seguridad](#33-autenticación-y-seguridad "JWT, HTTPS y Helmet")
-- [3.4. Testing](#34-testing "Jest, Vitest y node:test")
-- [3.5. Despliegue y monitoreo](#35-despliegue-y-monitoreo "Variables de entorno, Docker y PM2")
-
-</div>
-
----
-
 ## 3.1. Programación con Streams y Buffers
 
 Cargar en memoria un archivo grande completo (un vídeo, una exportación CSV enorme, un log de varios gigabytes) antes de procesarlo puede agotar la memoria disponible de un servidor. Un **Buffer** es un bloque fijo de datos binarios sin procesar, y un **Stream** procesa los datos como una secuencia de fragmentos pequeños a lo largo del tiempo en lugar de todo de golpe.
