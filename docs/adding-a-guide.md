@@ -100,7 +100,7 @@ Check that:
 
 If the goal is to introduce a technology that doesn't exist yet (e.g. a new language card on the home page), you additionally need to:
 
-1. Add a new `LanguageItem` object to the relevant `Category` (or a new `Category`) in `src/data/languages.ts`, filling in `title`, `desc`, `intro`, `color`, `theme`, `slug`, `icon`, `difficulty` and `prerequisites`. A `Category`'s own `category` label is `Localized` too (`{ en, es }`), since it is shown translated on the home page.
+1. Add a new `LanguageItem` object to the relevant `Category` (or a new `Category`) in `src/data/languages.ts`, filling in `title`, `desc`, `intro`, `theme`, `slug`, `icon`, `difficulty` and `prerequisites`. A `Category`'s own `category` label is `Localized` too (`{ en, es }`), since it is shown translated on the home page.
 2. Create the technology's folder under `src/content/docs/<locale>/<new-technology>/` for each locale.
 3. Every technology conventionally includes an `installation-guide.md` guide, whose slug is exported as `INSTALLATION_GUIDE_SLUG` in `languages.ts` — add it as your first concept for consistency with the rest of the site.
 4. Follow the "Adding a new guide" steps above for each topic you want to document under the new technology.
@@ -154,7 +154,7 @@ Each file follows the same convention as any other guide (a `title` in its front
 
 Run `npm run dev` and check that:
 
-- The technology's landing page (`/<language-slug>`) shows a "Frameworks" section with a collapsible row for the framework, showing its name, short description and difficulty; expanding it lists its concepts, linking to `/<language-slug>/<framework-slug>/<concept-slug>`.
+- The technology's landing page (`/<language-slug>`) shows a "Frameworks" section with a row for the framework, showing its name, short description and difficulty; opening it (only one row is open at a time) lists its concepts as a numbered path, linking to `/<language-slug>/<framework-slug>/<concept-slug>`.
 - Each framework guide renders at that nested URL, with a breadcrumb of `Home / <Language> / <Framework> / <Concept>`, and links to the next lesson of the framework's own path.
 - The language's very last guide (its last `concepts` entry) now shows a "discover frameworks" prompt instead of a "next lesson" link, pointing back to the `#frameworks` section of the landing page.
 - The framework and its content show up in the search of the header.

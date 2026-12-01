@@ -44,7 +44,11 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 - **Dónde:** portada, conceptos clave, frameworks y navegación entre lecciones.
 - **Por qué parece genérico:** todo tiene la misma caja redondeada, así que nada destaca. Los conceptos son una secuencia, pero se muestran como un catálogo.
-- **Solución:** pendiente.
+- **Solución (hecho):**
+  - Portada (hecho): filas con icono, descripción y nivel ([LanguageRow.astro](../src/components/LanguageRow.astro)).
+  - Conceptos clave (hecho): ruta numerada con la guía de instalación como paso 0; ya no hay botón de instalación al final.
+  - Siguiente y anterior lección (hecho): enlaces de texto bajo una línea fina.
+  - Frameworks (hecho): fuera de la ruta principal, cada uno es una fila con su descripción y su nivel; al abrirla (solo una a la vez) muestra sus lecciones como una ruta más pequeña.
 
 ### 4. Portada predecible
 
@@ -60,7 +64,7 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 ### 6. Animaciones sin función
 
-- **Dónde:** aparición escalonada de los conceptos y brillo del botón de instalación ([doc-layout.css](../src/styles/doc-layout.css)); elevación al pasar el cursor en tarjetas ([LanguageCard.astro](../src/components/LanguageCard.astro)) y lecciones ([LessonNav.astro](../src/components/LessonNav.astro)).
+- **Dónde:** ya no queda aparición escalonada ni elevación en tarjetas, lecciones o frameworks. Quedan: el logotipo del menú lateral y el botón de ayuda crecen al pasar el cursor ([SideBar.astro](../src/components/SideBar.astro), [HelpModal.astro](../src/components/HelpModal.astro)), el subrayado animado de los enlaces, el botón de subir y la ventana de ayuda.
 - **Por qué parece genérico:** se mueven sin comunicar nada. La aparición escalonada, además, retrasa la lectura.
 - **Solución:** pendiente.
 

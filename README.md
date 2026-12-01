@@ -62,19 +62,19 @@ Open your browser and navigate to `http://localhost:4321`.
 
 Navigating through DaviNotes is intuitive and designed for quick access to information:
 
-- **Home Page:** A welcome page: what the site is, how the notes are organized, what each difficulty level means and where to start, with a search to check whether a technology has notes. The categorized grid of every technology (e.g., Java, Python, React, HTML) is at the end.
+- **Home Page:** A welcome page: what the site is, how the notes are organized, what each difficulty level means and where to start, with a search to check whether a technology has notes. The categorized list of every technology (e.g., Java, Python, React, HTML), with its level, is at the end.
 
 ![Home page swhocase](/public/images/docs/home-showcase.png)
 
-- **Technology Overview:** Clicking on a technology card takes you to its specific DocIndexLayout. Here you will find:
+- **Technology Overview:** Clicking on a technology takes you to its specific DocIndexLayout. Here you will find:
 
     - **Difficulty Level:** An estimate of the learning curve.
 
     - **Prerequisites:** Concepts recommended before starting.
 
-    - **Key Concepts:** A list of fundamental topics available for reading.
+    - **Key Concepts:** A numbered path that starts with the installation guide (0) and follows the lessons in order.
 
-    - **Frameworks:** If the technology has at least one framework built on top of it (e.g. Laravel for PHP), a collapsible "Frameworks" section lists it right below Key Concepts. Expanding it reveals that framework's own 3 key concepts, each a full guide with its own learning path.
+    - **Frameworks:** If the technology has at least one framework built on top of it (e.g. Laravel for PHP), a "Frameworks" section lists each one as a row with its description and level, right below Key Concepts. Opening a row (only one is open at a time) shows that framework's own lessons as a numbered path, each a full guide with its own learning path.
 
 ![Language index showcase](/public/images/docs/doc-index-showcase.png)
 
@@ -122,7 +122,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `[...path].astro:` The only route of the site. It reads `languages.ts` and the `docs` collection and generates `/`, `/java`, `/java/oop`... for English, and the same pages under `/es/`.
 
-- `DocIndexLayout.astro:` The "Landing Page" of a specific language. It receives the language item from `languages.ts` and uses its colors to theme the UI (buttons, text highlights).
+- `DocIndexLayout.astro:` The "Landing Page" of a specific language. It receives the language item from `languages.ts` and uses its color for the text highlights.
 
 - `DocInfoLayout.astro:` The main wrapper for documentation content. It includes the `ClientRouter` (for View Transitions), the header (logo, `SiteSearch`, help, `LanguagePicker` and, below them, the `Breadcrumbs`) and, in guides, the `SideBar`. Language landing pages have no sidebar.
 
@@ -164,10 +164,9 @@ The heart of the application is located at `data/languages.ts`. This file acts a
 
     interface LanguageItem {
         title: string;       // e.g., "Java"
-        desc: Localized;     // Short description for the home page card
+        desc: Localized;     // Short description for the home page list
         intro: Localized;    // Introduction of the landing page
-        color: string;       // Card glow color on the home page
-        theme: { color: string; dark: string }; // Landing page accent colors
+        theme: { color: string }; // Landing page accent color
         slug: string;        // e.g., "java" -> /java
         icon: string;        // Icon for the sidebar item
         difficulty: "Fundamental" | "Beginner" | "Elementary" | "Intermediate" | "Advanced";

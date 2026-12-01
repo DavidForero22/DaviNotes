@@ -1,0 +1,99 @@
+---
+import DifficultyBadge from "./DifficultyBadge.astro";
+import type { DifficultyLevel } from "../data/languages";
+import type { Lang } from "../i18n/ui";
+
+/**
+ * A language or tool in the list of the home page: its icon, name, description and level.
+ * It is a list item, so the whole list is announced as such.
+ */
+interface Props {
+	title: string;
+	description: string;
+	href: string;
+	icon: string;
+	difficulty: DifficultyLevel;
+	lang: Lang;
+}
+
+const { href, title, description, icon, difficulty, lang } = Astro.props;
+---
+
+<li>
+	<a href={href} class="lang-row">
+		<img src={icon} alt="" class="lang-icon" />
+		<div class="text">
+			<h4>{title}</h4>
+			<p>{description}</p>
+		</div>
+		<span class="level"><DifficultyBadge lang={lang} difficulty={difficulty} /></span>
+		<span class="arrow" aria-hidden="true">&rarr;</span>
+	</a>
+</li>
+
+<style>
+	li {
+		margin: 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.lang-row {
+		display: grid;
+		grid-template-columns: 32px minmax(0, 1fr) auto 20px;
+		align-items: center;
+		gap: 0.25rem 1rem;
+		/* More room on the left, so the icons do not touch the edge of the list */
+		padding: 1.1rem 1rem 1.1rem 1.5rem;
+		color: white;
+		text-decoration: none;
+		transition: background-color 0.2s;
+	}
+
+	.lang-row:hover {
+		background: rgba(167, 139, 250, 0.08);
+	}
+
+	.lang-icon {
+		width: 32px;
+		height: 32px;
+		object-fit: contain;
+	}
+
+	h4 {
+		margin: 0;
+		font-size: 1.25rem;
+	}
+
+	p {
+		margin: 0.15rem 0 0;
+		font-size: 0.95rem;
+		line-height: 1.4;
+	}
+
+	.arrow {
+		color: #a78bfa;
+	}
+
+	/* Small screens: the level goes under the text */
+	@media (max-width: 600px) {
+		.lang-row {
+			grid-template-columns: 32px minmax(0, 1fr) 20px;
+			padding-left: 1rem;
+		}
+
+		.lang-icon {
+			grid-row: 1 / span 2;
+		}
+
+		.level {
+			grid-column: 2;
+			grid-row: 2;
+			margin-top: 0.4rem;
+		}
+
+		.arrow {
+			grid-column: 3;
+			grid-row: 1 / span 2;
+		}
+	}
+</style>

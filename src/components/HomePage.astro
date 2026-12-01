@@ -1,6 +1,6 @@
 ---
 import HomeLayout from "../layouts/HomeLayout.astro";
-import LanguageCard from "./LanguageCard.astro";
+import LanguageRow from "./LanguageRow.astro";
 import LanguagePicker from "./LanguagePicker.astro";
 import DifficultyBadge from "./DifficultyBadge.astro";
 import SiteSearch from "./SiteSearch.astro";
@@ -126,17 +126,18 @@ const jsonLd = [
 					<h3 class="section-title">{pick(section.category, lang)}</h3>
 					<hr />
 
-					<div class="link-card-grid">
+					<ul class="lang-list">
 						{section.items.map((item) => (
-							<LanguageCard
+							<LanguageRow
 								href={languageHref(item, lang)}
 								title={item.title}
 								description={pick(item.desc, lang)}
-								color={item.color}
 								icon={item.icon}
+								difficulty={item.difficulty}
+								lang={lang}
 							/>
 						))}
-					</div>
+					</ul>
 				</div>
 			))
 		}
@@ -241,5 +242,16 @@ const jsonLd = [
 	/* The list already sits inside the page column */
 	.all-technologies .tech-section {
 		width: 100%;
+	}
+
+	.lang-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	/* The rule under the category title is the top edge of its list */
+	.all-technologies hr {
+		margin-bottom: 0;
 	}
 </style>

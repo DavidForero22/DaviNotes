@@ -32,10 +32,8 @@ export interface LanguageItem {
     desc: Localized;
     /** Introduction shown at the top of the language landing page. */
     intro: Localized;
-    /** Card glow color on the home page. */
-    color: string;
-    /** Accent colors used on the language landing page (buttons, highlights). */
-    theme: { color: string; dark: string };
+    /** Accent color used on the language landing page (highlights). */
+    theme: { color: string };
     /** URL segment of the language, e.g. "java" -> /java */
     slug: string;
     icon: string;
@@ -89,8 +87,7 @@ export const languages: Category[] = [
                     en: "Robust, cross-platform object-oriented language.",
                     es: "Lenguaje orientado a objetos, robusto y multiplataforma.",
                 },
-                color: "#f89820",
-                theme: { color: "#f7b72e", dark: "#bd8b20" },
+                theme: { color: "#f7b72e" },
                 slug: "java",
                 icon: "/images/logos/language/java-logo.svg",
                 difficulty: "Intermediate",
@@ -135,8 +132,7 @@ export const languages: Category[] = [
                     en: "Versatile language ideal for scripting, data science, and backend.",
                     es: "Lenguaje versátil, ideal para automatizar tareas, ciencia de datos y servidores.",
                 },
-                color: "#3776ab",
-                theme: { color: "#3776ab", dark: "#295981" },
+                theme: { color: "#3776ab" },
                 slug: "python",
                 icon: "/images/logos/language/python-logo.svg",
                 difficulty: "Beginner",
@@ -181,8 +177,7 @@ export const languages: Category[] = [
                     en: "A widely used server-side scripting language designed for web development.",
                     es: "Un lenguaje de servidor muy utilizado, pensado para el desarrollo web.",
                 },
-                color: "#777bb4",
-                theme: { color: "#777bb4", dark: "#585d8a" },
+                theme: { color: "#777bb4" },
                 slug: "php",
                 icon: "/images/logos/language/php-logo.svg",
                 difficulty: "Elementary",
@@ -235,8 +230,7 @@ export const languages: Category[] = [
                     en: "The web framework for content-driven websites.",
                     es: "El framework web para sitios centrados en el contenido.",
                 },
-                color: "#ff5a03",
-                theme: { color: "#ff5a03", dark: "#c74200" },
+                theme: { color: "#ff5a03" },
                 slug: "astro",
                 icon: "/images/logos/language/astro-logo.svg",
                 difficulty: "Beginner",
@@ -278,8 +272,7 @@ export const languages: Category[] = [
                     en: "A JavaScript library for building interactive user interfaces from reusable components.",
                     es: "Una librería de JavaScript para crear interfaces interactivas a partir de componentes reutilizables.",
                 },
-                color: "#61dafb",
-                theme: { color: "#61dafb", dark: "#4fb2ce" },
+                theme: { color: "#61dafb" },
                 slug: "react",
                 icon: "/images/logos/language/react-logo.svg",
                 difficulty: "Intermediate",
@@ -321,8 +314,7 @@ export const languages: Category[] = [
                     en: "The standard markup language for creating web pages.",
                     es: "El lenguaje de marcado estándar para crear páginas web.",
                 },
-                color: "#e34c26",
-                theme: { color: "#e34c26", dark: "#b03e1d" },
+                theme: { color: "#e34c26" },
                 slug: "html",
                 icon: "/images/logos/language/html-logo.svg",
                 difficulty: "Fundamental",
@@ -369,8 +361,7 @@ export const languages: Category[] = [
                     en: "The distributed version control system every developer needs to know.",
                     es: "El sistema de control de versiones distribuido que todo desarrollador necesita conocer.",
                 },
-                color: "#f05033",
-                theme: { color: "#f05033", dark: "#b23d26" },
+                theme: { color: "#f05033" },
                 slug: "git",
                 icon: "/images/logos/language/git-logo.svg",
                 difficulty: "Beginner",
@@ -421,8 +412,7 @@ export const languages: Category[] = [
                     en: "A JavaScript runtime built on Chrome's V8 engine for server-side development.",
                     es: "Un entorno de ejecución de JavaScript basado en el motor V8 de Chrome para el desarrollo del lado del servidor.",
                 },
-                color: "#339933",
-                theme: { color: "#339933", dark: "#235f24" },
+                theme: { color: "#339933" },
                 slug: "node",
                 icon: "/images/logos/language/nodejs-logo.svg",
                 difficulty: "Intermediate",
@@ -478,8 +468,7 @@ export const languages: Category[] = [
                     en: "A relational database that organizes information in tables, like a set of linked spreadsheets.",
                     es: "Una base de datos relacional que organiza la información en tablas, como un conjunto de hojas de cálculo enlazadas.",
                 },
-                color: "#00758f",
-                theme: { color: "#00758f", dark: "#00435a" },
+                theme: { color: "#00758f" },
                 slug: "mysql",
                 icon: "/images/logos/language/mysql-logo.svg",
                 difficulty: "Beginner",
@@ -530,8 +519,7 @@ export const languages: Category[] = [
                     en: "A document-oriented NoSQL database that stores data as flexible, JSON-like records.",
                     es: "Una base de datos NoSQL orientada a documentos que almacena la información en registros flexibles, similares a JSON.",
                 },
-                color: "#47a248",
-                theme: { color: "#47a248", dark: "#2e6b2f" },
+                theme: { color: "#47a248" },
                 slug: "mongodb",
                 icon: "/images/logos/language/mongodb-logo.svg",
                 difficulty: "Beginner",

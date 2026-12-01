@@ -2,11 +2,12 @@
 import DocsLayout from "./DocInfoLayout.astro";
 import InfoBox from "../components/InfoBox.astro";
 import DifficultyBadge from "../components/DifficultyBadge.astro";
+import LessonPath from "../components/LessonPath.astro";
 import { INSTALLATION_GUIDE_SLUG, type LanguageItem } from "../data/languages";
 import { frameworks } from "../data/frameworks";
 import type { Lang } from "../i18n/ui";
 import { pick, useTranslations } from "../i18n/utils";
-import { getFrameworksForLanguage, getTextColorForBackground, languageHref } from "../utils/utils";
+import { getFrameworksForLanguage, languageHref } from "../utils/utils";
 
 /**
  * Defines the essential configuration properties required to render the landing page.
@@ -21,10 +22,6 @@ const { item, lang } = Astro.props;
 const t = useTranslations(lang);
 
 const color = item.theme.color;
-const colorDark = item.theme.dark;
-const btnTextColor = getTextColorForBackground(color);
-/** The hover background is darker, so its text color is computed separately to keep the contrast. */
-const btnHoverTextColor = getTextColorForBackground(colorDark);
 
 /**
  * The translated title contains a `{lang}` placeholder (e.g. "Apuntes de {lang}").
@@ -32,7 +29,20 @@ const btnHoverTextColor = getTextColorForBackground(colorDark);
  */
 const [titleBefore, titleAfter] = t("index.title").split("{lang}");
 
-const installLink = languageHref(item, lang, INSTALLATION_GUIDE_SLUG);
+/** The path starts with the installation guide (step 0) and follows the lessons in order. */
+const steps = [
+	{
+		href: languageHref(item, lang, INSTALLATION_GUIDE_SLUG),
+		title: t("index.installGuide"),
+		desc: t("index.installDesc", { lang: item.title }),
+	},
+	...item.concepts.map((concept) => ({
+		href: languageHref(item, lang, concept.slug),
+		title: pick(concept.title, lang),
+		desc: pick(concept.desc, lang),
+	})),
+];
+
 const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 ---
 
@@ -51,19 +61,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 
 		<section>
 			<h2>{t("index.keyConcepts")}</h2>
-			<ul class="topic-list">
-				{
-					/* Index will be used in doc-layout.css for calculing the delay time in its animation */
-					item.concepts.map((concept, index) => (
-						<li style={`--i: ${index}`}>
-							<a href={languageHref(item, lang, concept.slug)}>
-								<h3>{pick(concept.title, lang)}</h3>
-								<p>{pick(concept.desc, lang)}</p>
-							</a>
-						</li>
-					))
-				}
-			</ul>
+			<LessonPath steps={steps} start={0} />
 		</section>
 
 		{
@@ -76,48 +74,44 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 						<p class="frameworks-intro">{t("index.frameworksIntro", { lang: item.title })}</p>
 
 						<div class="framework-list">
-							{itemFrameworks.map((framework, index) => (
-								<details class="framework-item" style={`--i: ${index}`}>
+							{itemFrameworks.map((framework) => (
+								<details class="framework-item">
 									<summary>
+										<img src={framework.icon} alt="" class="framework-icon" />
 										<div class="framework-summary-main">
-											<div class="framework-header">
-												<img src={framework.icon} alt="" class="framework-icon" />
-												<h3>{framework.name}</h3>
-											</div>
+											<h3>{framework.name}</h3>
 											<p>{pick(framework.desc, lang)}</p>
 										</div>
-										<div class="framework-summary-meta">
+										<span class="framework-level">
 											<DifficultyBadge lang={lang} difficulty={framework.difficulty} />
-											<svg
-												class="chevron"
-												aria-hidden="true"
-												xmlns="http://www.w3.org/2000/svg"
-												width="18"
-												height="18"
-												viewBox="0 0 24 24"
-												fill="none"
-												stroke="currentColor"
-												stroke-width="2"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-											>
-												<polyline points="6 9 12 15 18 9" />
-											</svg>
-										</div>
+										</span>
+										<svg
+											class="chevron"
+											aria-hidden="true"
+											xmlns="http://www.w3.org/2000/svg"
+											width="18"
+											height="18"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										>
+											<polyline points="6 9 12 15 18 9" />
+										</svg>
 									</summary>
 
 									<div class="framework-concepts">
 										<p class="framework-concepts-label">{t("index.frameworkConcepts")}</p>
-										<ul class="topic-list">
-											{framework.concepts.map((concept, conceptIndex) => (
-												<li style={`--i: ${conceptIndex}`}>
-													<a href={languageHref(item, lang, `${framework.slug}/${concept.slug}`)}>
-														<h3>{pick(concept.title, lang)}</h3>
-														<p>{pick(concept.desc, lang)}</p>
-													</a>
-												</li>
-											))}
-										</ul>
+										<LessonPath
+											compact
+											steps={framework.concepts.map((concept) => ({
+												href: languageHref(item, lang, `${framework.slug}/${concept.slug}`),
+												title: pick(concept.title, lang),
+												desc: pick(concept.desc, lang),
+											}))}
+										/>
 									</div>
 								</details>
 							))}
@@ -127,31 +121,12 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 			)
 		}
 
-		<hr class="divider" />
-
-		<section class="install-section">
-			<div class="cta-container">
-				<h2>{t("index.ctaTitle")}</h2>
-				<p>{t("index.ctaText")}</p>
-
-				<a
-					href={installLink}
-					class="install-btn"
-					title={t("index.installTitle", { lang: item.title })}
-				>
-					{t("index.installGuide")} <span aria-hidden="true">&rarr;</span>
-				</a>
-			</div>
-		</section>
 	</div>
 </DocsLayout>
 
 <style
 	define:vars={{
 		themeColor: color,
-		themeColorDark: colorDark,
-		themeTextColor: btnTextColor,
-		themeHoverTextColor: btnHoverTextColor,
 	}}
 >
 	/*
@@ -163,134 +138,111 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 		color: var(--themeColor);
 	}
 
-	.topic-list a:hover {
-		border-color: var(--themeColor);
-	}
-
 	.frameworks-intro {
 		color: #a1a1aa;
 		margin-top: -0.5rem;
 		margin-bottom: 1.5rem;
 	}
 
+	/* Each framework is a row like the ones of the home page; opened, it shows its lessons */
 	.framework-list {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
 	}
 
 	.framework-item {
-		background: #1e2127;
-		border: 1px solid rgba(255, 255, 255, 0.05);
-		border-radius: 8px;
-		opacity: 0;
-		animation: fadeInUp 0.6s ease-out forwards;
-		animation-delay: calc(var(--i) * 0.1s);
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 	}
 
 	.framework-item[open] {
-		border-color: var(--themeColor);
+		background: rgba(167, 139, 250, 0.06);
 	}
 
 	.framework-item summary {
-		display: flex;
+		display: grid;
+		grid-template-columns: 32px minmax(0, 1fr) auto 20px;
 		align-items: center;
-		justify-content: space-between;
-		flex-wrap: wrap;
-		gap: 1rem;
-		padding: 1.25rem 1.5rem;
+		gap: 0.25rem 1rem;
+		/* More room on the left, as in the list of the home page */
+		padding: 1.1rem 1rem 1.1rem 1.5rem;
 		cursor: pointer;
 		list-style: none;
+		transition: background-color 0.2s;
+	}
+
+	.framework-item summary:hover {
+		background: rgba(167, 139, 250, 0.08);
 	}
 
 	.framework-item summary::-webkit-details-marker {
 		display: none;
 	}
 
-	.framework-summary-main {
-		flex: 1 1 14rem;
-		min-width: 0;
+	.framework-icon {
+		width: 32px;
+		height: 32px;
+		object-fit: contain;
 	}
 
 	.framework-summary-main h3 {
-		margin: 0 0 0.35rem 0;
+		margin: 0;
 		color: white;
+		font-size: 1.25rem;
 	}
 
 	.framework-summary-main p {
-		margin: 0;
-		color: #888;
-		font-size: 0.9rem;
-	}
-
-	.framework-summary-meta {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-		flex-shrink: 0;
+		margin: 0.15rem 0 0;
+		font-size: 0.95rem;
+		line-height: 1.4;
 	}
 
 	.chevron {
-		color: #888;
+		justify-self: center;
+		color: #a78bfa;
 		transition: transform 0.2s ease;
 	}
 
 	.framework-item[open] .chevron {
-		color: var(--themeColor);
 		transform: rotate(180deg);
 	}
 
+	/* Lined up with the text of the row, under its name */
 	.framework-concepts {
-		padding: 0 1.5rem 1.5rem;
-		border-top: 1px solid rgba(255, 255, 255, 0.05);
-		padding-top: 1.5rem;
-		margin-top: -0.25rem;
+		padding: 0.25rem 1rem 1.5rem 4.5rem;
 	}
 
 	.framework-concepts-label {
-		margin: 0 0 0.75rem;
+		margin: 0 0 1rem;
 		font-size: 0.75rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		color: var(--text-muted);
 	}
 
-	.framework-concepts .topic-list {
-		gap: 0.75rem;
-	}
+	/* Small screens: the level goes under the text */
+	@media (max-width: 600px) {
+		.framework-item summary {
+			grid-template-columns: 32px minmax(0, 1fr) 20px;
+			padding-left: 1rem;
+		}
 
-	.framework-concepts .topic-list a {
-		padding: 1rem 1.25rem;
-		background: #0d0f14;
-	}
+		.framework-icon {
+			grid-row: 1 / span 2;
+		}
 
-	.install-btn {
-		background-color: var(--themeColor);
-		color: var(--themeTextColor);
-	}
+		.framework-level {
+			grid-column: 2;
+			grid-row: 2;
+			margin-top: 0.4rem;
+		}
 
-	.install-btn:hover {
-		background-color: var(--themeColorDark);
-		color: var(--themeHoverTextColor);
-	}
+		.chevron {
+			grid-column: 3;
+			grid-row: 1 / span 2;
+		}
 
-	.framework-header {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		margin-bottom: 4px;
-	}
-
-	.framework-header h3 {
-		margin: 0;
-	}
-
-	.framework-icon {
-		width: 28px;
-		min-width: 24px;
-		max-width: 36px;
-		height: auto;
-		object-fit: contain;
+		.framework-concepts {
+			padding: 0.25rem 1rem 1.5rem;
+		}
 	}
 </style>
 
@@ -300,7 +252,8 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 	 * `<details>` toggling has no transition of its own. Intercepts the click on `<summary>`,
 	 * runs a height animation with the Web Animations API, and only flips the `open` attribute
 	 * once it finishes (closing) or right before it starts (opening), so CSS driven by `[open]`
-	 * (border color, chevron rotation) stays in sync with what is visually happening.
+	 * (background, chevron rotation) stays in sync with what is visually happening.
+	 * Only one row is open at a time: opening one closes the others, with the same animation.
 	 */
 	const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -322,11 +275,18 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 				details.style.overflow = "hidden";
 
 				if (isClosing || !details.open) {
+					closeOthers();
 					open();
 				} else if (isExpanding || details.open) {
 					shrink();
 				}
 			});
+
+			function closeOthers() {
+				details.parentElement?.querySelectorAll<HTMLDetailsElement>(".framework-item[open]").forEach((other) => {
+					if (other !== details) other.querySelector("summary")?.click();
+				});
+			}
 
 			function shrink() {
 				isClosing = true;

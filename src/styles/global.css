@@ -166,22 +166,6 @@ p, li {
 }
 
 /* ================================
-   Card & Grid Layouts
-   ================================ */
-.link-card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(24ch, 1fr));
-    justify-content: center;
-    gap: 1.5rem;
-    padding: 0;
-}
-.link-card-grid h4 {
-	margin: 0;
-	display: flex;
-	justify-content: space-between;
-}
-
-/* ================================
    .nav-divigation & Links
    ================================ */
 .nav-div li {
