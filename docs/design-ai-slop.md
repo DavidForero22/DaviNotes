@@ -54,13 +54,13 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 - **Dónde:** [HomePage.astro](../src/components/HomePage.astro).
 - **Por qué parece genérico:** titular centrado y subtítulo corto. La cuadrícula de tarjetas ya está al final y los niveles y por dónde empezar ya se ven; queda por decidir el aspecto de la cabecera.
-- **Solución:** pendiente.
+- **Solución (hecho):** la portada es una pregunta, «¿Qué quieres aprender?», con un titular enorme que sube palabra a palabra y un buscador grande que sugiere nombres. Debajo, tres frases sobre cómo funcionan los apuntes y un enlace a la página nueva «Todos los lenguajes y herramientas» ([TechnologiesPage.astro](../src/components/TechnologiesPage.astro)), donde está el listado con filtro por categoría.
 
 ### 5. Rejilla de puntos de fondo
 
 - **Dónde:** portada (`.background-grid` en [global.css](../src/styles/global.css)).
 - **Por qué parece genérico:** adorno de plantilla que no aporta nada al contenido.
-- **Solución:** pendiente.
+- **Solución (hecho):** quitada de la portada y de la 404.
 
 ### 6. Animaciones sin función
 

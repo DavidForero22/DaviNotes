@@ -2,7 +2,7 @@
 
 This document explains how to add a new guide (topic/concept) to an existing technology, or update an existing one, in DaviNotes.
 
-> Looking to add a brand new technology (e.g. a new language card on the home page) instead of a topic inside an existing one? The same files apply, but you will also need to add a new `LanguageItem` entry to `src/data/languages.ts` (see step 1) instead of just a new `Concept`. Looking to add a framework built on top of an existing language (e.g. Laravel for PHP) instead? See ["Adding a new framework"](#adding-a-new-framework-optional) — frameworks live in a separate file, `src/data/frameworks.ts`.
+> Looking to add a brand new technology (e.g. a new language on the technologies page) instead of a topic inside an existing one? The same files apply, but you will also need to add a new `LanguageItem` entry to `src/data/languages.ts` (see step 1) instead of just a new `Concept`. Looking to add a framework built on top of an existing language (e.g. Laravel for PHP) instead? See ["Adding a new framework"](#adding-a-new-framework-optional) — frameworks live in a separate file, `src/data/frameworks.ts`.
 
 ## Overview
 
@@ -98,7 +98,7 @@ Check that:
 
 ## Adding a brand new technology (optional)
 
-If the goal is to introduce a technology that doesn't exist yet (e.g. a new language card on the home page), you additionally need to:
+If the goal is to introduce a technology that doesn't exist yet (e.g. a new language on the technologies page), you additionally need to:
 
 1. Add a new `LanguageItem` object to the relevant `Category` (or a new `Category`) in `src/data/languages.ts`, filling in `title`, `desc`, `intro`, `theme`, `slug`, `icon`, `difficulty` and `prerequisites`. A `Category`'s own `category` label is `Localized` too (`{ en, es }`), since it is shown translated on the home page.
 2. Create the technology's folder under `src/content/docs/<locale>/<new-technology>/` for each locale.

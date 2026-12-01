@@ -2,7 +2,7 @@ import { INSTALLATION_GUIDE_SLUG, languages } from "../data/languages";
 import { frameworks } from "../data/frameworks";
 import type { Lang } from "../i18n/ui";
 import { localizePath, normalizePath, pick, stripLang, useTranslations } from "../i18n/utils";
-import { getAllLanguageItems } from "./utils";
+import { TECHNOLOGIES_SLUG, getAllLanguageItems } from "./utils";
 
 export type Breadcrumb = { label: string; href: string };
 
@@ -27,6 +27,7 @@ export function getBreadcrumbs(pathname: string, lang: Lang): Breadcrumb[] {
 			: undefined;
 
 	const getLabel = (segment: string, index: number) => {
+		if (index === 0 && segment === TECHNOLOGIES_SLUG) return t("nav.technologies");
 		if (index === 0 && item) return item.title;
 		if (index === 1 && framework) return framework.name;
 		if (segment === INSTALLATION_GUIDE_SLUG) return t("index.installGuide");

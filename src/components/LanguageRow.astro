@@ -4,7 +4,7 @@ import type { DifficultyLevel } from "../data/languages";
 import type { Lang } from "../i18n/ui";
 
 /**
- * A language or tool in the list of the home page: its icon, name, description and level.
+ * A language or tool in the list of the technologies page: its icon, name, description and level.
  * It is a list item, so the whole list is announced as such.
  */
 interface Props {
@@ -14,16 +14,18 @@ interface Props {
 	icon: string;
 	difficulty: DifficultyLevel;
 	lang: Lang;
+	/** Position in the list: the rows appear one after another. */
+	index?: number;
 }
 
-const { href, title, description, icon, difficulty, lang } = Astro.props;
+const { href, title, description, icon, difficulty, lang, index = 0 } = Astro.props;
 ---
 
-<li>
+<li style={`--i: ${index}`}>
 	<a href={href} class="lang-row">
 		<img src={icon} alt="" class="lang-icon" />
 		<div class="text">
-			<h4>{title}</h4>
+			<h3>{title}</h3>
 			<p>{description}</p>
 		</div>
 		<span class="level"><DifficultyBadge lang={lang} difficulty={difficulty} /></span>
@@ -35,6 +37,28 @@ const { href, title, description, icon, difficulty, lang } = Astro.props;
 	li {
 		margin: 0;
 		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+		opacity: 0;
+		animation: row-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+		/* `--base` is set to 0s by the page when it shows the rows again after a filter */
+		animation-delay: calc(var(--i, 0) * 55ms + var(--base, 0.4s));
+	}
+
+	@keyframes row-in {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		li {
+			opacity: 1;
+			animation: none;
+		}
 	}
 
 	.lang-row {
@@ -59,7 +83,7 @@ const { href, title, description, icon, difficulty, lang } = Astro.props;
 		object-fit: contain;
 	}
 
-	h4 {
+	h3 {
 		margin: 0;
 		font-size: 1.25rem;
 	}

@@ -15,7 +15,7 @@ const t = useTranslations(defaultLang);
 const title = (code: (typeof langs)[number]) => `DaviNotes | ${useTranslations(code)("404.title")}`;
 ---
 
-<HomeLayout title={title(defaultLang)} description={t("404.description")} lang={defaultLang} noindex plain>
+<HomeLayout title={title(defaultLang)} description={t("404.description")} lang={defaultLang} noindex>
 	<div id="not-found">
 		<NotFound lang={defaultLang} />
 	</div>

@@ -62,7 +62,9 @@ Open your browser and navigate to `http://localhost:4321`.
 
 Navigating through DaviNotes is intuitive and designed for quick access to information:
 
-- **Home Page:** A welcome page: what the site is, how the notes are organized, what each difficulty level means and where to start, with a search to check whether a technology has notes. The categorized list of every technology (e.g., Java, Python, React, HTML), with its level, is at the end.
+- **Home Page:** A single question, "What do you want to learn?", answered by a big search that checks whether a language or tool has notes. Below it, three short statements explain how the notes work, and a link leads to the page that lists everything.
+
+- **All languages and tools:** The page `/technologies`, with every language and tool grouped by category, each with its level, a filter by category and the explanation of each level.
 
 ![Home page swhocase](/public/images/docs/home-showcase.png)
 
@@ -80,7 +82,7 @@ Navigating through DaviNotes is intuitive and designed for quick access to infor
 
 - **Documentation Pages:** Inside a topic (e.g., "Basic Syntax" or "Hooks"), you can read the detailed documentation.
 
-- **Help System:** A built-in, accessible help modal is located next to the language selector in the header of every page except the home page, which shows that information itself. It provides quick guidance for newcomers, explaining the site's purpose, a breakdown of difficulty levels, and recommended starting paths.
+- **Help System:** A built-in, accessible help modal is located next to the language selector in the header of every page except the home page. It provides quick guidance for newcomers, explaining the site's purpose, a breakdown of difficulty levels, and recommended starting paths.
 
 ![Language documentation showcase](/public/images/docs/doc-showcase.png)
 
@@ -111,7 +113,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
     ├───i18n                # Interface translations (ui.ts) and language helpers (utils.ts)
     ├───layouts             # Page wrappers (HomeLayout, DocInfoLayout, DocIndexLayout)
     ├───pages
-    │   ├───[...path].astro # Generates home, language/framework landing pages and guides for every language
+    │   ├───[...path].astro # Generates home, the technologies page, language/framework landing pages and guides for every language
     │   └───404.astro
     ├───styles              # Global and layout-specific CSS
     ├───utils               # Utility functions (colors, sorting, localized links)
@@ -130,13 +132,15 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `LanguagePicker.astro:` Links to the current page in every available language. It is shown on the home page and in the header of every other page.
 
-- `SiteSearch.astro:` The only search of the site, placed in the header. It lists the matching languages and tools first, then lessons, then matches in the text of the guides. The index of each locale is a static file generated at build time (`pages/search/[lang].json.ts`, built by `utils/search.ts`) and downloaded the first time the field is used. Text matches link to their section and, in browsers that support text fragments, highlight the searched word.
+- `SiteSearch.astro:` The only search of the site: in the header, and as the big, bare field of the home page and of the 404. It lists the matching languages and tools first, then lessons, then matches in the text of the guides. The index of each locale is a static file generated at build time (`pages/search/[lang].json.ts`, built by `utils/search.ts`) and downloaded the first time the field is used. Text matches link to their section and, in browsers that support text fragments, highlight the searched word.
 
 - `DiscoverFrameworks.astro:` Shown instead of the "next lesson" button at the bottom of a language's very last guide, when that language has at least one framework. Links back to the "Frameworks" section of the language's landing page.
 
 - `HelpModal.astro:` A native HTML `<dialog>` component that acts as a quick-reference guide for beginners. It features custom entry/exit animations, backdrop click-to-close behavior, and full multi-language support.
 
 - `NotFound.astro:` The "page not found" screen: header, notebook icon, search and a link home. `pages/404.astro` renders it once per locale and shows the one matching the missing URL.
+
+- `TechnologiesPage.astro:` The page that lists every language and tool, grouped by category, with the level of each one. The filter by category is added by the browser; without it the whole list is simply there. Each row is a `LanguageRow.astro`.
 
 ### 2. Core Data Model
 

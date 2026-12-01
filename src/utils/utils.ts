@@ -62,6 +62,14 @@ export function getFrameworksForLanguage(frameworks: Framework[], languageSlug: 
 	return frameworks.filter((framework) => framework.language === languageSlug);
 }
 
+/** URL segment of the page that lists every language and tool. */
+export const TECHNOLOGIES_SLUG = "technologies";
+
+/** Localized URL of the page that lists every language and tool. */
+export function technologiesHref(lang: Lang): string {
+	return localizePath(`/${TECHNOLOGIES_SLUG}`, lang);
+}
+
 /**
  * Builds the localized URL of a language landing page or one of its pages.
  * languageHref(java, "es") -> "/es/java"

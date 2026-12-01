@@ -1,0 +1,262 @@
+---
+import DocInfoLayout from "../layouts/DocInfoLayout.astro";
+import DifficultyBadge from "./DifficultyBadge.astro";
+import LanguageRow from "./LanguageRow.astro";
+import { languages, type DifficultyLevel } from "../data/languages";
+import type { Lang, UIKey } from "../i18n/ui";
+import { pick, useTranslations } from "../i18n/utils";
+import { getSortedCategories, languageHref } from "../utils/utils";
+
+/**
+ * Every language and tool with notes, grouped by category, with the level of each one.
+ * The filter by category is added by the browser; without it the whole list is simply there.
+ */
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const sections = getSortedCategories(languages);
+
+const levels: { level: DifficultyLevel; text: UIKey }[] = [
+	{ level: "Fundamental", text: "help.diff.fund" },
+	{ level: "Beginner", text: "help.diff.beg" },
+	{ level: "Elementary", text: "help.diff.elem" },
+	{ level: "Intermediate", text: "help.diff.int" },
+	{ level: "Advanced", text: "help.diff.adv" },
+];
+
+/** Position of each row in the whole page, so they appear one after another. */
+let position = 0;
+---
+
+<DocInfoLayout title={t("technologies.title")} description={t("technologies.description")} lang={lang}>
+	<div class="technologies">
+		<h1>
+			<span class="mask"><span>{t("technologies.title")}</span></span>
+		</h1>
+		<p class="lead">{t("technologies.lead")}</p>
+
+		<div class="chips" role="group" aria-label={t("technologies.filter")} data-chips hidden>
+			<button type="button" class="chip" aria-pressed="true" data-category="all">{t("technologies.all")}</button>
+			{
+				sections.map((section, index) => (
+					<button type="button" class="chip" aria-pressed="false" data-category={String(index)}>
+						{pick(section.category, lang)}
+					</button>
+				))
+			}
+		</div>
+
+		<div class="groups">
+			{
+				sections.map((section, index) => (
+					<section class="group" data-category={String(index)} aria-labelledby={`category-${index}`}>
+						<h2 id={`category-${index}`}>{pick(section.category, lang)}</h2>
+						<ul class="lang-list">
+							{section.items.map((item) => (
+								<LanguageRow
+									index={position++}
+									href={languageHref(item, lang)}
+									title={item.title}
+									description={pick(item.desc, lang)}
+									icon={item.icon}
+									difficulty={item.difficulty}
+									lang={lang}
+								/>
+							))}
+						</ul>
+					</section>
+				))
+			}
+		</div>
+
+		<section class="levels" aria-labelledby="levels-title">
+			<h2 id="levels-title">{t("technologies.levels")}</h2>
+			<dl>
+				{
+					levels.map(({ level, text }) => (
+						<div>
+							<dt>
+								<DifficultyBadge lang={lang} difficulty={level} />
+							</dt>
+							<dd>{t(text)}</dd>
+						</div>
+					))
+				}
+			</dl>
+		</section>
+	</div>
+</DocInfoLayout>
+
+<style>
+	.technologies h1 {
+		margin: 0;
+		font-size: clamp(2rem, 6vw, 3.4rem);
+		font-weight: 800;
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+
+	/* The title rises into view from under its own line */
+	.mask {
+		display: block;
+		overflow: hidden;
+		padding-bottom: 0.08em;
+	}
+
+	.mask > span {
+		display: block;
+		transform: translateY(105%);
+		animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+	}
+
+	.lead {
+		max-width: 56ch;
+		margin: 0.9rem 0 0;
+		color: #a1a1aa;
+		opacity: 0;
+		animation: up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s forwards;
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 2rem;
+		opacity: 0;
+		animation: up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s forwards;
+	}
+
+	.chip {
+		padding: 0.4rem 0.9rem;
+		border: 1px solid rgba(255, 255, 255, 0.2);
+		border-radius: 8px;
+		background: transparent;
+		color: #c4c4cc;
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+		transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+	}
+
+	.chip:hover {
+		border-color: #a78bfa;
+	}
+
+	.chip[aria-pressed="true"] {
+		border-color: #a78bfa;
+		background: rgba(136, 58, 234, 0.18);
+		color: white;
+	}
+
+	.group h2 {
+		margin: 2.5rem 0 0.75rem;
+		color: white;
+		font-size: 1.5rem;
+	}
+
+	.lang-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	.levels {
+		margin-top: 4rem;
+	}
+
+	.levels h2 {
+		margin: 0 0 1rem;
+		color: white;
+		font-size: 1.5rem;
+	}
+
+	.levels dl {
+		margin: 0;
+	}
+
+	.levels dl div {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+		align-items: baseline;
+		gap: 0.25rem 1rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.levels dd {
+		margin: 0;
+		color: #a1a1aa;
+		line-height: 1.5;
+	}
+
+	@media (max-width: 600px) {
+		.levels dl div {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@keyframes rise {
+		to {
+			transform: none;
+		}
+	}
+
+	@keyframes up {
+		from {
+			opacity: 0;
+			transform: translateY(12px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mask > span {
+			transform: none;
+			animation: none;
+		}
+
+		.lead,
+		.chips {
+			opacity: 1;
+			animation: none;
+		}
+	}
+</style>
+
+<script>
+	/** Shows only the chosen category, and replays the entrance of the rows that stay. */
+	document.addEventListener("astro:page-load", () => {
+		const chips = document.querySelector<HTMLElement>("[data-chips]");
+		const groups = document.querySelector<HTMLElement>(".groups");
+		if (!chips || !groups) return;
+
+		chips.hidden = false;
+
+		chips.addEventListener("click", (event) => {
+			const chip = (event.target as HTMLElement).closest<HTMLButtonElement>(".chip");
+			if (!chip) return;
+
+			chips.querySelectorAll(".chip").forEach((other) => other.setAttribute("aria-pressed", String(other === chip)));
+
+			// The rows that stay do not wait for the entrance delay of the first load
+			groups.style.setProperty("--base", "0s");
+			groups.querySelectorAll<HTMLElement>(".group").forEach((group) => {
+				group.hidden = chip.dataset.category !== "all" && group.dataset.category !== chip.dataset.category;
+				if (group.hidden) return;
+				group.querySelectorAll<HTMLElement>("li").forEach((row, index) => {
+					row.style.setProperty("--i", String(index));
+					row.style.animation = "none";
+					void row.offsetWidth;
+					row.style.animation = "";
+				});
+			});
+		});
+	});
+</script>

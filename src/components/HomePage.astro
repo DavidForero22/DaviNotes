@@ -1,50 +1,39 @@
 ---
 import HomeLayout from "../layouts/HomeLayout.astro";
-import LanguageRow from "./LanguageRow.astro";
 import LanguagePicker from "./LanguagePicker.astro";
-import DifficultyBadge from "./DifficultyBadge.astro";
 import SiteSearch from "./SiteSearch.astro";
 import "../styles/global.css";
-import { languages, type DifficultyLevel } from "../data/languages";
-import type { Lang, UIKey } from "../i18n/ui";
-import { pick, useTranslations } from "../i18n/utils";
-import { getAllLanguageItems, getSortedCategories, languageHref } from "../utils/utils";
+import { languages } from "../data/languages";
+import type { Lang } from "../i18n/ui";
+import { localizePath, useTranslations } from "../i18n/utils";
+import { getAllLanguageItems, languageHref, technologiesHref } from "../utils/utils";
 
+/**
+ * The home page is a question: what do you want to learn? The search answers it, and the rest
+ * (how the notes work, and the way to the full list of languages and tools) is below the fold.
+ */
 interface Props {
 	lang: Lang;
 }
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const sortedLanguages = getSortedCategories(languages);
+const items = getAllLanguageItems(languages);
 
-/** How the notes are organized, in the order a visitor meets each part. */
-const organization: { title: UIKey; text: UIKey }[] = [
-	{ title: "home.indexTitle", text: "home.indexText" },
-	{ title: "home.pathTitle", text: "home.pathText" },
-	{ title: "home.lessonTitle", text: "home.lessonText" },
-	{ title: "home.findTitle", text: "home.findText" },
-];
+/** The question is split into words so each one can rise on its own; the last one is highlighted. */
+const words = t("home.question").split(" ");
 
-const levels: { level: DifficultyLevel; text: UIKey }[] = [
-	{ level: "Fundamental", text: "help.diff.fund" },
-	{ level: "Beginner", text: "help.diff.beg" },
-	{ level: "Elementary", text: "help.diff.elem" },
-	{ level: "Intermediate", text: "help.diff.int" },
-	{ level: "Advanced", text: "help.diff.adv" },
-];
+/** The empty field suggests these names, one after another. */
+const suggestions = items.map((item) => item.title);
 
-/** Suggested first steps for somebody who has never programmed. */
-const startingPoints = (
-	[
-		["html", "home.startHtml"],
-		["python", "home.startPython"],
-		["astro", "home.startAstro"],
-	] as const
-).flatMap(([slug, text]) => {
-	const item = getAllLanguageItems(languages).find((language) => language.slug === slug);
-	return item ? [{ item, text }] : [];
-});
+/** The text of the last statement links to two languages: their names replace the placeholders. */
+const links: Record<string, { href: string; title: string } | undefined> = Object.fromEntries(
+	(["python", "astro"] as const).map((slug) => {
+		const item = items.find((entry) => entry.slug === slug);
+		return [`{${slug}}`, item && { href: languageHref(item, lang), title: item.title }];
+	}),
+);
+const firstText = t("home.firstText").split(/(\{python\}|\{astro\})/);
 
 /** The home page describes the site as a whole (WebSite structured data). */
 const jsonLd = [
@@ -61,197 +50,347 @@ const jsonLd = [
 ---
 
 <HomeLayout title="DaviNotes" description={t("home.description")} lang={lang} jsonLd={jsonLd}>
-	<div class="home-top-bar">
-		<LanguagePicker lang={lang} />
-	</div>
-
-	<header class="hero home-column">
-		<h1>Davi<span class="brand-mark">Notes</span></h1>
-		<p class="subtitle">{t("home.subtitle")}</p>
-		<p class="home-intro">{t("home.intro")}</p>
-
-		<div class="home-search">
-			<p class="home-search-title">{t("home.searchTitle")}</p>
-			<SiteSearch lang={lang} variant="page" />
-			<a class="home-link" href="#technologies">{t("search.all")}</a>
-		</div>
+	<header class="bar">
+		<a class="brand" href={localizePath("/", lang)} aria-current="page" title={t("nav.goHome")}>
+			Davi<span class="brand-mark">Notes</span>
+		</a>
+		<div class="picker"><LanguagePicker lang={lang} /></div>
 	</header>
 
-	<section class="home-column" aria-labelledby="organization-title">
-		<h2 class="section-title" id="organization-title">{t("home.organizationTitle")}</h2>
-		<hr />
-		<ul class="home-list">
-			{organization.map(({ title, text }) => (
-				<li>
-					<strong>{t(title)}</strong> {t(text)}
-				</li>
-			))}
-		</ul>
-	</section>
+	<main>
+		<section class="hero">
+			<h1>
+				{
+					words.map((word, index) => (
+						<>
+							<span class="word">
+								<span class:list={["rise", { accent: index === words.length - 1 }]} style={`--i: ${index}`}>
+									{word}
+								</span>
+							</span>
+							{index < words.length - 1 ? " " : ""}
+						</>
+					))
+				}
+			</h1>
 
-	<section class="home-column" aria-labelledby="levels-title">
-		<h2 class="section-title" id="levels-title">{t("home.levelsTitle")}</h2>
-		<hr />
-		<dl class="level-list">
-			{levels.map(({ level, text }) => (
-				<div>
-					<dt>
-						<DifficultyBadge lang={lang} difficulty={level} />
-					</dt>
-					<dd>{t(text)}</dd>
-				</div>
-			))}
-		</dl>
-	</section>
+			<div class="find">
+				<SiteSearch lang={lang} variant="hero" suggestions={suggestions} />
+			</div>
+			<p class="hint">{t("home.hint")}</p>
 
-	<section class="home-column" aria-labelledby="start-title">
-		<h2 class="section-title" id="start-title">{t("home.startTitle")}</h2>
-		<hr />
-		<p>{t("home.startText")}</p>
-		<ul class="home-list">
-			{startingPoints.map(({ item, text }) => (
-				<li>
-					<a class="home-link" href={languageHref(item, lang)}>{item.title}</a> {t(text)}
-				</li>
-			))}
-		</ul>
-	</section>
+			<a class="cue" href="#how">{t("home.cue")} <span aria-hidden="true">↓</span></a>
+		</section>
 
-	<section class="home-column all-technologies" id="technologies" aria-labelledby="technologies-title">
-		<h2 class="all-title" id="technologies-title">{t("home.allTitle")}</h2>
+		<section class="how" id="how" aria-labelledby="how-title">
+			<h2 id="how-title">{t("home.subtitle")}</h2>
+			<p class="intro">{t("home.intro")}</p>
 
-		{
-			sortedLanguages.map((section) => (
-				<div class="tech-section">
-					<h3 class="section-title">{pick(section.category, lang)}</h3>
-					<hr />
+			<div class="statement">
+				<p class="big">{t("home.indexTitle")}</p>
+				<p class="small">{t("home.indexText")}</p>
+			</div>
+			<div class="statement">
+				<p class="big">{t("home.pathTitle")}</p>
+				<p class="small">{t("home.pathText")}</p>
+			</div>
+			<div class="statement">
+				<p class="big">{t("home.firstTitle")}</p>
+				<p class="small">
+					{
+						firstText.map((part) => {
+							const link = links[part];
+							return link ? <a href={link.href}>{link.title}</a> : part;
+						})
+					}
+				</p>
+			</div>
+		</section>
 
-					<ul class="lang-list">
-						{section.items.map((item) => (
-							<LanguageRow
-								href={languageHref(item, lang)}
-								title={item.title}
-								description={pick(item.desc, lang)}
-								icon={item.icon}
-								difficulty={item.difficulty}
-								lang={lang}
-							/>
-						))}
-					</ul>
-				</div>
-			))
-		}
-	</section>
+		<a class="all" href={technologiesHref(lang)}>
+			<span>{t("search.all")}</span>
+			<span class="arrow" aria-hidden="true">
+				<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M5 12h14M13 6l6 6-6 6" />
+				</svg>
+			</span>
+		</a>
+	</main>
 </HomeLayout>
 
 <style>
-	.home-column {
-		width: min(52rem, calc(100% - 2.5rem));
-		margin-inline: auto;
+	:root {
+		--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 	}
 
-	section.home-column {
-		margin-bottom: 2.5rem;
+	.bar,
+	.hero,
+	.how,
+	.all {
+		box-sizing: border-box;
 	}
 
-	.home-column p,
-	.home-column li,
-	.home-column dd {
+	/* ---------- Top bar ---------- */
+	.bar {
+		position: absolute;
+		inset: 0 0 auto 0;
+		z-index: 2;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 1.25rem clamp(1.25rem, 5vw, 4rem);
+	}
+
+	.brand {
+		color: white;
+		font-size: 1.25rem;
+		font-weight: 700;
+		text-decoration: none;
+		opacity: 0;
+		animation: fade 0.8s ease 0.9s forwards;
+	}
+
+	.picker {
+		opacity: 0;
+		animation: fade 0.8s ease 0.9s forwards;
+	}
+
+	/* ---------- The question ---------- */
+	.hero {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		max-width: 84rem;
+		min-height: 100svh;
+		margin: 0 auto;
+		padding: 6rem clamp(1.25rem, 5vw, 4rem) 4rem;
+	}
+
+	.hero h1 {
+		max-width: 13ch;
+		margin: 0;
+		font-size: clamp(3.2rem, 10.5vw, 9rem);
+		font-weight: 800;
+		line-height: 0.98;
+		letter-spacing: -0.04em;
+	}
+
+	/* Each word is cut off by its box and rises into it; the padding keeps accents and tails in view */
+	.word {
+		display: inline-block;
+		overflow: hidden;
+		vertical-align: top;
+		padding: 0.08em 0.02em 0.14em;
+		margin: -0.08em -0.02em -0.14em;
+	}
+
+	.rise {
+		display: inline-block;
+		transform: translateY(115%);
+		animation: rise 1s var(--ease) forwards;
+		animation-delay: calc(0.15s + var(--i) * 0.09s);
+	}
+
+	.accent {
+		color: #a78bfa;
+	}
+
+	/* Above the hint and the cue, so the results of the search never go under them */
+	.find {
+		position: relative;
+		z-index: 3;
+		max-width: 44rem;
+		margin-top: clamp(1.5rem, 4vw, 3rem);
+	}
+
+	.hint {
+		margin: 0.9rem 0 0;
+		color: #94949e;
+		opacity: 0;
+		animation: fade 0.8s ease 1.5s forwards;
+	}
+
+	.cue {
+		width: max-content;
+		margin-top: auto;
+		padding-top: 3rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		color: #a1a1aa;
+		text-decoration: none;
+		opacity: 0;
+		animation: fade 0.8s ease 1.8s forwards;
+	}
+
+	.cue:hover {
+		color: white;
+	}
+
+	.cue span {
+		display: inline-block;
+		animation: bob 2.2s ease-in-out infinite;
+	}
+
+	/* ---------- How it works: three statements, each one a little further to the right ---------- */
+	.how {
+		max-width: 84rem;
+		margin: 0 auto;
+		padding: 4rem clamp(1.25rem, 5vw, 4rem) 6rem;
+	}
+
+	.how h2 {
+		margin: 0 0 1rem;
+		color: #94949e;
+		font-size: 0.95rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.intro {
+		max-width: 56ch;
+		margin: 0 0 2.5rem;
+		color: #a1a1aa;
 		line-height: 1.6;
 	}
 
-	.home-intro {
-		max-width: 55ch;
-		margin: 1rem auto 0;
+	.statement {
+		padding: 1.75rem 0 2.25rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
 	}
 
-	.home-search {
-		max-width: 34rem;
-		margin: 2.5rem auto 0;
+	.statement:nth-of-type(2) {
+		padding-left: clamp(0rem, 10vw, 9rem);
 	}
 
-	.home-search-title {
-		margin: 0 0 0.75rem;
+	.statement:nth-of-type(3) {
+		padding-left: clamp(0rem, 20vw, 18rem);
+	}
+
+	.big {
+		max-width: 22ch;
+		margin: 0;
 		color: white;
-		font-size: 1.1rem;
-		font-weight: 600;
+		font-size: clamp(1.6rem, 3.6vw, 2.8rem);
+		font-weight: 700;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
 	}
 
-	/* The results drop over the page, aligned to the left like any list */
-	.home-search :global(.site-search) {
-		margin-bottom: 0.75rem;
-		text-align: left;
+	.small {
+		max-width: 46ch;
+		margin: 0.9rem 0 0;
+		color: #a1a1aa;
+		font-size: 1.05rem;
+		line-height: 1.55;
 	}
 
-	.home-link {
+	.small a {
 		color: #c4b5fd;
-		font-weight: 600;
 		text-underline-offset: 0.2em;
 	}
 
-	.home-link:hover {
+	/* ---------- The way to the full list ---------- */
+	.all {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		max-width: 84rem;
+		margin: 0 auto;
+		padding: 2.5rem clamp(1.25rem, 5vw, 4rem);
+		border-top: 1px solid rgba(255, 255, 255, 0.12);
 		color: white;
+		font-size: clamp(1.5rem, 4vw, 3rem);
+		font-weight: 700;
+		letter-spacing: -0.02em;
+		text-decoration: none;
+		transition: color 0.2s;
 	}
 
-	.home-list {
-		max-width: 68ch;
-		padding-left: 1.25rem;
+	.all:hover {
+		color: #c4b5fd;
 	}
 
-	.home-list li + li {
-		margin-top: 0.75rem;
-	}
-
-	.home-list strong {
-		color: white;
-	}
-
-	.level-list {
-		margin: 0;
-	}
-
-	.level-list div {
+	.arrow {
+		flex: none;
 		display: grid;
-		grid-template-columns: 11rem 1fr;
-		align-items: baseline;
-		gap: 0.25rem 1rem;
-		margin-bottom: 0.75rem;
+		place-items: center;
+		width: clamp(3rem, 6vw, 4.5rem);
+		height: clamp(3rem, 6vw, 4.5rem);
+		border: 2px solid #a78bfa;
+		border-radius: 50%;
+		color: #a78bfa;
+		transition: background-color 0.25s, color 0.25s, translate 0.3s var(--ease);
 	}
 
-	.level-list dd {
-		margin: 0;
-		color: #a1a1aa;
+	.all:hover .arrow {
+		background: #a78bfa;
+		color: #13151a;
+		translate: 6px 0;
 	}
 
-	@media (max-width: 600px) {
-		.level-list div {
-			grid-template-columns: 1fr;
+	/* ---------- Motion ---------- */
+	@keyframes rise {
+		to {
+			transform: none;
 		}
 	}
 
-	.all-technologies {
-		margin-top: 4rem;
+	@keyframes fade {
+		to {
+			opacity: 1;
+		}
 	}
 
-	.all-title {
-		color: white;
-		text-align: center;
-		font-size: 2rem;
+	@keyframes up {
+		from {
+			opacity: 0;
+			transform: translateY(16px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
 	}
 
-	/* The list already sits inside the page column */
-	.all-technologies .tech-section {
-		width: 100%;
+	@keyframes bob {
+		50% {
+			translate: 0 5px;
+		}
 	}
 
-	.lang-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
+	/* The statements appear as they are reached; without this feature they are simply there */
+	@supports (animation-timeline: view()) {
+		.statement {
+			animation: up linear both;
+			animation-timeline: view();
+			animation-range: entry 10% entry 70%;
+		}
 	}
 
-	/* The rule under the category title is the top edge of its list */
-	.all-technologies hr {
-		margin-bottom: 0;
+	@media (prefers-reduced-motion: reduce) {
+		.rise {
+			transform: none;
+			animation: none;
+		}
+
+		.brand,
+		.picker,
+		.hint,
+		.cue {
+			opacity: 1;
+			animation: none;
+		}
+
+		.cue span {
+			animation: none;
+		}
+
+		.statement {
+			opacity: 1;
+			animation: none;
+		}
 	}
 </style>
