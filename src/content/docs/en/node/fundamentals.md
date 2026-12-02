@@ -8,7 +8,7 @@ Before building anything with Node.js, it helps to understand what it actually i
 
 ---
 
-## 1.1. Introduction to Node.js and the V8 Engine
+## 1. Introduction to Node.js and the V8 Engine
 
 **Node.js** is not a language and not a framework: it is a **runtime environment** that lets you execute JavaScript code outside a web browser. Before Node.js existed (2009), JavaScript could only run inside browsers, which meant it could not be used to build servers, command-line tools, or scripts that touch the file system.
 
@@ -26,7 +26,7 @@ Node.js is built on top of **V8**, the same JavaScript engine Google Chrome uses
 
 ---
 
-## 1.2. Installation & Environment Setup
+## 2. Installation & Environment Setup
 
 *If Node.js is not installed on your machine yet, see the Installation Guide first, which covers installing Node.js directly and through nvm.*
 
@@ -56,7 +56,7 @@ The **REPL** (Read-Eval-Print Loop) is useful for quickly testing a snippet of J
 
 ---
 
-## 1.3. Architecture: Event Loop & Async Model
+## 3. Architecture: Event Loop & Async Model
 
 Node.js runs JavaScript on a **single thread**, yet it can handle thousands of simultaneous connections without slowing down. The key is that Node.js is **non-blocking**: instead of waiting for a slow operation (reading a file, querying a database, making a network request) to finish before moving to the next line, it delegates that work and keeps executing other code. When the slow operation finishes, Node.js is notified and runs the corresponding callback.
 
@@ -108,7 +108,7 @@ Because callback-based code can quickly become hard to read when nested (informa
 
 ---
 
-## 1.4. Essential Core Modules
+## 4. Essential Core Modules
 
 Node.js ships with a set of built-in modules — no installation required — that cover the most common needs of a server-side program. `require` (or `import` in ESM syntax) loads them by name.
 
@@ -144,7 +144,7 @@ Node.js ships with a set of built-in modules — no installation required — th
 
 ---
 
-## 1.5. Package Management
+## 5. Package Management
 
 Every Node.js project is described by a `package.json` file: it lists the project's name, version, scripts, and — most importantly — its **dependencies** (the external libraries it needs to run).
 

@@ -27,7 +27,10 @@ Several steps below use the **terminal** (also called *command line*, *Command P
     Run the downloaded <code>.exe</code> file. During installation you can untick components you do not need, such as "FileZilla" or "Tomcat", to keep it light.
   </li>
   <li>
-    <strong>Important:</strong> to use the <code>php</code> command in the terminal, add the PHP folder (usually <code>C:\xampp\php</code>) to the Windows <strong>PATH</strong>: the list of folders where Windows looks for programs. Search for "Edit the system environment variables" in the Start menu → <em>Environment Variables</em> → select <em>Path</em> → <em>Edit</em> → <em>New</em>, and paste the folder.
+    <div class="note note-important">
+      <span class="note-label">Important</span>
+      To use the <code>php</code> command in the terminal, add the PHP folder (usually <code>C:\xampp\php</code>) to the Windows <strong>PATH</strong>: the list of folders where Windows looks for programs. Search for "Edit the system environment variables" in the Start menu → <em>Environment Variables</em> → select <em>Path</em> → <em>Edit</em> → <em>New</em>, and paste the folder.
+    </div>
   </li>
 </ol>
 

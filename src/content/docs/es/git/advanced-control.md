@@ -8,7 +8,7 @@ A todo el mundo se le escapa algún error. Esta sección te da las herramientas 
 
 ---
 
-## 3.1. Trabajo Temporal y Descarte de Cambios
+## 1. Trabajo Temporal y Descarte de Cambios
 
 A veces quieres descartar cambios que aún no has confirmado, o apartarlos sin llegar a hacer un commit.
 
@@ -28,7 +28,7 @@ A veces quieres descartar cambios que aún no has confirmado, o apartarlos sin l
 
 ---
 
-## 3.2. Reescribir el Historial y Corregir Errores
+## 2. Reescribir el Historial y Corregir Errores
 
 | Comando | Qué hace | ¿Seguro en commits compartidos/subidos? |
 | :--- | :--- | :--- |
@@ -51,11 +51,11 @@ A veces quieres descartar cambios que aún no has confirmado, o apartarlos sin l
 
 **GUI:** una opción **"Amend"** para modificar el último commit, una forma de restablecer la rama a un commit concreto seleccionado en el gráfico, y una acción **"Revert commit"** en el menú contextual del árbol.
 
-**Error común:** usar `git reset --hard` o `git commit --amend` en commits que ya se han subido y que otras personas han descargado. Como estos comandos reescriben el historial, las copias locales de tus compañeros divergirán y provocarán conflictos confusos. En ramas compartidas, usa mejor `git revert`.
+**Error habitual:** usar `git reset --hard` o `git commit --amend` en commits que ya se han subido y que otras personas han descargado. Como estos comandos reescriben el historial, las copias locales de tus compañeros divergirán y provocarán conflictos confusos. En ramas compartidas, usa mejor `git revert`.
 
 ---
 
-## 3.3. Reorganización Avanzada (Rebase & Cherry-pick)
+## 3. Reorganización Avanzada (Rebase & Cherry-pick)
 
 Un **rebase** vuelve a aplicar los commits de tu rama encima de otra rama, generando un historial lineal sin commit de merge. Es muy potente, pero también reescribe los hashes de los commits; esta es la **regla de oro del rebase**: nunca hagas rebase de una rama que otras personas ya hayan descargado o en la que estén trabajando; hazlo solo en tu propio trabajo local que todavía no has subido.
 
@@ -78,4 +78,4 @@ Un **rebase** vuelve a aplicar los commits de tu rama encima de otra rama, gener
 
 **GUI:** arrastrar y soltar un commit sobre otra rama en el gráfico, o una opción explícita **"Rebase onto..."** disponible sobre una rama o un commit.
 
-**Error común:** hacer rebase de una rama pública o compartida. Como el rebase crea commits nuevos con hashes nuevos, todo el que ya tuviera los commits antiguos verá un historial reescrito y se encontrará con conflictos la próxima vez que sincronice.
+**Error habitual:** hacer rebase de una rama pública o compartida. Como el rebase crea commits nuevos con hashes nuevos, todo el que ya tuviera los commits antiguos verá un historial reescrito y se encontrará con conflictos la próxima vez que sincronice.

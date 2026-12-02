@@ -8,7 +8,7 @@ Once an application works, the next step is making it scale, stay secure, and su
 
 ---
 
-## 3.1. Streams & Buffers
+## 1. Streams & Buffers
 
 Loading an entire large file (a video, a big CSV export, a multi-gigabyte log) into memory before processing it can exhaust a server's available memory. A **Buffer** is a fixed chunk of raw binary data, and a **Stream** processes data as a sequence of small chunks over time instead of all at once.
 
@@ -16,12 +16,12 @@ Loading an entire large file (a video, a big CSV export, a multi-gigabyte log) i
 
     const fs = require("fs");
 
-    // ❌ Loads the entire file into memory before doing anything with it
+    // ❌ WRONG: loads the entire file into memory before doing anything with it
     fs.readFile("large-file.csv", (err, data) => {
         console.log(data.length);
     });
 
-    // ✅ Processes the file chunk by chunk, using very little memory at any given time
+    // ✅ CORRECT: processes the file chunk by chunk, using very little memory at any given time
     const stream = fs.createReadStream("large-file.csv");
     stream.on("data", (chunk) => {
         console.log(`Received ${chunk.length} bytes`);
@@ -53,9 +53,9 @@ Streams can also be **piped** directly from a source to a destination, letting N
 
 ---
 
-## 3.2. Concurrency & Multiprocessing
+## 2. Concurrency & Multiprocessing
 
-JavaScript in Node.js runs on a **single thread**, which is enough for I/O-heavy work (see section 1.3 on the Event Loop) but becomes a bottleneck for **CPU-heavy** work — image processing, heavy calculations, parsing huge files — because that kind of work blocks the single thread completely while it runs.
+JavaScript in Node.js runs on a **single thread**, which is enough for I/O-heavy work (see section 3 of lesson 1 on the Event Loop) but becomes a bottleneck for **CPU-heavy** work — image processing, heavy calculations, parsing huge files — because that kind of work blocks the single thread completely while it runs.
 
 **Worker Threads** let you run JavaScript in parallel, on separate threads, ideal for CPU-bound tasks that would otherwise block the main thread:
 
@@ -108,7 +108,7 @@ The **Cluster** module solves a different problem: using every CPU core availabl
 
 ---
 
-## 3.3. Authentication & Security
+## 3. Authentication & Security
 
 **Authentication** verifies who a user is; the most common stateless approach in APIs is **JWT** (JSON Web Token): the server issues a signed token after login, and the client sends it back on every subsequent request instead of re-sending credentials.
 
@@ -137,13 +137,13 @@ Beyond authentication, a production API needs baseline security hygiene:
 
 - **HTTPS:** encrypts traffic between the client and the server, usually terminated at a reverse proxy or load balancer (like Nginx or a cloud provider) rather than inside Node.js itself.
 - **Helmet:** a small Express middleware that sets a collection of security-related HTTP headers (like blocking the page from being embedded in a hostile `<iframe>`) with a single line: `app.use(helmet())`.
-- **Input validation:** covered in section 2.3, it also protects against injection attacks by rejecting malformed data before it reaches your database queries.
+- **Input validation:** covered in section 3 of lesson 2, it also protects against injection attacks by rejecting malformed data before it reaches your database queries.
 
-**Common mistake:** hardcoding secrets (JWT signing keys, database passwords, API keys) directly in the source code. They end up in version control history permanently, even if removed later. Always load them from **environment variables** instead (see section 3.5).
+**Common mistake:** hardcoding secrets (JWT signing keys, database passwords, API keys) directly in the source code. They end up in version control history permanently, even if removed later. Always load them from **environment variables** instead (see section 5).
 
 ---
 
-## 3.4. Testing
+## 4. Testing
 
 Automated tests catch regressions before they reach production. Node.js has a built-in test runner (`node:test`, no installation required), and two popular external alternatives, **Jest** and **Vitest**, which add richer tooling like mocking and coverage reports out of the box.
 
@@ -187,7 +187,7 @@ A typical test suite mixes three levels: **unit tests** (a single function in is
 
 ---
 
-## 3.5. Deployment & Monitoring
+## 5. Deployment & Monitoring
 
 Configuration that changes between environments (database URLs, API keys, the port to listen on) should never be hardcoded — it belongs in **environment variables**, read through `process.env` and typically loaded from a local `.env` file (excluded from version control) with a package like `dotenv`.
 

@@ -8,7 +8,7 @@ El último paso es preparar una aplicación para el mundo real: exponerla como u
 
 ---
 
-## 3.1. Desarrollo de APIs RESTful
+## 1. Desarrollo de APIs RESTful
 
 Las rutas pensadas para una API (en lugar de un navegador que renderiza HTML) viven en `routes/api.php`, con el prefijo `/api` automático y sin el estado basado en sesiones/cookies, ya que se espera que los clientes de una API no tengan estado.
 
@@ -52,11 +52,11 @@ Devolver un modelo Eloquent directamente desde un controlador lo convierte a JSO
 
 ```
 
-**Error común:** devolver modelos Eloquent directamente en cada endpoint de la API. Funciona al principio, pero cualquier columna de uso interno (como un hash de contraseña, o un campo que todavía no está listo para ser público) queda expuesta automáticamente a cada cliente de la API, y la forma de la respuesta queda fuertemente acoplada a los nombres de las columnas de la base de datos.
+**Error habitual:** devolver modelos Eloquent directamente en cada endpoint de la API. Funciona al principio, pero cualquier columna de uso interno (como un hash de contraseña, o un campo que todavía no está listo para ser público) queda expuesta automáticamente a cada cliente de la API, y la forma de la respuesta queda fuertemente acoplada a los nombres de las columnas de la base de datos.
 
 ---
 
-## 3.2. Autenticación moderna
+## 2. Autenticación moderna
 
 El login tradicional basado en sesiones (usado por el middleware `auth` de la guía anterior) asume un navegador que guarda cookies: no encaja con una app móvil ni con un frontend separado que llama a la API desde otro dominio. <a href="https://laravel.com/docs/sanctum" class="doc-link" target="_blank" rel="noopener noreferrer" title="Documentación de Laravel Sanctum">**Laravel Sanctum**</a> es un paquete oficial y ligero que resuelve ambos casos: emite tokens de API sencillos (ideales para apps móviles) y, por separado, autentica **SPAs** (Single Page Applications construidas con React, Vue, etc.) de forma segura mediante cookies, sin la complejidad de montar un OAuth2 completo.
 
@@ -89,11 +89,11 @@ Para autenticación tipo "Iniciar sesión con Google/GitHub/X", <a href="https:/
 
 ```
 
-**Error común:** recurrir directamente a montar un servidor OAuth2 completo (como Passport) cuando la necesidad real es más simple: un token de API para una app móvil, o una SPA de la misma organización. Sanctum cubre ambos casos habituales con mucha menos configuración.
+**Error habitual:** recurrir directamente a montar un servidor OAuth2 completo (como Passport) cuando la necesidad real es más simple: un token de API para una app móvil, o una SPA de la misma organización. Sanctum cubre ambos casos habituales con mucha menos configuración.
 
 ---
 
-## 3.3. Eventos y WebSockets
+## 3. Eventos y WebSockets
 
 Un **evento** representa algo que ha ocurrido en la aplicación (se hizo un pedido, se publicó un comentario); uno o varios **listeners** reaccionan a él, desacoplando el código que dispara una acción del código que gestiona sus efectos secundarios.
 
@@ -140,11 +140,11 @@ Algunos eventos necesitan llegar al navegador al instante, sin esperar a que el 
 
 ```
 
-**Error común:** usar eventos únicamente para efectos secundarios de logging que una simple llamada a función resolvería igual de bien, añadiendo indirección sin beneficio real. Los eventos compensan cuando varios listeners genuinamente independientes necesitan reaccionar a lo mismo, o cuando esa reacción debe retransmitirse en tiempo real.
+**Error habitual:** usar eventos únicamente para efectos secundarios de logging que una simple llamada a función resolvería igual de bien, añadiendo indirección sin beneficio real. Los eventos compensan cuando varios listeners genuinamente independientes necesitan reaccionar a lo mismo, o cuando esa reacción debe retransmitirse en tiempo real.
 
 ---
 
-## 3.4. Trabajos en segundo plano y tareas programadas
+## 4. Trabajos en segundo plano y tareas programadas
 
 Algunos trabajos son demasiado lentos para ejecutarse durante una petición —enviar un correo, procesar un vídeo subido, generar un informe— y dejarían al usuario esperando innecesariamente. Un **Job** enviado a una **Queue** se ejecuta en un proceso separado en segundo plano en su lugar, así la petición original puede devolver una respuesta al usuario de inmediato.
 
@@ -187,11 +187,11 @@ El **planificador (scheduler)** sustituye la configuración manual de tareas cro
 
 ```
 
-**Error común:** ejecutar trabajo lento (como enviar un correo) directamente durante una petición en lugar de despacharlo como un job. El usuario se queda mirando un indicador de carga durante todo lo que tarde esa operación lenta, sin ningún beneficio; ponerlo en cola permite que la respuesta vuelva de inmediato.
+**Error habitual:** ejecutar trabajo lento (como enviar un correo) directamente durante una petición en lugar de despacharlo como un job. El usuario se queda mirando un indicador de carga durante todo lo que tarde esa operación lenta, sin ningún beneficio; ponerlo en cola permite que la respuesta vuelva de inmediato.
 
 ---
 
-## 3.5. Despliegue y optimización de caché
+## 5. Despliegue y optimización de caché
 
 Laravel lee la configuración, las rutas y las vistas de cero en cada petición por defecto, lo cual es cómodo durante el desarrollo pero desperdicia tiempo en producción, donde ninguna de esas cosas cambia entre peticiones. Varios comandos de Artisan los cachean de antemano:
 
@@ -208,4 +208,4 @@ Estas cachés deben limpiarse y reconstruirse después de cada despliegue (`php 
 
 Más allá de la caché, un despliegue a producción normalmente también ejecuta las migraciones pendientes (`php artisan migrate --force`), pone `APP_DEBUG=false` en `.env` (para que nunca se muestren páginas de error detalladas a usuarios reales), y ejecuta los workers de las colas y el planificador como procesos en segundo plano persistentes (a menudo gestionados con una herramienta como Supervisor).
 
-**Error común:** desplegar un cambio de código y esperar que surta efecto de inmediato, sin limpiar las cachés de configuración/rutas/vistas del despliegue anterior. Laravel sigue sirviendo la versión cacheada y desactualizada hasta que se reconstruye explícitamente.
+**Error habitual:** desplegar un cambio de código y esperar que surta efecto de inmediato, sin limpiar las cachés de configuración/rutas/vistas del despliegue anterior. Laravel sigue sirviendo la versión cacheada y desactualizada hasta que se reconstruye explícitamente.

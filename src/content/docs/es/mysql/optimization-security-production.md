@@ -8,7 +8,7 @@ Una base de datos que funciona en tu propio ordenador con datos de prueba todav�
 
 ---
 
-## 3.1. Análisis y optimización de consultas lentas con EXPLAIN
+## 1. Análisis y optimización de consultas lentas con EXPLAIN
 
 Cuando una consulta va lenta, adivinar la causa casi nunca funciona: MySQL puede mostrarte exactamente lo que planea hacer. Poner `EXPLAIN` antes de cualquier `SELECT` le pide a MySQL que describa su plan de ejecución en lugar de ejecutar realmente la consulta.
 
@@ -19,7 +19,7 @@ Cuando una consulta va lenta, adivinar la causa casi nunca funciona: MySQL puede
 
 ```
 
-El resultado es una tabla que describe cómo pretende MySQL encontrar las filas que coinciden. La columna más importante a revisar es `type`: un valor como `ALL` significa un **escaneo completo de la tabla** (revisar cada fila una por una), mientras que `ref` o `const` significa que MySQL está usando un índice (ver la sección 2.4) para saltar casi directamente a las filas que coinciden.
+El resultado es una tabla que describe cómo pretende MySQL encontrar las filas que coinciden. La columna más importante a revisar es `type`: un valor como `ALL` significa un **escaneo completo de la tabla** (revisar cada fila una por una), mientras que `ref` o `const` significa que MySQL está usando un índice (ver la sección 4 de la lección 2) para saltar casi directamente a las filas que coinciden.
 
 | Valor de `type` | Significado | Generalmente... |
 | :--- | :--- | :--- |
@@ -28,11 +28,11 @@ El resultado es una tabla que describe cómo pretende MySQL encontrar las filas 
 | `ref` | Busca filas coincidentes mediante un índice no único | Rápido |
 | `const` | Como mucho una fila coincidente, encontrada al instante | Lo más rápido |
 
-**Error común:** añadir un índice y asumir que se está usando automáticamente. Una causa habitual de que un índice se ignore en silencio es aplicar una función a la columna indexada dentro de la cláusula `WHERE` (p. ej. `WHERE YEAR(fecha_pedido) = 2024`), lo cual obliga a MySQL a calcular esa función para cada fila en lugar de usar el índice directamente. `EXPLAIN` es la única forma fiable de confirmar que un índice realmente está ayudando.
+**Error habitual:** añadir un índice y asumir que se está usando automáticamente. Una causa habitual de que un índice se ignore en silencio es aplicar una función a la columna indexada dentro de la cláusula `WHERE` (p. ej. `WHERE YEAR(fecha_pedido) = 2024`), lo cual obliga a MySQL a calcular esa función para cada fila en lugar de usar el índice directamente. `EXPLAIN` es la única forma fiable de confirmar que un índice realmente está ayudando.
 
 ---
 
-## 3.2. Usuarios, roles, permisos y seguridad
+## 2. Usuarios, roles, permisos y seguridad
 
 Cada conexión a MySQL se hace a través de una **cuenta de usuario**, y cada cuenta debería tener solo los **permisos** que realmente necesita: un sitio web que solo necesita leer y escribir pedidos no tiene ningún motivo para poder eliminar toda la tabla `clientes`.
 
@@ -66,11 +66,11 @@ Un **rol** es un conjunto de permisos con nombre y reutilizable que se puede con
 
 ```
 
-**Error común:** usar la cuenta administradora `root` para la conexión cotidiana de un sitio web o aplicación a la base de datos. Si esa aplicación se ve comprometida alguna vez, un atacante hereda acceso completo de administrador a todas las bases de datos del servidor, en lugar de estar limitado a los permisos reducidos que tendría una cuenta dedicada.
+**Error habitual:** usar la cuenta administradora `root` para la conexión cotidiana de un sitio web o aplicación a la base de datos. Si esa aplicación se ve comprometida alguna vez, un atacante hereda acceso completo de administrador a todas las bases de datos del servidor, en lugar de estar limitado a los permisos reducidos que tendría una cuenta dedicada.
 
 ---
 
-## 3.3. Estrategias de Backup y Restauración
+## 3. Estrategias de Backup y Restauración
 
 Un **backup** (copia de seguridad) es una copia guardada de una base de datos que se puede usar para restaurarla si se eliminan datos por accidente, se corrompen o se pierden por completo (fallo de hardware, una migración mal hecha, error humano). `mysqldump` es la herramienta incorporada de MySQL para hacer una **copia lógica**: un archivo de texto plano lleno de las sentencias SQL necesarias para recrear la base de datos desde cero.
 
@@ -92,11 +92,11 @@ Un **backup** (copia de seguridad) es una copia guardada de una base de datos qu
 | **Velocidad en bases de datos muy grandes** | Más lenta | Más rápida |
 | **Herramienta típica** | `mysqldump` | `MySQL Enterprise Backup`, instantáneas del sistema de archivos |
 
-**Error común:** hacer copias de seguridad pero nunca comprobar realmente que se pueden restaurar. Un archivo de backup que resulta estar incompleto o corrupto solo se descubre inútil en el peor momento posible: justo cuando de verdad se necesitaba.
+**Error habitual:** hacer copias de seguridad pero nunca comprobar realmente que se pueden restaurar. Un archivo de backup que resulta estar incompleto o corrupto solo se descubre inútil en el peor momento posible: justo cuando de verdad se necesitaba.
 
 ---
 
-## 3.4. Alta disponibilidad: Replicación y clustering
+## 4. Alta disponibilidad: Replicación y clustering
 
 La **replicación** mantiene una o más copias de una base de datos (llamadas **réplicas**, históricamente "esclavos") sincronizadas automática y continuamente con una copia principal (el **origen**, históricamente el "maestro"). Cada cambio hecho en el origen se transmite a cada réplica y se aplica también allí, con un pequeño retraso.
 
@@ -123,11 +123,11 @@ El **clustering** va un paso más allá con tecnologías como **InnoDB Cluster**
 | **Complejidad** | Menor | Mayor |
 | **Ideal para** | Escalado de lecturas, backups sencillos | Aplicaciones que no pueden tolerar caídas |
 
-**Error común:** tratar una réplica como un sustituto de las copias de seguridad. La replicación copia los errores con la misma fidelidad con la que copia los cambios legítimos: si se elimina una fila por accidente en el origen, esa eliminación también se replica, casi al instante. La replicación protege contra el fallo de un servidor, no contra el error humano; solo un backup adecuado (sección 3.3) protege contra eso.
+**Error habitual:** tratar una réplica como un sustituto de las copias de seguridad. La replicación copia los errores con la misma fidelidad con la que copia los cambios legítimos: si se elimina una fila por accidente en el origen, esa eliminación también se replica, casi al instante. La replicación protege contra el fallo de un servidor, no contra el error humano; solo un backup adecuado (sección 3) protege contra eso.
 
 ---
 
-## 3.5. Integración con Node.js
+## 5. Integración con Node.js
 
 Una aplicación de Node.js se conecta a MySQL a través de un **driver**: una librería que sabe hablar el protocolo de red de MySQL. `mysql2` es el más usado, y admite tanto el estilo de callbacks como `async`/`await`.
 
@@ -176,4 +176,4 @@ Para aplicaciones más grandes, un **ORM** (Object-Relational Mapper) como **Seq
 
 ```
 
-**Error común:** construir consultas concatenando (pegando) directamente cadenas de texto con valores que vienen de la entrada del usuario, como en el ejemplo "peligroso" de arriba. Usa siempre marcadores (`?` con `mysql2`, o los propios métodos de consulta de un ORM) en su lugar, sin excepción.
+**Error habitual:** construir consultas concatenando (pegando) directamente cadenas de texto con valores que vienen de la entrada del usuario, como en el ejemplo "peligroso" de arriba. Usa siempre marcadores (`?` con `mysql2`, o los propios métodos de consulta de un ORM) en su lugar, sin excepción.

@@ -8,6 +8,7 @@ import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Footer from "../components/Footer.astro";
 
 import LanguagePicker from "../components/LanguagePicker.astro";
+import FontPreload from "../components/FontPreload.astro";
 import SeoHead from "../components/SeoHead.astro";
 import "../styles/global.css";
 import "../styles/doc-layout.css";
@@ -82,6 +83,7 @@ if (type === "article") {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <SeoHead title={fullTitle} description={description} lang={lang} type={type} jsonLd={jsonLd} />
+    <FontPreload />
     <title>{fullTitle}</title>
     {/* Enables Astro's View Transitions for SPA-like navigation */}
     <ClientRouter />

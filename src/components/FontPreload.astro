@@ -1,0 +1,10 @@
+---
+/**
+ * Asks for the two fonts every page shows first (text and titles) together with the HTML, so the
+ * text doesn't change shape after appearing. The code font is only needed further down.
+ */
+import casual from "@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2?url";
+import text from "@fontsource-variable/recursive/files/recursive-latin-wght-normal.woff2?url";
+---
+
+{[text, casual].map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}

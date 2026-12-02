@@ -67,6 +67,8 @@ The `title` is validated by the `docs` collection schema in [`src/content.config
 
 **Page index:** don't write a table of contents inside the guide. The sidebar builds it from the headings: every `##` heading appears in it, and deeper headings only when they are numbered (`### 1.1. Constants`) or lettered (`### A) Arrays`).
 
+**Writing the content:** structure, tone, bold terms, notes, code blocks, wrong and correct examples, links and images are covered in [writing-guides.md](writing-guides.md) (in Spanish).
+
 > **If a translation isn't ready yet:** you can skip the `es` file for now. The site falls back to the English version and shows a notice to the reader. Avoid leaving the `en` file missing, since English is the default fallback for every locale.
 
 ### 3. Verify locally

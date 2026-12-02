@@ -27,7 +27,10 @@ Varios pasos usan la **terminal** (también llamada *línea de comandos*, *Símb
     Ejecuta el archivo <code>.exe</code> descargado. Durante la instalación puedes desmarcar los componentes que no necesites, como «FileZilla» o «Tomcat», para que ocupe menos.
   </li>
   <li>
-    <strong>Importante:</strong> para usar la orden <code>php</code> en la terminal, añade la carpeta de PHP (normalmente <code>C:\xampp\php</code>) al <strong>PATH</strong> de Windows: la lista de carpetas en las que Windows busca programas. Busca «Editar las variables de entorno del sistema» en el menú Inicio → <em>Variables de entorno</em> → selecciona <em>Path</em> → <em>Editar</em> → <em>Nuevo</em>, y pega la carpeta.
+    <div class="note note-important">
+      <span class="note-label">Importante</span>
+      Para usar la orden <code>php</code> en la terminal, añade la carpeta de PHP (normalmente <code>C:\xampp\php</code>) al <strong>PATH</strong> de Windows: la lista de carpetas en las que Windows busca programas. Busca «Editar las variables de entorno del sistema» en el menú Inicio → <em>Variables de entorno</em> → selecciona <em>Path</em> → <em>Editar</em> → <em>Nuevo</em>, y pega la carpeta.
+    </div>
   </li>
 </ol>
 

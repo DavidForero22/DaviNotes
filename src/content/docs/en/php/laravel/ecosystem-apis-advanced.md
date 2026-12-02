@@ -8,7 +8,7 @@ The last step is preparing an application for the real world: exposing it as an 
 
 ---
 
-## 3.1. Building RESTful APIs
+## 1. Building RESTful APIs
 
 Routes meant for an API (rather than a browser rendering HTML) live in `routes/api.php`, automatically prefixed with `/api` and stripped of session/cookie-based state, since API clients are expected to be stateless.
 
@@ -56,7 +56,7 @@ Returning an Eloquent model directly from a controller converts it to JSON autom
 
 ---
 
-## 3.2. Modern Authentication
+## 2. Modern Authentication
 
 Traditional session-based login (used by the `auth` middleware from the previous guide) assumes a browser holding cookies — it does not fit a mobile app or a separate frontend calling the API from a different domain. <a href="https://laravel.com/docs/sanctum" class="doc-link" target="_blank" rel="noopener noreferrer" title="Laravel Sanctum Documentation">**Laravel Sanctum**</a> is an official, lightweight package that solves both cases: it issues simple API tokens (ideal for mobile apps) and, separately, authenticates **SPAs** (Single Page Applications built with React, Vue, etc.) securely through cookies, without the complexity of a full OAuth2 setup.
 
@@ -93,7 +93,7 @@ For "Login with Google/GitHub/X" style authentication, <a href="https://laravel.
 
 ---
 
-## 3.3. Events & WebSockets
+## 3. Events & WebSockets
 
 An **event** represents something that happened in the application (an order was placed, a comment was posted); one or more **listeners** react to it, decoupling the code that triggers an action from the code that handles its side effects.
 
@@ -144,7 +144,7 @@ Some events need to reach the browser instantly, without waiting for the user to
 
 ---
 
-## 3.4. Background Jobs & Scheduled Tasks
+## 4. Background Jobs & Scheduled Tasks
 
 Some work is too slow to run during a request — sending an email, processing an uploaded video, generating a report — and would leave the user waiting unnecessarily. A **Job** dispatched onto a **Queue** runs in a separate background process instead, so the original request can return to the user immediately.
 
@@ -191,7 +191,7 @@ The **scheduler** replaces manually configuring cron jobs on a server with plain
 
 ---
 
-## 3.5. Deployment & Cache Optimization
+## 5. Deployment & Cache Optimization
 
 Laravel reads configuration, routes, and views fresh on every request by default, which is convenient during development but wastes time in production, where none of those things change between requests. Several Artisan commands cache them ahead of time:
 

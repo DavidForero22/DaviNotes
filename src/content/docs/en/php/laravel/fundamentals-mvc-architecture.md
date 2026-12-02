@@ -10,7 +10,7 @@ The full reference for everything covered here lives in the <a href="https://lar
 
 ---
 
-## 1.1. Installation, Artisan CLI & Directory Structure
+## 1. Installation, Artisan CLI & Directory Structure
 
 A new Laravel project is created through **Composer**, PHP's package manager, which downloads Laravel itself along with every dependency it needs:
 
@@ -47,7 +47,7 @@ Configuration that changes between environments (database credentials, API keys,
 
 ---
 
-## 1.2. Routing & Controllers
+## 2. Routing & Controllers
 
 A **route** maps a URL and an HTTP method to the code that should handle it, defined in `routes/web.php` for a normal website or `routes/api.php` for an API.
 
@@ -92,7 +92,7 @@ For anything beyond a one-line response, the route points to a method on a **Con
 
 ---
 
-## 1.3. Views & Blade
+## 3. Views & Blade
 
 A **view** is the template rendered back to the browser. Laravel's templating engine, **Blade**, lets plain HTML mix with PHP-like directives, and compiles to plain, optimized PHP behind the scenes, so it adds virtually no runtime overhead.
 
@@ -130,7 +130,7 @@ A **layout** is a shared template (header, navigation, footer) that individual p
 
 ---
 
-## 1.4. The Request/Response Lifecycle
+## 4. The Request/Response Lifecycle
 
 Every request to a Laravel application follows the same journey: it enters through `public/index.php`, is handled by the framework's central **kernel**, passes through any applicable **middleware** (covered in the next guide), gets matched to a route, and that route's controller returns a **Response** — which Laravel then sends back to the browser.
 
@@ -164,7 +164,7 @@ A controller does not need to manually build a full HTTP response object for com
 
 ---
 
-## 1.5. Dependency Injection & Service Providers
+## 5. Dependency Injection & Service Providers
 
 **Dependency injection** means a class receives the objects it depends on from the outside, instead of creating them itself. Laravel's **service container** resolves these dependencies automatically: type-hinting a class in a controller method's parameters is enough for Laravel to instantiate it and hand it over.
 

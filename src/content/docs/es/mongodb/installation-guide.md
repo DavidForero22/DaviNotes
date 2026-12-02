@@ -124,7 +124,7 @@ El prompt cambia a `test>`, lo que significa que ya estás "dentro" de MongoDB y
 
 ```
 
-**Error común:** esperar que un punto y coma `;` sea obligatorio al final de cada comando, como ocurre en MySQL. Los comandos de mongosh son JavaScript puro, así que el punto y coma es opcional y un comando se ejecuta en cuanto pulsas Enter.
+**Error habitual:** esperar que un punto y coma `;` sea obligatorio al final de cada comando, como ocurre en MySQL. Los comandos de mongosh son JavaScript puro, así que el punto y coma es opcional y un comando se ejecuta en cuanto pulsas Enter.
 
 ---
 
@@ -132,4 +132,4 @@ El prompt cambia a `test>`, lo que significa que ya estás "dentro" de MongoDB y
 
 Escribir cada comando no es la única forma de trabajar con MongoDB. **MongoDB Compass** es la herramienta gráfica oficial: te permite explorar documentos, construir consultas haciendo clic en un constructor visual y ver estadísticas de rendimiento, sin escribir ni un solo comando. Se conecta exactamente al mismo servidor que mongosh: son solo dos formas distintas de comunicarse con él.
 
-*La sección 1.1 de la siguiente guía explica qué es realmente un documento y cómo se compara con una tabla de base de datos tradicional.*
+*La sección 1 de la siguiente guía explica qué es realmente un documento y cómo se compara con una tabla de base de datos tradicional.*

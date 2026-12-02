@@ -111,7 +111,7 @@ Before making your first commit, Git needs to know who you are, so every change 
 
 ```
 
-*Section 1.2 of the next guide covers this configuration step in detail.*
+*Section 2 of the next guide covers this configuration step in detail.*
 
 **Common mistake:** skipping this step and only noticing the problem after making several commits. If you forget, Git will refuse to commit and print a reminder, or it will use a generic author name that you will need to fix later.
 

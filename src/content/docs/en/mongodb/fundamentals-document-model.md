@@ -8,7 +8,7 @@ MongoDB organizes data very differently from a database like MySQL. Before writi
 
 ---
 
-## 1.1. Introduction to NoSQL & JSON/BSON Documents
+## 1. Introduction to NoSQL & JSON/BSON Documents
 
 **NoSQL** is a broad label for databases that store data differently from the tables-and-rows model used by MySQL (often called **SQL** or **relational** databases). MongoDB is the most popular **document database**: instead of rigid rows split across separate, linked tables, it stores each record as a single, flexible **document** — a structure that looks almost exactly like a JSON object, the same format used all over the web to exchange data.
 
@@ -36,11 +36,11 @@ Every document lives inside a **collection**, MongoDB's equivalent of a table �
 
 Documents are written and read as JSON, but MongoDB actually stores them on disk as **BSON** (Binary JSON): a binary format that adds a few extra data types JSON does not have on its own (like proper dates and binary data) and that MongoDB can read and write much faster than plain text JSON.
 
-**Common mistake:** assuming "no fixed structure" means "no planning needed." MongoDB does not force a schema at the database level, but a real application still expects each document to follow a consistent, predictable shape — that consistency just needs to be planned and enforced by the people building the application (or, later, using tools covered in section 2.4) instead of by the database automatically.
+**Common mistake:** assuming "no fixed structure" means "no planning needed." MongoDB does not force a schema at the database level, but a real application still expects each document to follow a consistent, predictable shape — that consistency just needs to be planned and enforced by the people building the application (or, later, using tools covered in section 4 of lesson 2) instead of by the database automatically.
 
 ---
 
-## 1.2. Using mongosh & MongoDB Compass
+## 2. Using mongosh & MongoDB Compass
 
 *If MongoDB is not installed on your machine yet, see the Installation Guide first, which covers installing the server and connecting through mongosh for the first time.*
 
@@ -66,7 +66,7 @@ Documents are written and read as JSON, but MongoDB actually stores them on disk
 
 ---
 
-## 1.3. CRUD Operations on Collections
+## 3. CRUD Operations on Collections
 
 Just like MySQL, everyday work in MongoDB revolves around **CRUD**: Create, Read, Update, and Delete. The exact method names differ, and most come in a singular (`One`) and plural (`Many`) version, since a single command can affect one document or every document matching a filter.
 
@@ -100,7 +100,7 @@ Every one of these methods takes a first argument called a **filter**: a small d
 
 ---
 
-## 1.4. Query & Update Operators
+## 4. Query & Update Operators
 
 A plain field like `{ genre: "sci-fi" }` only matches an exact value. **Query operators**, always written starting with a dollar sign `$`, let filters express comparisons, ranges, and more complex logic.
 
@@ -135,7 +135,7 @@ A plain field like `{ genre: "sci-fi" }` only matches an exact value. **Query op
 
 ---
 
-## 1.5. Schema Design: Embedding vs. Referencing
+## 5. Schema Design: Embedding vs. Referencing
 
 Because MongoDB does not require splitting related data across separate collections the way MySQL requires separate tables, every design decision comes down to one central question: should related information be **embedded** inside the same document, or **referenced** in a separate collection (similar to a foreign key)?
 
@@ -158,7 +158,7 @@ Because MongoDB does not require splitting related data across separate collecti
 
 | | Embedding | Referencing |
 | :--- | :--- | :--- |
-| **Read performance** | Fast — one single query retrieves everything | Slower — may require a second query or a `$lookup` (covered in section 2.3) |
+| **Read performance** | Fast — one single query retrieves everything | Slower — may require a second query or a `$lookup` (covered in section 3 of lesson 2) |
 | **Best for** | Data that is always read together and rarely changes independently (an address, order line items) | Data that is shared across many documents, or grows without bound (a product's reviews, a user's orders) |
 | **Risk of duplication** | Higher, if the same data is embedded in many places | Lower, since each fact is stored once |
 

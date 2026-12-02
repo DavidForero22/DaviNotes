@@ -35,7 +35,10 @@ Several steps below use the **terminal** (also called *command line*, *Command P
     Run the downloaded <code>.msi</code> or <code>.exe</code> file and follow the on-screen instructions.
   </li>
   <li>
-    <strong>Important:</strong> if the installer offers the options <strong>"Add to PATH"</strong> or <strong>"Set JAVA_HOME variable"</strong>, enable them. The PATH is the list of folders where the computer looks for programs, so this is what lets you type <code>java</code> in any terminal.
+    <div class="note note-important">
+      <span class="note-label">Important</span>
+      If the installer offers the options <strong>"Add to PATH"</strong> or <strong>"Set JAVA_HOME variable"</strong>, enable them. The PATH is the list of folders where the computer looks for programs, so this is what lets you type <code>java</code> in any terminal.
+    </div>
   </li>
 </ol>
 

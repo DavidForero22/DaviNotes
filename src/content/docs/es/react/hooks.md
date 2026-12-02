@@ -272,6 +272,7 @@ En este ejemplo, `ChildButton` solo se vuelve a renderizar cuando cambian sus pr
             console.log("Clic");
         }, []); // Array de dependencias vacío = la función nunca necesita cambiar
 
+
         return (
             <div>
                 <p>Cuenta: {count}</p>

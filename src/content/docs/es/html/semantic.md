@@ -184,6 +184,7 @@ No uses `<b>` ni `<i>` solo para cambiar el aspecto del texto; eso es trabajo de
     <strong>Aviso: no desenchufar.</strong>
     <em>Lo digo en serio.</em>
 
+
     <!-- Fechas: las personas leen «15 de marzo», las máquinas leen 2025-03-15 -->
     <p>Publicado el <time datetime="2025-03-15">15 de marzo</time></p>
 

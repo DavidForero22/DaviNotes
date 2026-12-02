@@ -36,6 +36,11 @@
     max-width: 66ch;
 }
 
+/* Recursive is wide: guide text is a notch smaller so lines keep a comfortable length */
+.layout-container:not(.no-sidebar) .page-content :is(p, li) {
+    font-size: 0.96875rem;
+}
+
 /* Skip link: hidden until it receives keyboard focus (WCAG 2.4.1) */
 .skip-link {
     position: absolute;
@@ -289,3 +294,183 @@
 .page-content:focus {
     outline: none;
 }
+
+/* =========================================
+   Wrong and correct code examples
+   (built by utils/code-examples.mjs)
+   ========================================= */
+.examples {
+    --gutter: 2.75rem;
+    padding: 1.1rem 0;
+}
+
+.examples code {
+    display: block;
+}
+
+/* Long lines wrap, so nothing is hidden on narrow screens. The next rows hang under the first one */
+.examples .line {
+    display: block;
+    padding-left: var(--hang);
+    text-indent: calc(-1 * var(--hang));
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.examples .shared,
+.examples .case {
+    display: block;
+    padding: 0.35rem 1rem 0.35rem var(--gutter);
+}
+
+.examples code > * + * {
+    margin-top: 0.5rem;
+}
+
+.examples .case {
+    position: relative;
+}
+
+.examples .case-no {
+    --tone: #ff9492;
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E");
+    background: rgba(255, 148, 146, 0.09);
+}
+
+.examples .case-yes {
+    --tone: #72f088;
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.5 3.5L13 4.5'/%3E%3C/svg%3E");
+    background: rgba(114, 240, 136, 0.08);
+}
+
+/* The mark sits in the margin, next to the comment that opens the case */
+.examples .case::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--gutter) / 2 - 7px);
+    top: calc(0.35rem + 0.5lh - 7px);
+    width: 13px;
+    height: 13px;
+    background: var(--tone);
+    mask: var(--icon) center / contain no-repeat;
+}
+
+/* The tint carries no meaning by itself: keep it when colors are forced */
+@media (forced-colors: active) {
+    .examples .case::before {
+        background: CanvasText;
+    }
+}
+
+@media (max-width: 600px) {
+    .examples {
+        --gutter: 2rem;
+    }
+}
+
+/* =========================================
+   Marker: bold terms of the guides
+   ========================================= */
+.layout-container:not(.no-sidebar) .page-content :is(p, li) strong {
+    padding: 0.02em 0.25em;
+    /* Uneven corners, like the stroke of a marker pen */
+    border-radius: 0.15em 0.55em 0.2em 0.45em;
+    background: rgba(167, 139, 250, 0.3);
+    color: #ffffff;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* Common mistakes already have their own color: no marker inside them */
+.layout-container:not(.no-sidebar) .page-content .note-error strong {
+    padding: 0;
+    background: none;
+}
+
+/* =========================================
+   Notes: common mistake, note, tip, important
+   (built by utils/notes.mjs)
+   ========================================= */
+.page-content .note {
+    position: relative;
+    margin-top: 2.25rem;
+}
+
+.note-error {
+    --tone: #ff9492;
+    --glyph: "!";
+}
+
+.note-note {
+    --tone: #a78bfa;
+    --glyph: "i";
+}
+
+.note-tip {
+    --tone: #a78bfa;
+    --glyph: "+";
+}
+
+.note-important {
+    --tone: #a78bfa;
+    --glyph: "!";
+}
+
+.note-label {
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--tone);
+    font-family: var(--font-casual);
+    font-size: 1.05rem;
+    font-variation-settings: "CASL" 1;
+    font-weight: 700;
+}
+
+/* The icon hangs in the margin, like the steps of a path */
+.note-label::before {
+    content: var(--glyph);
+    content: var(--glyph) / "";
+    position: absolute;
+    top: -1px;
+    left: -44px;
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--tone);
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+/* Inside a list there is no free margin: the icon goes before the heading */
+.page-content li .note {
+    margin: 0;
+}
+
+.page-content li .note-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.page-content li .note-label::before {
+    position: static;
+    flex: none;
+}
+
+/* Narrow screens have no margin either */
+@media (max-width: 846px) {
+    .note-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .note-label::before {
+        position: static;
+        flex: none;
+    }
+}
+

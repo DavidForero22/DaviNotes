@@ -8,7 +8,7 @@ Con los fundamentos claros, toca pasar de la teoría a la práctica: construir A
 
 ---
 
-## 2.1. Creación de un servidor HTTP desde cero
+## 1. Creación de un servidor HTTP desde cero
 
 Antes de recurrir a un framework, vale la pena ver de qué te ahorra exactamente. El módulo `http` incorporado en Node puede levantar un servidor web funcional sin ninguna dependencia externa.
 
@@ -37,11 +37,11 @@ Antes de recurrir a un framework, vale la pena ver de qué te ahorra exactamente
 
 Cada manejador de petición recibe un objeto **request** (`req`, con la URL, el método, las cabeceras y el cuerpo) y un objeto **response** (`res`, usado para enviar el estado, las cabeceras y un cuerpo de vuelta). Fíjate en cuánto trabajo manual hace falta solo para comprobar la URL y el método: el enrutamiento, el parseo del cuerpo de la petición y el manejo de errores tendrían que escribirse a mano.
 
-**Error común:** olvidar llamar a `res.end()`. Sin ella, la respuesta nunca se completa y la petición del cliente queda colgada hasta que expira por tiempo de espera.
+**Error habitual:** olvidar llamar a `res.end()`. Sin ella, la respuesta nunca se completa y la petición del cliente queda colgada hasta que expira por tiempo de espera.
 
 ---
 
-## 2.2. Frameworks de desarrollo
+## 2. Frameworks de desarrollo
 
 Los **frameworks** se encargan de las partes repetitivas de construir un servidor —rutas, parseo del cuerpo de las peticiones, envío de respuestas— para que puedas centrarte en la lógica de tu aplicación. **Express.js** es el framework de Node.js más usado, valorado por su simplicidad y su enorme ecosistema de plugins (llamados *middleware*). **Fastify** es una alternativa más reciente, pensada para el rendimiento y con validación de peticiones incorporada.
 
@@ -72,11 +72,11 @@ El mismo servidor de la sección anterior, reescrito con Express:
 | **Rendimiento** | N/A (lo mínimo) | Bueno | Optimizado para alto throughput |
 | **Validación** | Manual | Vía middleware (p. ej. `zod`, `joi`) | Incorporada, basada en esquemas |
 
-**Error común:** olvidar `express.json()` (o el body parser equivalente) y luego descubrir que `req.body` es `undefined` en cada petición `POST`. Express no parsea el cuerpo de la petición por defecto.
+**Error habitual:** olvidar `express.json()` (o el body parser equivalente) y luego descubrir que `req.body` es `undefined` en cada petición `POST`. Express no parsea el cuerpo de la petición por defecto.
 
 ---
 
-## 2.3. Rutas, Middleware y validación de datos
+## 3. Rutas, Middleware y validación de datos
 
 Una **ruta** hace corresponder un método HTTP y un patrón de URL con una función manejadora. Los **middleware** son funciones que se ejecutan *antes* del manejador de la ruta, usadas para asuntos transversales como logging, autenticación o —lo más habitual— validar los datos entrantes antes de que lleguen a tu lógica de negocio.
 
@@ -116,11 +116,11 @@ Una **ruta** hace corresponder un método HTTP y un patrón de URL con una funci
 
 Validar manualmente cada campo (como arriba) no escala bien más allá de un par de campos. Librerías como `zod` o `joi` te permiten declarar un **esquema** una sola vez y validar todo el cuerpo de la petición contra él en una única llamada, produciendo mensajes de error consistentes.
 
-**Error común:** olvidar llamar a `next()` dentro de una función middleware. El manejo de la petición se detiene en silencio en ese punto, y la petición del cliente queda colgada sin respuesta ni mensaje de error.
+**Error habitual:** olvidar llamar a `next()` dentro de una función middleware. El manejo de la petición se detiene en silencio en ese punto, y la petición del cliente queda colgada sin respuesta ni mensaje de error.
 
 ---
 
-## 2.4. Conexión y persistencia con Bases de Datos
+## 4. Conexión y persistencia con Bases de Datos
 
 Una API real necesita almacenar los datos en algún lugar persistente. Node.js no incluye ningún driver de base de datos de fábrica: te conectas a una a través de un paquete, ya sea con consultas en crudo o mediante un **ORM/ODM** (Object-Relational/Document Mapper) que te permite trabajar con objetos JavaScript en lugar de escribir la sintaxis de consulta directamente.
 
@@ -154,11 +154,11 @@ Ejemplo usando **Mongoose** (un ODM popular para MongoDB) para definir y consult
 
 ```
 
-**Error común:** abrir una nueva conexión a la base de datos en cada petición en lugar de reutilizar una única conexión (o pool de conexiones) abierta una sola vez al arrancar el servidor. Esto agota las conexiones disponibles de la base de datos bajo tráfico real y ralentiza cada petición.
+**Error habitual:** abrir una nueva conexión a la base de datos en cada petición en lugar de reutilizar una única conexión (o pool de conexiones) abierta una sola vez al arrancar el servidor. Esto agota las conexiones disponibles de la base de datos bajo tráfico real y ralentiza cada petición.
 
 ---
 
-## 2.5. Manejo global de errores y Logging
+## 5. Manejo global de errores y Logging
 
 Sin un plan para los errores, una única excepción inesperada puede tumbar todo el proceso de Node.js, arrastrando consigo la petición de todos los usuarios, no solo la que falló. Express te permite centralizar el manejo de errores en un único lugar en vez de repetir `try`/`catch` en cada ruta.
 
@@ -190,4 +190,4 @@ Sin un plan para los errores, una única excepción inesperada puede tumbar todo
 
 Más allá de `console.log`, una librería de **logging** dedicada (como `pino` o `winston`) añade registros estructurados y con niveles (`info`, `warn`, `error`) fáciles de filtrar y enviar a un servicio de monitoreo, algo esencial una vez que una aplicación corre sin supervisión en producción.
 
-**Error común:** dejar que un error tumbe el proceso sin ningún manejador, o capturar un error y ignorarlo en silencio (un bloque `catch` vacío). Lo primero se lleva por delante todo el servidor para todos los usuarios; lo segundo oculta errores reales hasta que causan problemas mayores más adelante.
+**Error habitual:** dejar que un error tumbe el proceso sin ningún manejador, o capturar un error y ignorarlo en silencio (un bloque `catch` vacío). Lo primero se lleva por delante todo el servidor para todos los usuarios; lo segundo oculta errores reales hasta que causan problemas mayores más adelante.

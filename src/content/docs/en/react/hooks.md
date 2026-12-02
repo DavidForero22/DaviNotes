@@ -272,6 +272,7 @@ In this example, `ChildButton` only re-renders when its props change. Without `u
             console.log("Clicked");
         }, []); // Empty dependency array = the function never needs to change
 
+
         return (
             <div>
                 <p>Count: {count}</p>

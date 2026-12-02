@@ -1,0 +1,80 @@
+/*
+ * Typography: Recursive (SIL Open Font License), served by the site itself.
+ * One design in three uses, each from its own file so a page only downloads what it shows:
+ *  - text:   upright and plain
+ *  - casual: titles and the wordmark, looser, like a notebook heading ("CASL" axis)
+ *  - code:   monospaced ("MONO" axis)
+ */
+@font-face {
+	font-family: "Recursive Text";
+	font-style: normal;
+	font-weight: 300 1000;
+	font-display: swap;
+	src: url("@fontsource-variable/recursive/files/recursive-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Recursive Casual";
+	font-style: normal;
+	font-weight: 300 1000;
+	font-display: swap;
+	src: url("@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2") format("woff2");
+}
+
+@font-face {
+	font-family: "Recursive Code";
+	font-style: normal;
+	font-weight: 300 1000;
+	font-display: swap;
+	src: url("@fontsource-variable/recursive/files/recursive-latin-mono-normal.woff2") format("woff2");
+}
+
+:root {
+	--font-text: "Recursive Text", system-ui, sans-serif;
+	--font-casual: "Recursive Casual", system-ui, sans-serif;
+	--font-code: "Recursive Code", ui-monospace, Consolas, monospace;
+}
+
+html {
+	font-family: var(--font-text);
+}
+
+/* Form controls don't inherit the font on their own */
+button,
+input,
+select,
+textarea {
+	font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand,
+:has(> .brand-mark) {
+	font-family: var(--font-casual);
+	font-variation-settings: "CASL" 1;
+}
+
+pre,
+code,
+kbd,
+samp {
+	font-family: var(--font-code);
+	font-variation-settings: "MONO" 1;
+	/* Beginners must see every character as they have to type it */
+	font-variant-ligatures: none;
+}
+
+pre {
+	font-size: 0.875rem;
+}
+
+pre code {
+	font-size: inherit;
+}
+
+:not(pre) > code {
+	font-size: 0.875em;
+}

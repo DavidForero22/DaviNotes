@@ -8,7 +8,7 @@ With the fundamentals in place, it is time to move from theory to practice: buil
 
 ---
 
-## 2.1. Creating an HTTP Server from Scratch
+## 1. Creating an HTTP Server from Scratch
 
 Before reaching for a framework, it is worth seeing what one actually saves you from. Node's built-in `http` module can start a working web server with no external dependencies at all.
 
@@ -41,7 +41,7 @@ Every request handler receives a **request** object (`req`, with the URL, method
 
 ---
 
-## 2.2. Frameworks
+## 2. Frameworks
 
 **Frameworks** handle the repetitive parts of building a server — routing, parsing request bodies, sending responses — so you can focus on the application logic. **Express.js** is the most widely used Node.js framework, valued for its simplicity and huge ecosystem of plugins (called *middleware*). **Fastify** is a newer alternative built with performance and built-in request validation in mind.
 
@@ -76,7 +76,7 @@ The same server from the previous section, rewritten with Express:
 
 ---
 
-## 2.3. Routes, Middleware & Data Validation
+## 3. Routes, Middleware & Data Validation
 
 A **route** matches an HTTP method and a URL pattern to a handler function. **Middleware** are functions that run *before* the route handler, used for cross-cutting concerns like logging, authentication, or — most commonly — validating incoming data before it reaches your business logic.
 
@@ -120,7 +120,7 @@ Manually validating every field (as above) does not scale well past a couple of 
 
 ---
 
-## 2.4. Connecting & Persisting Data
+## 4. Connecting & Persisting Data
 
 A real API needs to store data somewhere persistent. Node.js does not include a database driver built in — you connect to one through a package, either with raw queries or through an **ORM/ODM** (Object-Relational/Document Mapper) that lets you work with JavaScript objects instead of writing raw query syntax.
 
@@ -158,7 +158,7 @@ Example using **Mongoose** (a popular ODM for MongoDB) to define and query data:
 
 ---
 
-## 2.5. Global Error Handling & Logging
+## 5. Global Error Handling & Logging
 
 Without a plan for errors, a single unexpected exception can crash the entire Node.js process, taking down every user's request — not just the one that failed. Express lets you centralize error handling in one place instead of repeating `try`/`catch` in every route.
 

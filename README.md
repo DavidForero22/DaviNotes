@@ -142,6 +142,12 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `PageChange.astro:` Keeps the header and the menu still between pages: the default cross-fade of the whole screen is off and only the new content fades in.
 
+- `utils/code-examples.mjs:` A build step for the code blocks of the guides: comments marked with ❌ or ✅ become tinted wrong and correct cases whose long lines wrap. See the [writing rules](docs/writing-guides.md).
+
+- `utils/notes.mjs:` Another build step: paragraphs starting with a label such as "Common mistake:" or "Tip:" become notes with their own heading and icon. Bold terms of the guides look highlighted with a marker (`styles/doc-layout.css`).
+
+- `styles/fonts.css:` The typeface of the site, Recursive, in three uses (text, casual titles and code), served by the site itself. `FontPreload.astro` asks for the first two along with each page. License in [ASSETS.md](ASSETS.md).
+
 - `TechnologiesPage.astro:` The page that lists every language and tool, grouped by category, with the level of each one. The filter by category is added by the browser; without it the whole list is simply there. Each row is a `LanguageRow.astro`.
 
 ### 2. Core Data Model
@@ -243,7 +249,7 @@ This project is built with modern web standards, focusing on performance and typ
 | ![View Transitions](https://img.shields.io/badge/View%20Transitions-SPA-6E5494?logo=astro&logoColor=white) | Provides a SPA-like feel (smooth fading between pages) while maintaining the benefits of a multi-page application using Astro ClientRouter. |
 | ![Markdown](https://img.shields.io/badge/Markdown-Content-000000?logo=markdown&logoColor=white) | Used for the actual documentation content, making it easy to write and format technical notes. |
 
-Want to contribute a guide? See [Adding or Updating a Language Guide](docs/adding-a-guide.md) for the step-by-step process.
+Want to contribute a guide? See [Adding or Updating a Language Guide](docs/adding-a-guide.md) for the step-by-step process, and the [writing rules](docs/writing-guides.md) (in Spanish) for how to write the content.
 
 ---
 

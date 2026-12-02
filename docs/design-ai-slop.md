@@ -84,19 +84,19 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 - **Dónde:** las marcas de correcto e incorrecto en los ejemplos de código de las guías.
 - **Por qué parece genérico:** cambian según el sistema operativo y dan aspecto de plantilla.
-- **Solución:** pendiente.
+- **Solución (hecho):** cada ejemplo incorrecto va sobre un fondo rojizo y cada correcto sobre uno verdoso, con un aspa o una marca dibujada en el margen ([code-examples.mjs](../src/utils/code-examples.mjs)). Las líneas largas se parten, así que en móvil no se corta nada.
 
 ### 9. Tipografía sin dirección
 
 - **Dónde:** todo el sitio usa la fuente del sistema (`system-ui`). El código usa la monoespaciada por defecto, a 13 px.
 - **Por qué parece genérico:** no hay una letra que identifique el proyecto.
-- **Solución:** pendiente.
+- **Solución (hecho):** Recursive, servida desde la propia web ([fonts.css](../src/styles/fonts.css)). El texto va recto, los títulos y el logotipo en su versión suelta, como de cuaderno, y el código en la monoespaciada, a 14 px.
 
 ### 10. Poca identidad propia
 
 - **Dónde:** en general.
 - **Por qué parece genérico:** aparte del morado, nada distingue la web de otra documentación oscura. Lo más llamativo son los logos de otras tecnologías. Los textos tienen recursos propios (analogías, "Error habitual", ejemplos correctos e incorrectos) que el diseño no destaca.
-- **Solución:** pendiente.
+- **Solución (hecho):** los apuntes tienen voz propia. Las negritas de las guías se ven como subrayadas con rotulador, y «Error habitual», «Nota», «Consejo» e «Importante» tienen su rótulo con un círculo en el margen ([notes.mjs](../src/utils/notes.mjs)). Los logotipos de las tecnologías se mantienen, porque se reconocen enseguida.
 
 ### 11. Inconsistencias de color y proporción
 

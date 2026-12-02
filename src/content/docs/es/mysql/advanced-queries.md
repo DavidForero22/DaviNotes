@@ -8,9 +8,9 @@ Con lo básico ya cubierto, toca combinar información repartida entre varias ta
 
 ---
 
-## 2.1. Consultas multitabla: JOINs y subconsultas
+## 1. Consultas multitabla: JOINs y subconsultas
 
-Como una base de datos relacional divide la información entre varias tablas vinculadas (ver la sección 1.4 sobre claves foráneas), leer una imagen completa —como "cada pedido junto con el nombre del cliente"— normalmente requiere combinar, o **unir (join)**, dos o más tablas en una sola consulta.
+Como una base de datos relacional divide la información entre varias tablas vinculadas (ver la sección 4 de la lección 1 sobre claves foráneas), leer una imagen completa —como "cada pedido junto con el nombre del cliente"— normalmente requiere combinar, o **unir (join)**, dos o más tablas en una sola consulta.
 
 ```sql
 
@@ -54,11 +54,11 @@ Una **subconsulta** es una consulta anidada dentro de otra, útil cuando un filt
 
 ```
 
-**Error común:** usar `INNER JOIN` cuando en realidad el objetivo era incluir filas sin coincidencia. Como `INNER JOIN` descarta en silencio cualquier fila sin coincidencia, un informe puede perder entradas (como clientes sin pedidos todavía) sin mostrar ningún error.
+**Error habitual:** usar `INNER JOIN` cuando en realidad el objetivo era incluir filas sin coincidencia. Como `INNER JOIN` descarta en silencio cualquier fila sin coincidencia, un informe puede perder entradas (como clientes sin pedidos todavía) sin mostrar ningún error.
 
 ---
 
-## 2.2. Agregación de datos
+## 2. Agregación de datos
 
 Las **funciones de agregación** colapsan muchas filas en un único valor resumen: un total, una media, un conteo. `GROUP BY` aplica ese cálculo por separado para cada valor distinto de una columna, convirtiendo "el total de todos los pedidos" en "el total de pedidos, por cliente."
 
@@ -93,11 +93,11 @@ Las **funciones de agregación** colapsan muchas filas en un único valor resume
 
 ```
 
-**Error común:** intentar filtrar sobre un resultado agregado usando `WHERE` en vez de `HAVING` (p. ej. `WHERE SUM(total) > 500`). MySQL rechaza esto con un error, porque `WHERE` se ejecuta antes de que los totales existan siquiera: la suma solo se calcula una vez que las filas están agrupadas.
+**Error habitual:** intentar filtrar sobre un resultado agregado usando `WHERE` en vez de `HAVING` (p. ej. `WHERE SUM(total) > 500`). MySQL rechaza esto con un error, porque `WHERE` se ejecuta antes de que los totales existan siquiera: la suma solo se calcula una vez que las filas están agrupadas.
 
 ---
 
-## 2.3. Transacciones y propiedades ACID
+## 3. Transacciones y propiedades ACID
 
 Una **transacción** agrupa varios cambios en una única unidad de trabajo de todo-o-nada, esencial cuando una acción del mundo real requiere que varios cambios en la base de datos tengan éxito juntos. El ejemplo clásico es una transferencia bancaria: restar dinero de una cuenta y añadirlo a otra deben ocurrir **ambas** cosas, o **ninguna**, o de lo contrario el dinero desaparece o aparece de la nada.
 
@@ -125,11 +125,11 @@ Las transacciones están garantizadas por cuatro propiedades conocidas por el ac
 | **I** | Aislamiento | Las transacciones que se ejecutan al mismo tiempo no interfieren con los cambios en curso de las demás. |
 | **D** | Durabilidad | Una vez confirmada (commit) una transacción, sobrevive incluso a una caída justo después. |
 
-**Error común:** envolver una larga serie de cambios en una transacción y olvidarse de hacer `COMMIT` (o `ROLLBACK`) al final. Los cambios quedan "pendientes" e invisibles para otras conexiones, y pueden acabar **bloqueando** las filas afectadas, impidiendo el paso a otros usuarios hasta que la transacción finalmente se cierre.
+**Error habitual:** envolver una larga serie de cambios en una transacción y olvidarse de hacer `COMMIT` (o `ROLLBACK`) al final. Los cambios quedan "pendientes" e invisibles para otras conexiones, y pueden acabar **bloqueando** las filas afectadas, impidiendo el paso a otros usuarios hasta que la transacción finalmente se cierre.
 
 ---
 
-## 2.4. Índices
+## 4. Índices
 
 Sin ayuda, MySQL tiene que recorrer cada fila de una tabla para encontrar las que cumplen una condición `WHERE`: rápido con cien filas, dolorosamente lento con diez millones. Un **índice** es una estructura adicional y separada que MySQL mantiene y que le permite saltar casi directamente a las filas que coinciden, parecido a cómo el índice de un libro te permite encontrar un tema sin leer todas las páginas.
 
@@ -153,13 +153,13 @@ Por defecto, MySQL (mediante InnoDB) construye los índices usando un **B-Tree**
 
 ```
 
-Los índices no son gratis: cada índice también debe actualizarlo MySQL cada vez que se inserta, actualiza o elimina una fila, así que añadir uno a una columna que rara vez se busca pero se escribe con frecuencia puede ralentizar la base de datos en lugar de acelerarla. `EXPLAIN` (que se ve en la sección 3.1) muestra si una consulta realmente está usando un índice disponible.
+Los índices no son gratis: cada índice también debe actualizarlo MySQL cada vez que se inserta, actualiza o elimina una fila, así que añadir uno a una columna que rara vez se busca pero se escribe con frecuencia puede ralentizar la base de datos en lugar de acelerarla. `EXPLAIN` (que se ve en la sección 1 de la lección 3) muestra si una consulta realmente está usando un índice disponible.
 
-**Error común:** añadir un índice a cada columna "por si acaso". Los índices aceleran las lecturas pero ralentizan las escrituras y ocupan espacio en disco adicional, así que deberían añadirse de forma deliberada, según las columnas que las consultas realmente filtran u ordenan.
+**Error habitual:** añadir un índice a cada columna "por si acaso". Los índices aceleran las lecturas pero ralentizan las escrituras y ocupan espacio en disco adicional, así que deberían añadirse de forma deliberada, según las columnas que las consultas realmente filtran u ordenan.
 
 ---
 
-## 2.5. Vistas, Procedimientos Almacenados y Triggers
+## 5. Vistas, Procedimientos Almacenados y Triggers
 
 Una **vista (view)** es una consulta guardada que se comporta como una tabla virtual: no almacena datos en sí misma, sino que vuelve a ejecutar su consulta subyacente cada vez que se usa, lo cual es práctico para esconder un `JOIN` complejo detrás de un nombre sencillo.
 
@@ -211,4 +211,4 @@ Un **trigger** ejecuta un bloque de SQL **automáticamente** cada vez que ocurre
 
 ```
 
-**Error común:** esconder lógica de negocio importante dentro de triggers que se ejecutan en silencio en segundo plano. Son útiles para tareas pequeñas y predecibles (como el registro de auditoría de arriba), pero una lógica difícil de ver puede complicar mucho la depuración de una aplicación, ya que un desarrollador que lea el código de la aplicación no necesariamente sabrá que también se está ejecutando un trigger.
+**Error habitual:** esconder lógica de negocio importante dentro de triggers que se ejecutan en silencio en segundo plano. Son útiles para tareas pequeñas y predecibles (como el registro de auditoría de arriba), pero una lógica difícil de ver puede complicar mucho la depuración de una aplicación, ya que un desarrollador que lea el código de la aplicación no necesariamente sabrá que también se está ejecutando un trigger.

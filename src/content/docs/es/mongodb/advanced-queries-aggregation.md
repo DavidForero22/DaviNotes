@@ -8,9 +8,9 @@ Con los fundamentos ya cubiertos, toca acelerar las búsquedas con índices y re
 
 ---
 
-## 2.1. Indexación en MongoDB
+## 1. Indexación en MongoDB
 
-Igual que MySQL (sección 2.4 de su guía), MongoDB tiene que recorrer cada documento de una colección para satisfacer una consulta a menos que pueda usar un **índice**: una estructura separada que le permite saltar directamente a los documentos que coinciden en lugar de revisarlos uno a uno.
+Igual que MySQL (sección 4 de su lección 2), MongoDB tiene que recorrer cada documento de una colección para satisfacer una consulta a menos que pueda usar un **índice**: una estructura separada que le permite saltar directamente a los documentos que coinciden en lugar de revisarlos uno a uno.
 
 ```js
 
@@ -31,11 +31,11 @@ Igual que MySQL (sección 2.4 de su guía), MongoDB tiene que recorrer cada docu
 
 `db.books.find({ genre: "sci-fi" }).explain("executionStats")` muestra si una consulta realmente usó un índice (`IXSCAN`) o si acabó recorriendo toda la colección (`COLLSCAN`); el mismo papel de diagnóstico que cumple `EXPLAIN` en MySQL.
 
-**Error común:** crear un índice compuesto con el orden de campos equivocado. Un índice compuesto sobre `{ genre: 1, price: -1 }` acelera de forma eficiente las consultas que filtran solo por `genre`, o por `genre` y `price` juntos, pero **no** ayuda de forma significativa a una consulta que filtra solo por `price`: el orden importa.
+**Error habitual:** crear un índice compuesto con el orden de campos equivocado. Un índice compuesto sobre `{ genre: 1, price: -1 }` acelera de forma eficiente las consultas que filtran solo por `genre`, o por `genre` y `price` juntos, pero **no** ayuda de forma significativa a una consulta que filtra solo por `price`: el orden importa.
 
 ---
 
-## 2.2. Aggregation Pipeline I: Etapas básicas
+## 2. Aggregation Pipeline I: Etapas básicas
 
 La **tubería de agregación (aggregation pipeline)** es la herramienta de MongoDB para cualquier cosa más allá de un simple filtro: totales, conteos agrupados, remodelar documentos y más. Funciona como una secuencia de **etapas**, cada una tomando los documentos producidos por la etapa anterior y transformándolos aún más, como una cadena de montaje para datos.
 
@@ -68,13 +68,13 @@ La **tubería de agregación (aggregation pipeline)** es la herramienta de Mongo
 
 ```
 
-**Error común:** colocar `$match` al final de la tubería en lugar de lo más cerca posible del principio. `$match` reduce el número de documentos que cada etapa posterior tiene que procesar, así que filtrar pronto hace que toda la tubería sea más rápida; filtrar tarde significa que las etapas anteriores desperdician esfuerzo procesando documentos que de todas formas acabarán descartados.
+**Error habitual:** colocar `$match` al final de la tubería en lugar de lo más cerca posible del principio. `$match` reduce el número de documentos que cada etapa posterior tiene que procesar, así que filtrar pronto hace que toda la tubería sea más rápida; filtrar tarde significa que las etapas anteriores desperdician esfuerzo procesando documentos que de todas formas acabarán descartados.
 
 ---
 
-## 2.3. Aggregation Pipeline II: Cruce y desestructuración
+## 3. Aggregation Pipeline II: Cruce y desestructuración
 
-MongoDB favorece el embebido (sección 1.5), pero cuando los datos están referenciados en colecciones separadas, `$lookup` realiza una unión, muy parecida al `JOIN` de SQL, trayendo documentos coincidentes de otra colección.
+MongoDB favorece el embebido (sección 5 de la lección 1), pero cuando los datos están referenciados en colecciones separadas, `$lookup` realiza una unión, muy parecida al `JOIN` de SQL, trayendo documentos coincidentes de otra colección.
 
 ```js
 
@@ -106,11 +106,11 @@ Como un `$lookup` puede coincidir con más de un documento, su resultado siempre
 
 ```
 
-**Error común:** olvidar que `$lookup` devuelve un **array**, e intentar leer los datos unidos como si fueran un único objeto (p. ej. `customerInfo.name` en lugar de `customerInfo[0].name`, o encadenar un `$unwind` cuando se esperaba una única coincidencia sin tener la garantía de que lo fuera).
+**Error habitual:** olvidar que `$lookup` devuelve un **array**, e intentar leer los datos unidos como si fueran un único objeto (p. ej. `customerInfo.name` en lugar de `customerInfo[0].name`, o encadenar un `$unwind` cuando se esperaba una única coincidencia sin tener la garantía de que lo fuera).
 
 ---
 
-## 2.4. Validación de esquemas
+## 4. Validación de esquemas
 
 MongoDB no obliga a que todos los documentos de una colección compartan la misma forma, pero aun así se le pueden dar a una colección **reglas de validación** opcionales, escritas con el estándar **JSON Schema**, para que la propia base de datos rechace documentos que no cumplan una estructura mínima.
 
@@ -132,15 +132,15 @@ MongoDB no obliga a que todos los documentos de una colección compartan la mism
 
 ```
 
-Con esta regla en marcha, `db.books.insertOne({ price: -5 })` se rechaza directamente: falta `title`, y un `price` negativo incumple la regla `minimum`. Esto le da a una base de datos documental una red de seguridad parecida a las restricciones `NOT NULL` y de tipo de dato que vienen gratis en una tabla SQL (sección 1.2 de la guía de MySQL).
+Con esta regla en marcha, `db.books.insertOne({ price: -5 })` se rechaza directamente: falta `title`, y un `price` negativo incumple la regla `minimum`. Esto le da a una base de datos documental una red de seguridad parecida a las restricciones `NOT NULL` y de tipo de dato que vienen gratis en una tabla SQL (sección 2 de la lección 1 de MySQL).
 
-**Error común:** confiar únicamente en el código de la aplicación para comprobar la forma de los datos, sin validación a nivel de base de datos. Si más de una aplicación (o un compañero futuro ejecutando un script puntual) llega a escribir alguna vez en esa misma colección, solo una regla impuesta por la propia base de datos tiene garantizado que la respetarán todos.
+**Error habitual:** confiar únicamente en el código de la aplicación para comprobar la forma de los datos, sin validación a nivel de base de datos. Si más de una aplicación (o un compañero futuro ejecutando un script puntual) llega a escribir alguna vez en esa misma colección, solo una regla impuesta por la propia base de datos tiene garantizado que la respetarán todos.
 
 ---
 
-## 2.5. Patrones de diseño NoSQL
+## 5. Patrones de diseño NoSQL
 
-Más allá de la elección básica entre embebido y referenciado (sección 1.5), algunos patrones con nombre resuelven problemas de modelado recurrentes y habituales en MongoDB:
+Más allá de la elección básica entre embebido y referenciado (sección 5 de la lección 1), algunos patrones con nombre resuelven problemas de modelado recurrentes y habituales en MongoDB:
 
 | Patrón | Problema que resuelve | Cómo |
 | :--- | :--- | :--- |
@@ -164,4 +164,4 @@ Más allá de la elección básica entre embebido y referenciado (sección 1.5),
 
 ```
 
-**Error común:** elegir un patrón antes de saber realmente cómo se van a leer los datos. El modelado NoSQL (a diferencia de la normalización en SQL) está guiado por los **patrones de acceso**: las preguntas concretas que la aplicación necesita responder rápido, así que la estructura correcta depende por completo de cómo se van a consultar los datos, no de una idea abstracta de "corrección."
+**Error habitual:** elegir un patrón antes de saber realmente cómo se van a leer los datos. El modelado NoSQL (a diferencia de la normalización en SQL) está guiado por los **patrones de acceso**: las preguntas concretas que la aplicación necesita responder rápido, así que la estructura correcta depende por completo de cómo se van a consultar los datos, no de una idea abstracta de "corrección."

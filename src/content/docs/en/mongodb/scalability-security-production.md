@@ -8,9 +8,9 @@ Taking MongoDB from a project on your own computer to a database that real peopl
 
 ---
 
-## 3.1. Multi-Document Transactions
+## 1. Multi-Document Transactions
 
-Because MongoDB is often used with embedded documents (section 1.5), a single `updateOne` on one document is already **atomic** by default — it either fully succeeds or fully fails, with no in-between state, even without doing anything extra. But some operations still need to change **several separate documents** together as one all-or-nothing unit, the same way a bank transfer needs two accounts to update together (see section 2.3 of the MySQL guide for the same idea in SQL).
+Because MongoDB is often used with embedded documents (section 5 of lesson 1), a single `updateOne` on one document is already **atomic** by default — it either fully succeeds or fully fails, with no in-between state, even without doing anything extra. But some operations still need to change **several separate documents** together as one all-or-nothing unit, the same way a bank transfer needs two accounts to update together (see section 3 of MySQL lesson 2 for the same idea in SQL).
 
 ```js
 
@@ -32,11 +32,11 @@ Because MongoDB is often used with embedded documents (section 1.5), a single `u
 
 ```
 
-**Common mistake:** reaching for a multi-document transaction as the default solution to every design problem. Because a single document is already updated atomically, a schema that embeds related data well (section 1.5) often avoids needing a transaction at all; transactions are the right tool specifically when the design requires touching more than one document at once.
+**Common mistake:** reaching for a multi-document transaction as the default solution to every design problem. Because a single document is already updated atomically, a schema that embeds related data well (section 5 of lesson 1) often avoids needing a transaction at all; transactions are the right tool specifically when the design requires touching more than one document at once.
 
 ---
 
-## 3.2. Replica Sets & Sharding
+## 2. Replica Sets & Sharding
 
 A **replica set** is a group of MongoDB servers that all hold the same data: one **primary** node receives all the writes, and one or more **secondary** nodes continuously copy those changes, ready to take over automatically if the primary fails — this automatic promotion is called a **failover**, and it usually takes just a few seconds.
 
@@ -61,7 +61,7 @@ A **replica set** is a group of MongoDB servers that all hold the same data: one
 
 ---
 
-## 3.3. Security: Authentication, RBAC & Encryption
+## 3. Security: Authentication, RBAC & Encryption
 
 By default during initial setup, MongoDB may allow local connections with no username or password at all — fine for a quick local experiment, but never acceptable once real data or a network connection is involved. **Authentication** requires every connection to prove its identity with a username and password before it can do anything.
 
@@ -77,7 +77,7 @@ By default during initial setup, MongoDB may allow local connections with no use
 
 ```
 
-**Role-Based Access Control (RBAC)** is the same principle covered for MySQL in section 3.2 of its guide: every user should be granted only the roles it actually needs. MongoDB ships several **built-in roles** covering common needs, and custom roles can be defined for anything more specific.
+**Role-Based Access Control (RBAC)** is the same principle covered for MySQL in section 2 of its lesson 3: every user should be granted only the roles it actually needs. MongoDB ships several **built-in roles** covering common needs, and custom roles can be defined for anything more specific.
 
 | Built-in role | Grants |
 | :--- | :--- |
@@ -92,7 +92,7 @@ By default during initial setup, MongoDB may allow local connections with no use
 
 ---
 
-## 3.4. Cloud Deployment with MongoDB Atlas
+## 4. Cloud Deployment with MongoDB Atlas
 
 **MongoDB Atlas** is the official, fully managed cloud version of MongoDB: instead of installing and maintaining `mongod` yourself on a server, Atlas runs it for you, and additionally automates replica sets, backups, monitoring, and security patches.
 
@@ -123,7 +123,7 @@ Atlas takes automatic, continuous backups (called **continuous cloud backups**) 
 
 ---
 
-## 3.5. Integration with Node.js
+## 5. Integration with Node.js
 
 A Node.js application can talk to MongoDB in two main ways: the **official Node.js driver**, which sends commands close to how mongosh does, or **Mongoose**, an **ODM** (Object-Document Mapper) that adds schemas, validation, and a more structured way of working on top of the driver.
 
@@ -161,7 +161,7 @@ A Node.js application can talk to MongoDB in two main ways: the **official Node.
 | | Official Driver | Mongoose (ODM) |
 | :--- | :--- | :--- |
 | **Style** | Close to raw MongoDB commands | Schema-based, more structured |
-| **Validation** | Manual, or via database-level JSON Schema (section 2.4) | Built into the schema definition itself |
+| **Validation** | Manual, or via database-level JSON Schema (section 4 of lesson 2) | Built into the schema definition itself |
 | **Best for** | Fine-grained control, minimal overhead | Larger applications that benefit from enforced structure |
 
 **Common mistake:** creating a brand-new `MongoClient` connection for every single incoming request instead of creating one when the application starts and reusing it for every request afterward. The driver already manages an internal connection pool efficiently on its own; repeatedly reconnecting adds unnecessary delay and load on the database for no benefit.

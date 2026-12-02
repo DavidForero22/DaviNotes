@@ -8,7 +8,7 @@ A database that works on your own computer with test data still needs several th
 
 ---
 
-## 3.1. Analyzing & Optimizing Slow Queries with EXPLAIN
+## 1. Analyzing & Optimizing Slow Queries with EXPLAIN
 
 When a query feels slow, guessing at the cause rarely works — MySQL can instead show you exactly what it plans to do. Placing `EXPLAIN` before any `SELECT` asks MySQL to describe its execution plan instead of actually running the query.
 
@@ -19,7 +19,7 @@ When a query feels slow, guessing at the cause rarely works — MySQL can instea
 
 ```
 
-The result is a table describing how MySQL intends to find the matching rows. The most important column to check is `type`: a value like `ALL` means a **full table scan** (checking every single row one by one), while `ref` or `const` means MySQL is using an index (see section 2.4) to jump almost directly to the matching rows.
+The result is a table describing how MySQL intends to find the matching rows. The most important column to check is `type`: a value like `ALL` means a **full table scan** (checking every single row one by one), while `ref` or `const` means MySQL is using an index (see section 4 of lesson 2) to jump almost directly to the matching rows.
 
 | `type` value | Meaning | Generally... |
 | :--- | :--- | :--- |
@@ -32,7 +32,7 @@ The result is a table describing how MySQL intends to find the matching rows. Th
 
 ---
 
-## 3.2. Users, Roles, Permissions & Security
+## 2. Users, Roles, Permissions & Security
 
 Every connection to MySQL happens through a **user account**, and every account should have only the **permissions** it actually needs — a website that only needs to read and write orders has no reason to be able to delete the entire `customers` table.
 
@@ -70,7 +70,7 @@ A **role** is a named, reusable bundle of permissions that can be granted to sev
 
 ---
 
-## 3.3. Backup & Restoration Strategies
+## 3. Backup & Restoration Strategies
 
 A **backup** is a saved copy of a database that can be used to restore it if data is accidentally deleted, corrupted, or lost entirely (hardware failure, a bad migration, human error). `mysqldump` is MySQL's built-in tool for taking a **logical backup**: a plain text file full of the SQL statements needed to recreate the database from scratch.
 
@@ -96,7 +96,7 @@ A **backup** is a saved copy of a database that can be used to restore it if dat
 
 ---
 
-## 3.4. High Availability: Replication & Clustering
+## 4. High Availability: Replication & Clustering
 
 **Replication** keeps one or more copies of a database (called **replicas**, historically "slaves") automatically and continuously synchronized with a main copy (the **source**, historically the "master"). Every change made on the source is streamed to each replica and applied there too, within a small delay.
 
@@ -123,11 +123,11 @@ Replication serves two common purposes: **high availability** (if the source ser
 | **Complexity** | Lower | Higher |
 | **Good for** | Read scaling, simple backups | Applications that cannot tolerate downtime |
 
-**Common mistake:** treating a replica as a substitute for backups. Replication copies mistakes just as faithfully as it copies legitimate changes — if a row is accidentally deleted on the source, that deletion is replicated too, almost instantly. Replication protects against server failure, not against human error; only a proper backup (section 3.3) protects against that.
+**Common mistake:** treating a replica as a substitute for backups. Replication copies mistakes just as faithfully as it copies legitimate changes — if a row is accidentally deleted on the source, that deletion is replicated too, almost instantly. Replication protects against server failure, not against human error; only a proper backup (section 3) protects against that.
 
 ---
 
-## 3.5. Integration with Node.js
+## 5. Integration with Node.js
 
 A Node.js application connects to MySQL through a **driver**: a library that knows how to speak MySQL's network protocol. `mysql2` is the most widely used one, and supports both callback-style and `async`/`await` usage.
 

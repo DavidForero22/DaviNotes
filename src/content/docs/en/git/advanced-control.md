@@ -8,7 +8,7 @@ Mistakes happen to everyone. This section gives you the tools to solve common pr
 
 ---
 
-## 3.1. Temporary Work & Discarding Changes
+## 1. Temporary Work & Discarding Changes
 
 Sometimes you want to throw away changes you have not committed yet, or set them aside without committing them at all.
 
@@ -28,7 +28,7 @@ Sometimes you want to throw away changes you have not committed yet, or set them
 
 ---
 
-## 3.2. Rewriting History & Fixing Mistakes
+## 2. Rewriting History & Fixing Mistakes
 
 | Command | What it does | Safe on shared/pushed commits? |
 | :--- | :--- | :--- |
@@ -55,7 +55,7 @@ Sometimes you want to throw away changes you have not committed yet, or set them
 
 ---
 
-## 3.3. Advanced Reorganization (Rebase & Cherry-pick)
+## 3. Advanced Reorganization (Rebase & Cherry-pick)
 
 **Rebase** replays your branch's commits on top of another branch, producing a linear history without a merge commit. It is powerful, but it also rewrites commit hashes — this is the **golden rule of rebasing**: never rebase a branch that other people have already pulled or are working on; only rebase your own local, unpushed work.
 

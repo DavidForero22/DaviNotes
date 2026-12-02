@@ -8,7 +8,7 @@ Before writing a single query, it helps to understand what a database actually i
 
 ---
 
-## 1.1. Introduction to MySQL, Client-Server Architecture & InnoDB
+## 1. Introduction to MySQL, Client-Server Architecture & InnoDB
 
 A **database** is an organized collection of information, stored so it can be searched, filtered, and updated reliably — think of it as a much smarter, much faster version of a spreadsheet. **MySQL** is a piece of software, called a **relational database management system (RDBMS)**, that creates, stores, and manages databases made of **tables**: grids of rows and columns, very similar to a spreadsheet tab, where each table usually holds one type of thing (customers, products, orders...).
 
@@ -26,7 +26,7 @@ Internally, MySQL delegates the actual work of reading and writing data to a com
 
 ---
 
-## 1.2. Data Types, Databases & Tables (DDL)
+## 2. Data Types, Databases & Tables (DDL)
 
 Commands that create or change the *structure* of your data (as opposed to the data itself) are called **DDL** (Data Definition Language). The first structure you need is a **database**, a named container for related tables:
 
@@ -67,7 +67,7 @@ Inside a database, a **table** is created by listing its **columns** (the pieces
 
 ---
 
-## 1.3. Basic CRUD Operations (DML)
+## 3. Basic CRUD Operations (DML)
 
 Once tables exist, day-to-day work happens through **DML** (Data Manipulation Language): commands that read and change the *data itself*. These four cover the vast majority of everyday needs, an acronym often shortened to **CRUD** (Create, Read, Update, Delete):
 
@@ -106,9 +106,9 @@ Once tables exist, day-to-day work happens through **DML** (Data Manipulation La
 
 ---
 
-## 1.4. Primary Keys, Foreign Keys & Constraints
+## 4. Primary Keys, Foreign Keys & Constraints
 
-A **primary key (PK)** is a column (or combination of columns) that uniquely identifies each row in a table — no two rows can ever share the same value, similar to how no two people share the same passport number. It is what `id INT AUTO_INCREMENT PRIMARY KEY` set up in section 1.2.
+A **primary key (PK)** is a column (or combination of columns) that uniquely identifies each row in a table — no two rows can ever share the same value, similar to how no two people share the same passport number. It is what `id INT AUTO_INCREMENT PRIMARY KEY` set up in section 2.
 
 A **foreign key (FK)** is a column in one table that points to the primary key of another table, creating a link between them. This is the "relational" part of "relational database": instead of repeating a customer's full details on every single order, an `orders` table just stores that customer's `id`.
 
@@ -142,7 +142,7 @@ With this foreign key in place, MySQL enforces a **constraint**: a rule the data
 
 ---
 
-## 1.5. Normalization & E/R Design
+## 5. Normalization & E/R Design
 
 **Normalization** is the process of organizing tables so that each piece of information is stored in exactly one place, avoiding duplication and the inconsistencies it causes. It is usually explained through a series of increasingly strict rules, called **normal forms**:
 
@@ -156,11 +156,11 @@ A quick before/after example of fixing a 1NF violation:
 
 ```sql
 
-    -- ❌ Violates 1NF: several phone numbers crammed into a single cell
+    -- ❌ WRONG (violates 1NF): several phone numbers crammed into a single cell
     -- | id | name  | phones                  |
     -- | 1  | Alex  | "555-1234, 555-5678"    |
 
-    -- ✅ Fixed: one phone number per row, in its own table linked by a foreign key
+    -- ✅ CORRECT: one phone number per row, in its own table linked by a foreign key
     CREATE TABLE customer_phones (
         id INT AUTO_INCREMENT PRIMARY KEY,
         customer_id INT,

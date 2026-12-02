@@ -25,3 +25,9 @@ through searches; the exact source URL and license of each file were not recorde
 | MongoDB | `public/images/logos/language/mongodb-logo.svg` | MongoDB, Inc. | Unknown | ⚠️ Pending review |
 | MySQL | `public/images/logos/language/mysql-logo.svg` | Oracle | Unknown | ⚠️ Pending review |
 | Laravel | `public/images/logos/framework/laravel-logo.svg` | Laravel LLC | Unknown | ⚠️ Pending review |
+
+## Fonts
+
+| Font | Files | Author | Origin / license | Status |
+|---|---|---|---|---|
+| Recursive (latin subset: text, casual and mono) | `@fontsource-variable/recursive` (npm), copied to `/_astro/` by the build | The Recursive Project Authors (Arrow Type) | SIL Open Font License 1.1, copy in `public/licenses/recursive-OFL.txt` | ✅ Documented |

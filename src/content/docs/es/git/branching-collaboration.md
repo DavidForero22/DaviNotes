@@ -8,7 +8,7 @@ Una vez que te sientes cómodo trabajando en solitario, el siguiente paso es apr
 
 ---
 
-## 2.1. Gestión de Ramas (Branching)
+## 1. Gestión de Ramas (Branching)
 
 Una **rama** es una línea de desarrollo independiente: te permite trabajar en una nueva característica o corrección sin tocar el código estable del que depende el resto del equipo. Por debajo, una rama no es más que un puntero móvil a un commit concreto, por eso crear una en Git es instantáneo y no cuesta nada.
 
@@ -28,7 +28,7 @@ Una estrategia de nombres habitual antepone el tipo de trabajo a la rama, por ej
 
 ---
 
-## 2.2. Integración de Cambios (Merging)
+## 2. Integración de Cambios (Merging)
 
 Un **merge** incorpora los cambios de una rama en otra. Git lo resuelve de dos formas posibles:
 
@@ -49,7 +49,7 @@ Un **merge** incorpora los cambios de una rama en otra. Git lo resuelve de dos f
 
 ---
 
-## 2.3. Resolución de Conflictos
+## 3. Resolución de Conflictos
 
 Un **conflicto** ocurre cuando Git no puede decidir automáticamente cómo combinar dos cambios, normalmente porque ambas ramas modificaron las mismas líneas del mismo archivo. Git pausa el merge y marca el archivo con marcadores de conflicto para que los resuelvas a mano:
 
@@ -76,11 +76,11 @@ Todo lo que hay entre `<<<<<<< HEAD` y `=======` es la versión de tu rama actua
 
 **GUI:** los clientes ofrecen una **herramienta visual de resolución lado a lado (side-by-side diff / merge tool)** que muestra ambas versiones una junto a la otra con botones para aceptar un lado, el otro, o ambos, en lugar de editar los marcadores a mano.
 
-**Error común:** confirmar un archivo que todavía contiene los marcadores `<<<<<<<`, `=======` o `>>>>>>>` porque se pasaron por alto al resolver el conflicto; busca siempre estos símbolos en el archivo antes de hacer commit.
+**Error habitual:** confirmar un archivo que todavía contiene los marcadores `<<<<<<<`, `=======` o `>>>>>>>` porque se pasaron por alto al resolver el conflicto; busca siempre estos símbolos en el archivo antes de hacer commit.
 
 ---
 
-## 2.4. Sincronización Remota
+## 4. Sincronización Remota
 
 Un **remoto** es una versión de tu repositorio alojada en otro sitio (como GitHub). Conectarte a uno te permite intercambiar commits con tu equipo.
 
@@ -98,4 +98,4 @@ Un **remoto** es una versión de tu repositorio alojada en otro sitio (como GitH
 
 **GUI:** botones directos de **Fetch**, **Pull** y **Push**, normalmente acompañados de indicadores que muestran cuántos commits vas por delante o por detrás del remoto.
 
-**Error común:** ejecutar `git pull` en una rama con cambios locales sin preparar, lo que provoca conflictos evitables; primero haz commit o guarda tu trabajo con `stash` (ver la sección 3.1). Evita también forzar el push (`git push --force`) a una rama en la que trabaja más gente, ya que puede sobrescribir sus commits.
+**Error habitual:** ejecutar `git pull` en una rama con cambios locales sin preparar, lo que provoca conflictos evitables; primero haz commit o guarda tu trabajo con `stash` (ver la sección 1 de la lección 3). Evita también forzar el push (`git push --force`) a una rama en la que trabaja más gente, ya que puede sobrescribir sus commits.

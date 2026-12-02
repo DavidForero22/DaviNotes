@@ -123,7 +123,7 @@ Después de escribir tu contraseña, el prompt cambia a `mysql>`, lo que signifi
 
 ```
 
-**Error común:** olvidar el punto y coma `;` al final de un comando. MySQL considera que cualquier comando está incompleto hasta que lo ve, así que si falta, la terminal se queda esperando en silencio en vez de mostrar un error.
+**Error habitual:** olvidar el punto y coma `;` al final de un comando. MySQL considera que cualquier comando está incompleto hasta que lo ve, así que si falta, la terminal se queda esperando en silencio en vez de mostrar un error.
 
 ---
 
@@ -131,4 +131,4 @@ Después de escribir tu contraseña, el prompt cambia a `mysql>`, lo que signifi
 
 Escribir cada comando no es la única forma de trabajar con MySQL. **MySQL Workbench** (incluido en el instalador de Windows, o descargable aparte para macOS/Linux) ofrece una interfaz visual para explorar tablas, construir consultas haciendo clic y diseñar diagramas de bases de datos. Otras opciones populares son <a href="https://tableplus.com/" class="doc-link" target="_blank" rel="noopener noreferrer" title="TablePlus">TablePlus</a> y <a href="https://dbeaver.io/" class="doc-link" target="_blank" rel="noopener noreferrer" title="DBeaver">DBeaver</a>. Ninguna de estas herramientas sustituye al servidor de MySQL en sí: son solo formas más amigables de comunicarse con él.
 
-*La sección 1.1 de la siguiente guía explica qué hace exactamente un servidor de base de datos y cómo está organizado internamente.*
+*La sección 1 de la siguiente guía explica qué hace exactamente un servidor de base de datos y cómo está organizado internamente.*

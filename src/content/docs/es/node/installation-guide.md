@@ -118,7 +118,7 @@ La versión que distribuye `apt` puede quedar varias versiones principales por d
 
 En Windows, el `nvm` oficial no funciona; usa en su lugar la herramienta independiente <a href="https://github.com/coreybutler/nvm-windows" class="doc-link" target="_blank" rel="noopener noreferrer" title="nvm-windows">nvm-windows</a>, que ofrece comandos equivalentes `nvm install` y `nvm use`.
 
-**Error común:** instalar Node.js tanto con el instalador oficial como con nvm, y luego no entender por qué un cambio de versión con `nvm use` no parece tener ningún efecto. Ejecuta `which node` (macOS/Linux) o `where node` (Windows) para comprobar exactamente qué instalación está usando tu terminal.
+**Error habitual:** instalar Node.js tanto con el instalador oficial como con nvm, y luego no entender por qué un cambio de versión con `nvm use` no parece tener ningún efecto. Ejecuta `which node` (macOS/Linux) o `where node` (Windows) para comprobar exactamente qué instalación está usando tu terminal.
 
 ---
 
@@ -137,4 +137,4 @@ Antes de instalar tu primera librería, conviene familiarizarse con el comando q
 
 `npm init -y` crea un archivo `package.json` con valores por defecto (la opción `-y` se salta el cuestionario interactivo). A partir de aquí, cualquier librería que instales con `npm install <paquete>` quedará registrada automáticamente en este archivo.
 
-*La sección 1.5 de la siguiente guía cubre `package.json` y la gestión de dependencias en detalle.*
+*La sección 5 de la siguiente guía cubre `package.json` y la gestión de dependencias en detalle.*

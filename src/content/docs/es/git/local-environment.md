@@ -8,7 +8,7 @@ Antes de colaborar con nadie más, vale la pena entender la mentalidad de Git y 
 
 ---
 
-## 1.1. Conceptos Fundamentales
+## 1. Conceptos Fundamentales
 
 ### ¿Qué es un sistema de control de versiones distribuido?
 
@@ -39,7 +39,7 @@ Cada archivo de un proyecto Git pasa por tres áreas. Entender este flujo es la 
 
 ---
 
-## 1.2. Configuración Inicial
+## 2. Configuración Inicial
 
 Git firma cada commit con un nombre de autor y un correo, así que necesita saber quién eres antes de empezar a trabajar. Esta configuración se hace una sola vez por máquina (o por proyecto, si usas una identidad distinta para un repositorio en concreto):
 
@@ -55,11 +55,11 @@ Git firma cada commit con un nombre de autor y un correo, así que necesita sabe
 
 **GUI:** los clientes gráficos exponen la misma configuración en un menú general de **Ajustes** o **Preferencias**, normalmente bajo una sección "Git" o "Perfil", donde rellenas tu nombre y correo una sola vez.
 
-**Error común:** hacer un commit antes de configurar tu identidad, o configurar un correo de trabajo de forma global y usarlo sin querer en proyectos personales. Consulta la configuración actual en cualquier momento con `git config --list`.
+**Error habitual:** hacer un commit antes de configurar tu identidad, o configurar un correo de trabajo de forma global y usarlo sin querer en proyectos personales. Consulta la configuración actual en cualquier momento con `git config --list`.
 
 ---
 
-## 1.3. Creación e Inicialización de Proyectos
+## 3. Creación e Inicialización de Proyectos
 
 Hay dos formas de tener un proyecto Git en tu máquina: empezar uno nuevo, o copiar uno que ya existe.
 
@@ -80,7 +80,7 @@ Hay dos formas de tener un proyecto Git en tu máquina: empezar uno nuevo, o cop
 
 ---
 
-## 1.4. El Ciclo de Vida del Trabajo Diario
+## 4. El Ciclo de Vida del Trabajo Diario
 
 Este es el bucle que repetirás constantemente: comprobar qué ha cambiado, elegir qué incluir y guardar una instantánea.
 
@@ -96,4 +96,4 @@ Este es el bucle que repetirás constantemente: comprobar qué ha cambiado, eleg
 
 **GUI:** el panel de archivos lista los archivos modificados con una casilla (o acción de arrastrar) para prepararlos, un cuadro de texto debajo para el mensaje del commit y un botón **"Commit"**, además de una vista de árbol/historial equivalente a `git log`.
 
-**Error común:** ejecutar `git commit` sin haber preparado nada antes (`git commit -m "..."` solo dará error o no confirmará nada nuevo si no hay cambios en el Staging Area), y escribir mensajes de commit vagos como `"fix"` o `"update"` que no dan ninguna información útil en el futuro.
+**Error habitual:** ejecutar `git commit` sin haber preparado nada antes (`git commit -m "..."` solo dará error o no confirmará nada nuevo si no hay cambios en el Staging Area), y escribir mensajes de commit vagos como `"fix"` o `"update"` que no dan ninguna información útil en el futuro.

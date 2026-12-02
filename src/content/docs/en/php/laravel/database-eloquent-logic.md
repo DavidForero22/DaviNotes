@@ -8,7 +8,7 @@ With the request/response flow and MVC structure in place, the next step is pers
 
 ---
 
-## 2.1. Migrations & Seeders
+## 1. Migrations & Seeders
 
 A **migration** is a PHP file that describes one change to the database schema (creating a table, adding a column...) in code instead of raw SQL, generated through Artisan and run in order.
 
@@ -67,7 +67,7 @@ A **seeder** fills the database with data, typically for local development or te
 
 ---
 
-## 2.2. Eloquent ORM I: Models & CRUD
+## 2. Eloquent ORM I: Models & CRUD
 
 **Eloquent** is Laravel's **ORM** (Object-Relational Mapper): each database table gets a corresponding **Model** class, and rows become instances of that class, letting you read and write data through plain PHP method calls instead of writing SQL by hand.
 
@@ -107,7 +107,7 @@ This chainable style — `Book::where(...)->orderBy(...)->get()` — is called t
 
 ---
 
-## 2.3. Eloquent ORM II: Relationships & Eager Loading
+## 3. Eloquent ORM II: Relationships & Eager Loading
 
 Just like foreign keys link tables in raw SQL, Eloquent models declare **relationships** to each other as PHP methods, after which related data can be accessed as if it were a regular property.
 
@@ -155,12 +155,12 @@ Accessing a relationship inside a loop triggers what is known as the **N+1 query
 
 ```php
 
-    // ❌ N+1 problem: 1 query for books, then 1 more query PER BOOK for its author
+    // ❌ WRONG (N+1 problem): 1 query for books, then 1 more query PER BOOK for its author
     foreach (Book::all() as $book) {
         echo $book->author->name;
     }
 
-    // ✅ Eager loading: only 2 queries total, no matter how many books there are
+    // ✅ CORRECT (eager loading): only 2 queries total, no matter how many books there are
     foreach (Book::with('author')->get() as $book) {
         echo $book->author->name;
     }
@@ -172,7 +172,7 @@ Accessing a relationship inside a loop triggers what is known as the **N+1 query
 
 ---
 
-## 2.4. Validation & Exception Handling
+## 4. Validation & Exception Handling
 
 Trusting data straight from a request is unsafe: **Form Requests** are dedicated classes that validate incoming data *before* it ever reaches a controller's logic, keeping validation rules out of the controller itself.
 
@@ -216,7 +216,7 @@ For errors that happen deeper in the application, Laravel's central **exception 
 
 ---
 
-## 2.5. Middleware
+## 5. Middleware
 
 **Middleware** are classes that run *before* (or after) a request reaches its route's controller, used for cross-cutting concerns that apply across many routes at once: authentication checks, logging, or rate limiting.
 

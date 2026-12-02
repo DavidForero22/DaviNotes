@@ -8,7 +8,7 @@ MongoDB organiza los datos de forma muy distinta a una base de datos como MySQL.
 
 ---
 
-## 1.1. Introducción a NoSQL y documentos JSON/BSON
+## 1. Introducción a NoSQL y documentos JSON/BSON
 
 **NoSQL** es una etiqueta amplia para bases de datos que almacenan la información de forma distinta al modelo de tablas y filas que usa MySQL (a menudo llamadas bases de datos **SQL** o **relacionales**). MongoDB es la **base de datos documental** más popular: en lugar de filas rígidas repartidas entre tablas separadas y vinculadas, almacena cada registro como un único **documento** flexible, una estructura que se parece casi exactamente a un objeto JSON, el mismo formato que se usa por toda la web para intercambiar datos.
 
@@ -36,11 +36,11 @@ Cada documento vive dentro de una **colección**, el equivalente de MongoDB a un
 
 Los documentos se escriben y se leen como JSON, pero MongoDB en realidad los almacena en disco como **BSON** (JSON Binario): un formato binario que añade algunos tipos de datos extra que JSON no tiene por sí mismo (como fechas propiamente dichas y datos binarios) y que MongoDB puede leer y escribir mucho más rápido que JSON en texto plano.
 
-**Error común:** asumir que "sin estructura fija" significa "sin necesidad de planificación." MongoDB no obliga a un esquema a nivel de base de datos, pero una aplicación real sigue esperando que cada documento tenga una forma consistente y predecible; esa consistencia simplemente hay que planearla y hacerla cumplir desde las personas que construyen la aplicación (o, más adelante, con las herramientas de la sección 2.4) en lugar de que lo haga la base de datos automáticamente.
+**Error habitual:** asumir que "sin estructura fija" significa "sin necesidad de planificación." MongoDB no obliga a un esquema a nivel de base de datos, pero una aplicación real sigue esperando que cada documento tenga una forma consistente y predecible; esa consistencia simplemente hay que planearla y hacerla cumplir desde las personas que construyen la aplicación (o, más adelante, con las herramientas de la sección 4 de la lección 2) en lugar de que lo haga la base de datos automáticamente.
 
 ---
 
-## 1.2. Uso de mongosh y MongoDB Compass
+## 2. Uso de mongosh y MongoDB Compass
 
 *Si MongoDB todavía no está instalado en tu máquina, consulta primero la Guía de instalación, que cubre la instalación del servidor y cómo conectarse por primera vez a través de mongosh.*
 
@@ -62,11 +62,11 @@ Los documentos se escriben y se leen como JSON, pero MongoDB en realidad los alm
 | **Ideal para** | Scripts, comandos rápidos y puntuales | Explorar datos visualmente, construir consultas de forma interactiva |
 | **Motor subyacente** | El mismo servidor de MongoDB | El mismo servidor de MongoDB |
 
-**Error común:** escribir `db.nombreColeccion` para una colección que todavía no existe y esperar un error. MongoDB crea colecciones (e incluso bases de datos enteras) automáticamente la primera vez que insertas un documento en ellas: no hace falta ningún paso previo al estilo `CREATE TABLE`.
+**Error habitual:** escribir `db.nombreColeccion` para una colección que todavía no existe y esperar un error. MongoDB crea colecciones (e incluso bases de datos enteras) automáticamente la primera vez que insertas un documento en ellas: no hace falta ningún paso previo al estilo `CREATE TABLE`.
 
 ---
 
-## 1.3. Operaciones CRUD en colecciones
+## 3. Operaciones CRUD en colecciones
 
 Igual que en MySQL, el trabajo diario en MongoDB gira en torno al **CRUD**: Create, Read, Update y Delete (crear, leer, actualizar, eliminar). Los nombres exactos de los métodos son distintos, y la mayoría vienen en una versión singular (`One`) y otra plural (`Many`), ya que un solo comando puede afectar a un documento o a todos los documentos que cumplan un filtro.
 
@@ -96,11 +96,11 @@ Igual que en MySQL, el trabajo diario en MongoDB gira en torno al **CRUD**: Crea
 
 Todos estos métodos reciben un primer argumento llamado **filtro**: un pequeño documento que describe qué registros deben coincidir. `{}` (un filtro vacío) coincide con todos los documentos, así que `db.books.find({})` lee la colección entera, igual que `SELECT * FROM books` haría en MySQL.
 
-**Error común:** llamar a `updateOne` o `deleteOne` cuando la intención en realidad era afectar a todos los documentos que coincidan. `updateOne`/`deleteOne` se detienen después de la primera coincidencia que encuentran, dejando en silencio cualquier otro documento coincidente sin tocar; recurre a la versión `Many` siempre que más de un registro pueda coincidir con el filtro.
+**Error habitual:** llamar a `updateOne` o `deleteOne` cuando la intención en realidad era afectar a todos los documentos que coincidan. `updateOne`/`deleteOne` se detienen después de la primera coincidencia que encuentran, dejando en silencio cualquier otro documento coincidente sin tocar; recurre a la versión `Many` siempre que más de un registro pueda coincidir con el filtro.
 
 ---
 
-## 1.4. Operadores de consulta y actualización
+## 4. Operadores de consulta y actualización
 
 Un campo plano como `{ genre: "sci-fi" }` solo coincide con un valor exacto. Los **operadores de consulta**, siempre escritos con un símbolo de dólar `$` al principio, permiten que los filtros expresen comparaciones, rangos y lógica más compleja.
 
@@ -131,11 +131,11 @@ Los **operadores de actualización**, usados dentro de `updateOne`/`updateMany`,
 
 ```
 
-**Error común:** llamar a `updateOne({ title: "Dune" }, { price: 17.99 })` **sin** `$set`. Sin un operador de actualización, MongoDB trata el segundo argumento como el **contenido nuevo y completo** del documento y reemplaza todo lo demás que tenía: cualquier otro campo del documento se elimina en silencio.
+**Error habitual:** llamar a `updateOne({ title: "Dune" }, { price: 17.99 })` **sin** `$set`. Sin un operador de actualización, MongoDB trata el segundo argumento como el **contenido nuevo y completo** del documento y reemplaza todo lo demás que tenía: cualquier otro campo del documento se elimina en silencio.
 
 ---
 
-## 1.5. Diseño de esquemas: Embebido vs. Referenciado
+## 5. Diseño de esquemas: Embebido vs. Referenciado
 
 Como MongoDB no obliga a repartir la información relacionada entre colecciones separadas de la forma en que MySQL obliga a usar tablas separadas, cada decisión de diseño se reduce a una pregunta central: ¿la información relacionada debería estar **embebida** dentro del mismo documento, o **referenciada** en una colección separada (parecido a una clave foránea)?
 
@@ -158,10 +158,10 @@ Como MongoDB no obliga a repartir la información relacionada entre colecciones 
 
 | | Embebido | Referenciado |
 | :--- | :--- | :--- |
-| **Rendimiento de lectura** | Rápido: una sola consulta obtiene todo | Más lento: puede requerir una segunda consulta o un `$lookup` (visto en la sección 2.3) |
+| **Rendimiento de lectura** | Rápido: una sola consulta obtiene todo | Más lento: puede requerir una segunda consulta o un `$lookup` (visto en la sección 3 de la lección 2) |
 | **Ideal para** | Datos que siempre se leen juntos y rara vez cambian de forma independiente (una dirección, líneas de un pedido) | Datos compartidos entre muchos documentos, o que crecen sin límite (las reseñas de un producto, los pedidos de un usuario) |
 | **Riesgo de duplicación** | Mayor, si el mismo dato está embebido en muchos sitios | Menor, ya que cada dato se almacena una sola vez |
 
 Una regla general habitual: embebe datos que "pertenecen" a un documento y siempre se leen junto a él; referencia datos que se comparten, se reutilizan entre muchos documentos, o podrían crecer indefinidamente (embeber miles de reseñas directamente dentro de un único documento de producto, por ejemplo, haría que ese documento fuera inmanejablemente grande).
 
-**Error común:** embeber siempre, por costumbre, incluso para datos que crecen sin límite, como embeber cada pedido que un cliente ha hecho alguna vez directamente dentro de su documento de cliente. Ese documento crece indefinidamente y acaba volviéndose lento de leer y actualizar, cuando una colección `orders` separada y referenciada escalaría mucho mejor.
+**Error habitual:** embeber siempre, por costumbre, incluso para datos que crecen sin límite, como embeber cada pedido que un cliente ha hecho alguna vez directamente dentro de su documento de cliente. Ese documento crece indefinidamente y acaba volviéndose lento de leer y actualizar, cuando una colección `orders` separada y referenciada escalaría mucho mejor.

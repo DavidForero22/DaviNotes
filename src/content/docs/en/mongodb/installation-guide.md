@@ -132,4 +132,4 @@ The prompt changes to `test>`, which means you are now "inside" MongoDB and can 
 
 Typing every command is not the only way to work with MongoDB. **MongoDB Compass** is the official graphical tool: it lets you browse documents, build queries by clicking through a visual builder, and see performance statistics, without typing a single command. It connects to the very same server mongosh does — they are just two different ways of talking to it.
 
-*Section 1.1 of the next guide explains what a document actually is and how it compares to a traditional database table.*
+*Section 1 of the next guide explains what a document actually is and how it compares to a traditional database table.*

@@ -131,4 +131,4 @@ After typing your password, the prompt changes to `mysql>`, which means you are 
 
 Typing every command is not the only way to work with MySQL. **MySQL Workbench** (included in the Windows installer, or downloadable separately for macOS/Linux) provides a visual interface to browse tables, build queries by clicking, and design database diagrams. Other popular options include <a href="https://tableplus.com/" class="doc-link" target="_blank" rel="noopener noreferrer" title="TablePlus">TablePlus</a> and <a href="https://dbeaver.io/" class="doc-link" target="_blank" rel="noopener noreferrer" title="DBeaver">DBeaver</a>. None of these replace the MySQL server itself — they are just friendlier ways to talk to it.
 
-*Section 1.1 of the next guide explains what a database server actually does and how it is organized internally.*
+*Section 1 of the next guide explains what a database server actually does and how it is organized internally.*

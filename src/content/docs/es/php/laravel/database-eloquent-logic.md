@@ -8,7 +8,7 @@ Con el flujo de petición/respuesta y la estructura MVC ya vistos, el siguiente 
 
 ---
 
-## 2.1. Migraciones y Seeders
+## 1. Migraciones y Seeders
 
 Una **migración** es un archivo PHP que describe un cambio en el esquema de la base de datos (crear una tabla, añadir una columna...) mediante código en lugar de SQL en crudo, generado con Artisan y ejecutado en orden.
 
@@ -63,11 +63,11 @@ Un **seeder** rellena la base de datos con datos, normalmente para desarrollo lo
 
 ```
 
-**Error común:** editar un archivo de migración que ya se ha ejecutado para corregir un error, en lugar de crear una nueva migración. Cualquiera que ya haya ejecutado la migración original tiene una base de datos que ya no coincide con el archivo editado, porque Laravel solo registra *qué* migraciones se han ejecutado, no su contenido actual.
+**Error habitual:** editar un archivo de migración que ya se ha ejecutado para corregir un error, en lugar de crear una nueva migración. Cualquiera que ya haya ejecutado la migración original tiene una base de datos que ya no coincide con el archivo editado, porque Laravel solo registra *qué* migraciones se han ejecutado, no su contenido actual.
 
 ---
 
-## 2.2. Eloquent ORM I: Modelos y CRUD
+## 2. Eloquent ORM I: Modelos y CRUD
 
 **Eloquent** es el **ORM** (Object-Relational Mapper) de Laravel: cada tabla de la base de datos obtiene una clase **Modelo** correspondiente, y las filas se convierten en instancias de esa clase, permitiéndote leer y escribir datos mediante simples llamadas a métodos PHP en lugar de escribir SQL a mano.
 
@@ -103,11 +103,11 @@ Un **seeder** rellena la base de datos con datos, normalmente para desarrollo lo
 
 Este estilo encadenable —`Book::where(...)->orderBy(...)->get()`— se llama **fluent query builder**: cada método devuelve un objeto sobre el que se pueden encadenar más métodos, permitiendo construir una consulta paso a paso sin perder legibilidad.
 
-**Error común:** llamar a `Book::find($id)` con un id que no existe. Devuelve `null` en silencio en lugar de lanzar un error, lo que hace que la aplicación falle más tarde con un confuso error de "llamada a una función de miembro sobre null" en cuanto el código intenta usarlo. `Book::findOrFail($id)` es la opción por defecto más segura: lanza inmediatamente un error 404 explícito y capturable cuando no se encuentra nada.
+**Error habitual:** llamar a `Book::find($id)` con un id que no existe. Devuelve `null` en silencio en lugar de lanzar un error, lo que hace que la aplicación falle más tarde con un confuso error de "llamada a una función de miembro sobre null" en cuanto el código intenta usarlo. `Book::findOrFail($id)` es la opción por defecto más segura: lanza inmediatamente un error 404 explícito y capturable cuando no se encuentra nada.
 
 ---
 
-## 2.3. Eloquent ORM II: Relaciones y Eager Loading
+## 3. Eloquent ORM II: Relaciones y Eager Loading
 
 Igual que las claves foráneas enlazan tablas en SQL puro, los modelos Eloquent declaran **relaciones** entre ellos como métodos PHP, tras lo cual los datos relacionados se pueden acceder como si fueran una propiedad normal.
 
@@ -155,12 +155,12 @@ Acceder a una relación dentro de un bucle dispara lo que se conoce como el **pr
 
 ```php
 
-    // ❌ Problema N+1: 1 consulta para los libros, y luego 1 consulta MÁS POR LIBRO para su autor
+    // ❌ INCORRECTO (problema N+1): 1 consulta para los libros, y luego 1 consulta MÁS POR LIBRO para su autor
     foreach (Book::all() as $book) {
         echo $book->author->name;
     }
 
-    // ✅ Eager loading: solo 2 consultas en total, sin importar cuántos libros haya
+    // ✅ CORRECTO (eager loading): solo 2 consultas en total, sin importar cuántos libros haya
     foreach (Book::with('author')->get() as $book) {
         echo $book->author->name;
     }
@@ -168,11 +168,11 @@ Acceder a una relación dentro de un bucle dispara lo que se conoce como el **pr
 
 ```
 
-**Error común:** no darse cuenta del problema N+1 porque funciona bien, aunque algo lento, con el puñado de filas de prueba usadas durante el desarrollo, y solo se convierte en un problema serio de rendimiento cuando la tabla tiene miles de filas reales en producción.
+**Error habitual:** no darse cuenta del problema N+1 porque funciona bien, aunque algo lento, con el puñado de filas de prueba usadas durante el desarrollo, y solo se convierte en un problema serio de rendimiento cuando la tabla tiene miles de filas reales en producción.
 
 ---
 
-## 2.4. Validación y manejo de excepciones
+## 4. Validación y manejo de excepciones
 
 Confiar en los datos tal y como llegan en una petición no es seguro: los **Form Requests** son clases dedicadas que validan los datos entrantes *antes* de que lleguen a la lógica de un controlador, manteniendo las reglas de validación fuera del propio controlador.
 
@@ -212,11 +212,11 @@ Cuando la validación falla, Laravel devuelve automáticamente una respuesta `42
 
 Para errores que ocurren más adentro de la aplicación, el **manejador de excepciones** central de Laravel (`bootstrap/app.php` en las versiones recientes) convierte las excepciones no capturadas en una respuesta adecuada en lugar de dejar que un error de PHP en crudo llegue al navegador, y se puede personalizar para registrar, reportar o formatear tipos de excepción concretos de forma distinta.
 
-**Error común:** reimplementar a mano las mismas reglas de validación dentro de un controlador en lugar de usar un Form Request. Duplica lógica en cada sitio que la necesita y pierde el manejo automático de respuestas de error de Laravel.
+**Error habitual:** reimplementar a mano las mismas reglas de validación dentro de un controlador en lugar de usar un Form Request. Duplica lógica en cada sitio que la necesita y pierde el manejo automático de respuestas de error de Laravel.
 
 ---
 
-## 2.5. Middlewares
+## 5. Middlewares
 
 Los **middlewares** son clases que se ejecutan *antes* (o después) de que una petición llegue al controlador de su ruta, usados para asuntos transversales que se aplican a muchas rutas a la vez: comprobaciones de autenticación, logging o limitación de peticiones.
 
@@ -249,4 +249,4 @@ Los middlewares se asignan a las rutas individualmente o en grupo, y Laravel inc
 
 ```
 
-**Error común:** olvidar llamar a `$next($request)` dentro de un middleware personalizado. El manejo de la petición se detiene en silencio en ese punto: el controlador de la ruta nunca se ejecuta, y no se envía ninguna respuesta.
+**Error habitual:** olvidar llamar a `$next($request)` dentro de un middleware personalizado. El manejo de la petición se detiene en silencio en ese punto: el controlador de la ruta nunca se ejecuta, y no se envía ninguna respuesta.

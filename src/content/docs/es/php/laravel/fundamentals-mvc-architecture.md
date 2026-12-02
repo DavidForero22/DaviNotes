@@ -10,7 +10,7 @@ La referencia completa de todo lo que se trata aquí está en la <a href="https:
 
 ---
 
-## 1.1. Instalación, CLI Artisan y estructura de directorios
+## 1. Instalación, CLI Artisan y estructura de directorios
 
 Un proyecto nuevo de Laravel se crea a través de **Composer**, el gestor de paquetes de PHP, que descarga el propio Laravel junto con todas las dependencias que necesita:
 
@@ -43,11 +43,11 @@ La configuración que cambia entre entornos (credenciales de base de datos, clav
 | `database/migrations/` | Control de versiones del esquema de base de datos |
 | `.env` | Configuración específica del entorno (nunca se sube al repositorio) |
 
-**Error común:** subir el archivo `.env` al control de versiones. Contiene secretos reales (contraseñas de base de datos, claves de API) del entorno para el que se configuró por última vez; lo que debería subirse en su lugar es `.env.example`, una versión con valores de ejemplo.
+**Error habitual:** subir el archivo `.env` al control de versiones. Contiene secretos reales (contraseñas de base de datos, claves de API) del entorno para el que se configuró por última vez; lo que debería subirse en su lugar es `.env.example`, una versión con valores de ejemplo.
 
 ---
 
-## 1.2. Enrutamiento y Controladores
+## 2. Enrutamiento y Controladores
 
 Una **ruta (route)** asocia una URL y un método HTTP con el código que debe gestionarla, definida en `routes/web.php` para un sitio web normal o en `routes/api.php` para una API.
 
@@ -88,11 +88,11 @@ Para cualquier cosa más allá de una respuesta de una sola línea, la ruta apun
 
 `{id}` en la ruta de una URL es un **parámetro de ruta**: Laravel extrae ese segmento de la URL y lo pasa como argumento al método del controlador correspondiente, en el mismo orden en que aparece en la ruta.
 
-**Error común:** meter lógica de negocio compleja directamente dentro del closure de una ruta en `web.php` en lugar de un controlador. Funciona para un prototipo rápido, pero el archivo se vuelve ilegible enseguida, y esa lógica no se puede reutilizar ni probar de forma aislada.
+**Error habitual:** meter lógica de negocio compleja directamente dentro del closure de una ruta en `web.php` en lugar de un controlador. Funciona para un prototipo rápido, pero el archivo se vuelve ilegible enseguida, y esa lógica no se puede reutilizar ni probar de forma aislada.
 
 ---
 
-## 1.3. Vistas y Blade
+## 3. Vistas y Blade
 
 Una **vista (view)** es la plantilla que se devuelve al navegador. El motor de plantillas de Laravel, **Blade**, permite mezclar HTML normal con directivas parecidas a PHP, y compila a PHP plano y optimizado por debajo, así que apenas añade sobrecarga en tiempo de ejecución.
 
@@ -126,11 +126,11 @@ Un **layout** es una plantilla compartida (cabecera, navegación, pie de página
 
 ```
 
-**Error común:** mostrar datos no fiables con `{!! !!}` en lugar de `{{ }}` por costumbre o para "arreglar" HTML que se veía roto. `{!! !!}` muestra HTML en crudo, sin escapar, reabriendo la puerta a los ataques XSS que `{{ }}` cierra por defecto; úsalo solo para contenido del que tengas certeza de que ya es seguro.
+**Error habitual:** mostrar datos no fiables con `{!! !!}` en lugar de `{{ }}` por costumbre o para "arreglar" HTML que se veía roto. `{!! !!}` muestra HTML en crudo, sin escapar, reabriendo la puerta a los ataques XSS que `{{ }}` cierra por defecto; úsalo solo para contenido del que tengas certeza de que ya es seguro.
 
 ---
 
-## 1.4. El ciclo de vida de la petición y respuesta
+## 4. El ciclo de vida de la petición y respuesta
 
 Cada petición a una aplicación Laravel sigue el mismo recorrido: entra por `public/index.php`, la gestiona el **kernel** central del framework, pasa por cualquier **middleware** aplicable (se ve en la siguiente guía), se hace coincidir con una ruta, y el controlador de esa ruta devuelve una **Response**, que Laravel envía de vuelta al navegador.
 
@@ -160,11 +160,11 @@ Un controlador no necesita construir manualmente un objeto de respuesta HTTP com
 
 ```
 
-**Error común:** asumir que un método de controlador siempre debe construir y devolver explícitamente un objeto `Response`. En la práctica, devolver valores más simples (una vista, un array, un modelo) es lo habitual en Laravel, y el framework los convierte por ti.
+**Error habitual:** asumir que un método de controlador siempre debe construir y devolver explícitamente un objeto `Response`. En la práctica, devolver valores más simples (una vista, un array, un modelo) es lo habitual en Laravel, y el framework los convierte por ti.
 
 ---
 
-## 1.5. Inyección de dependencias y Service Providers
+## 5. Inyección de dependencias y Service Providers
 
 La **inyección de dependencias** significa que una clase recibe desde fuera los objetos de los que depende, en lugar de crearlos ella misma. El **contenedor de servicios** de Laravel resuelve estas dependencias automáticamente: basta con indicar el tipo de una clase en los parámetros de un método de controlador para que Laravel la instancie y se la entregue.
 
@@ -199,4 +199,4 @@ Un **Service Provider** es el lugar donde la aplicación le indica al contenedor
 
 ```
 
-**Error común:** instanciar manualmente una clase con `new` en lo más profundo de un controlador en lugar de dejar que el contenedor la inyecte. Además del código repetitivo extra, hace que esa parte del código sea mucho más difícil de testear, ya que un test no puede sustituir fácilmente una versión falsa de una dependencia que quedó fijada con `new`.
+**Error habitual:** instanciar manualmente una clase con `new` en lo más profundo de un controlador en lugar de dejar que el contenedor la inyecte. Además del código repetitivo extra, hace que esa parte del código sea mucho más difícil de testear, ya que un test no puede sustituir fácilmente una versión falsa de una dependencia que quedó fijada con `new`.

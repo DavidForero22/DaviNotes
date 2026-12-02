@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { codeExamples } from './src/utils/code-examples.mjs';
+import { notes } from './src/utils/notes.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -14,9 +16,14 @@ export default defineConfig({
 	trailingSlash: 'never',
 	build: { format: 'file' },
 
-	/** High contrast theme so code comments reach 4.5:1 (WCAG 1.4.3). */
+	/**
+	 * High contrast theme so code comments reach 4.5:1 (WCAG 1.4.3). The transformer turns the
+	 * ❌ / ✅ comments of the guides into tinted wrong and correct cases. The plugin gives the
+	 * "Error habitual", "Nota", "Consejo"… paragraphs their own heading.
+	 */
 	markdown: {
-		shikiConfig: { theme: 'github-dark-high-contrast' },
+		rehypePlugins: [notes],
+		shikiConfig: { theme: 'github-dark-high-contrast', transformers: [codeExamples()] },
 	},
 
 	/**

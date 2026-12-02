@@ -8,7 +8,7 @@ Before collaborating with anyone else, it is worth understanding how Git thinks 
 
 ---
 
-## 1.1. Core Concepts
+## 1. Core Concepts
 
 ### What is a distributed version control system?
 
@@ -39,7 +39,7 @@ Every file in a Git project moves through three areas. Understanding this flow i
 
 ---
 
-## 1.2. Initial Configuration
+## 2. Initial Configuration
 
 Git signs every commit with an author name and email, so it needs to know who you are before you start working. This is a one-time setup per machine (or per project, if you use a different identity for a specific repository):
 
@@ -59,7 +59,7 @@ Git signs every commit with an author name and email, so it needs to know who yo
 
 ---
 
-## 1.3. Creating & Initializing Projects
+## 3. Creating & Initializing Projects
 
 There are two ways to get a Git project on your machine: starting a brand new one, or copying an existing one.
 
@@ -80,7 +80,7 @@ There are two ways to get a Git project on your machine: starting a brand new on
 
 ---
 
-## 1.4. The Daily Work Cycle
+## 4. The Daily Work Cycle
 
 This is the loop you will repeat constantly: check what changed, choose what to include, and save a snapshot.
 

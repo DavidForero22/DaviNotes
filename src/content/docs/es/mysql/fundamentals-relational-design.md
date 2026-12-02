@@ -8,7 +8,7 @@ Antes de escribir una sola consulta, conviene entender qué es realmente una bas
 
 ---
 
-## 1.1. Introducción a MySQL, arquitectura cliente-servidor y motor InnoDB
+## 1. Introducción a MySQL, arquitectura cliente-servidor y motor InnoDB
 
 Una **base de datos** es una colección organizada de información, almacenada de forma que se pueda buscar, filtrar y actualizar con fiabilidad; piénsala como una versión mucho más inteligente y rápida de una hoja de cálculo. **MySQL** es un software, llamado **sistema gestor de bases de datos relacionales (RDBMS)**, que crea, almacena y gestiona bases de datos formadas por **tablas**: cuadrículas de filas y columnas, muy parecidas a una pestaña de una hoja de cálculo, donde cada tabla suele guardar un tipo de cosa (clientes, productos, pedidos...).
 
@@ -22,11 +22,11 @@ MySQL funciona con una **arquitectura cliente-servidor**: el **servidor** es el 
 
 Internamente, MySQL delega el trabajo real de leer y escribir datos a un componente llamado **motor de almacenamiento**. **InnoDB** es el más usado y el que viene por defecto: mantiene los datos a salvo incluso si se corta la luz a mitad de una escritura, y admite las relaciones entre tablas que se ven más adelante en esta guía. Salvo que tengas una razón concreta para elegir otro motor, InnoDB es la opción por defecto correcta.
 
-**Error común:** confundir MySQL (el software) con "una base de datos". MySQL es el *servidor* que puede contener muchas *bases de datos* distintas a la vez, igual que un archivador puede contener muchas carpetas distintas.
+**Error habitual:** confundir MySQL (el software) con "una base de datos". MySQL es el *servidor* que puede contener muchas *bases de datos* distintas a la vez, igual que un archivador puede contener muchas carpetas distintas.
 
 ---
 
-## 1.2. Tipos de datos, bases de datos y tablas (DDL)
+## 2. Tipos de datos, bases de datos y tablas (DDL)
 
 Los comandos que crean o cambian la *estructura* de tus datos (en lugar de los datos en sí) se llaman **DDL** (Data Definition Language, lenguaje de definición de datos). La primera estructura que necesitas es una **base de datos**, un contenedor con nombre para tablas relacionadas:
 
@@ -63,11 +63,11 @@ Dentro de una base de datos, una **tabla** se crea listando sus **columnas** (lo
 
 `AUTO_INCREMENT` le dice a MySQL que genere automáticamente un número nuevo y siempre creciente para esa columna, así nunca tienes que inventar un ID a mano. `NOT NULL` significa que esa columna nunca puede quedar vacía: MySQL rechazará guardar una fila que no la proporcione.
 
-**Error común:** elegir `VARCHAR(255)` para cualquier texto por costumbre. Un `precio` debería ser un tipo numérico (para que MySQL pueda hacer cálculos con él, como ordenar o sumar), y una descripción muy larga debería ser `TEXT` en lugar de un `VARCHAR` artificialmente grande.
+**Error habitual:** elegir `VARCHAR(255)` para cualquier texto por costumbre. Un `precio` debería ser un tipo numérico (para que MySQL pueda hacer cálculos con él, como ordenar o sumar), y una descripción muy larga debería ser `TEXT` en lugar de un `VARCHAR` artificialmente grande.
 
 ---
 
-## 1.3. Operaciones CRUD básicas (DML)
+## 3. Operaciones CRUD básicas (DML)
 
 Una vez que existen las tablas, el trabajo del día a día pasa por el **DML** (Data Manipulation Language, lenguaje de manipulación de datos): comandos que leen y cambian los *datos en sí*. Estos cuatro cubren la gran mayoría de necesidades cotidianas, un acrónimo a menudo abreviado como **CRUD** (Create, Read, Update, Delete):
 
@@ -91,7 +91,7 @@ Una vez que existen las tablas, el trabajo del día a día pasa por el **DML** (
 
 `SELECT` es el comando que más escribirás: `SELECT * FROM libros;` lee todas las columnas de todas las filas (`*` significa "todas las columnas"), mientras que `SELECT titulo, precio FROM libros;` lee solo las dos columnas que pides; limitar las columnas que pides mantiene los resultados legibles y las consultas más rápidas.
 
-**Error común:** ejecutar `UPDATE` o `DELETE` **sin** una cláusula `WHERE`. `WHERE` es el filtro que indica *qué* filas tocar; sin él, MySQL actualiza o elimina **todas y cada una de las filas** de la tabla, sin confirmación y sin deshacer fácil.
+**Error habitual:** ejecutar `UPDATE` o `DELETE` **sin** una cláusula `WHERE`. `WHERE` es el filtro que indica *qué* filas tocar; sin él, MySQL actualiza o elimina **todas y cada una de las filas** de la tabla, sin confirmación y sin deshacer fácil.
 
 ```sql
 
@@ -106,9 +106,9 @@ Una vez que existen las tablas, el trabajo del día a día pasa por el **DML** (
 
 ---
 
-## 1.4. Claves primarias, claves foráneas y restricciones
+## 4. Claves primarias, claves foráneas y restricciones
 
-Una **clave primaria (PK)** es una columna (o combinación de columnas) que identifica de forma única cada fila de una tabla: nunca dos filas pueden compartir el mismo valor, de forma parecida a como dos personas no comparten el mismo número de pasaporte. Es lo que configuró `id INT AUTO_INCREMENT PRIMARY KEY` en la sección 1.2.
+Una **clave primaria (PK)** es una columna (o combinación de columnas) que identifica de forma única cada fila de una tabla: nunca dos filas pueden compartir el mismo valor, de forma parecida a como dos personas no comparten el mismo número de pasaporte. Es lo que configuró `id INT AUTO_INCREMENT PRIMARY KEY` en la sección 2.
 
 Una **clave foránea (FK)** es una columna de una tabla que apunta a la clave primaria de otra tabla, creando un vínculo entre ambas. Esta es la parte "relacional" de "base de datos relacional": en lugar de repetir todos los datos de un cliente en cada pedido, una tabla `pedidos` simplemente guarda el `id` de ese cliente.
 
@@ -138,11 +138,11 @@ Con esta clave foránea en su sitio, MySQL aplica una **restricción (constraint
 | `NOT NULL` | Una columna nunca queda vacía |
 | `UNIQUE` | Ninguna fila comparte el mismo valor en esa columna (p. ej. un email) |
 
-**Error común:** guardar información repetida (como el nombre completo y la dirección de un cliente) directamente en la tabla `pedidos` en vez de vincularla a la tabla `clientes` con una clave foránea. Si ese cliente se muda, habría que actualizar cada uno de sus pedidos pasados uno por uno, en lugar de que el cambio ocurra en un único sitio.
+**Error habitual:** guardar información repetida (como el nombre completo y la dirección de un cliente) directamente en la tabla `pedidos` en vez de vincularla a la tabla `clientes` con una clave foránea. Si ese cliente se muda, habría que actualizar cada uno de sus pedidos pasados uno por uno, en lugar de que el cambio ocurra en un único sitio.
 
 ---
 
-## 1.5. Normalización y diseño E/R
+## 5. Normalización y diseño E/R
 
 La **normalización** es el proceso de organizar las tablas para que cada dato se almacene en exactamente un solo lugar, evitando duplicaciones y las inconsistencias que provocan. Normalmente se explica mediante una serie de reglas cada vez más estrictas, llamadas **formas normales**:
 
@@ -156,11 +156,11 @@ Un ejemplo rápido de antes/después al corregir una violación de la 1FN:
 
 ```sql
 
-    -- ❌ Viola la 1FN: varios números de teléfono metidos en una sola celda
+    -- ❌ INCORRECTO (viola la 1FN): varios números de teléfono metidos en una sola celda
     -- | id | nombre | telefonos               |
     -- | 1  | Alex   | "555-1234, 555-5678"    |
 
-    -- ✅ Corregido: un número de teléfono por fila, en su propia tabla vinculada con una clave foránea
+    -- ✅ CORRECTO: un número de teléfono por fila, en su propia tabla vinculada con una clave foránea
     CREATE TABLE telefonos_cliente (
         id INT AUTO_INCREMENT PRIMARY KEY,
         cliente_id INT,
@@ -173,4 +173,4 @@ Un ejemplo rápido de antes/después al corregir una violación de la 1FN:
 
 Antes de crear ninguna tabla, la mayoría de diseñadores de bases de datos primero esbozan un **diagrama E/R** (diagrama entidad-relación): un dibujo sencillo donde las cajas representan **entidades** (las "cosas" que se convertirán en tablas, como `Cliente` o `Pedido`) y las líneas representan las **relaciones** entre ellas (un cliente puede tener *muchos* pedidos). Planear esto primero sobre el papel facilita mucho detectar claves foráneas que faltan o datos duplicados antes de escribir ni una línea de SQL.
 
-**Error común:** sobre-normalizar un proyecto simple y pequeño hasta el punto de que casi cualquier consulta necesita unir cinco o seis tablas solo para mostrar una pantalla. La normalización reduce la duplicación, pero cada tabla adicional también añade complejidad: los diseños del mundo real equilibran ambas cosas en lugar de perseguir la forma normal más estricta a toda costa.
+**Error habitual:** sobre-normalizar un proyecto simple y pequeño hasta el punto de que casi cualquier consulta necesita unir cinco o seis tablas solo para mostrar una pantalla. La normalización reduce la duplicación, pero cada tabla adicional también añade complejidad: los diseños del mundo real equilibran ambas cosas en lugar de perseguir la forma normal más estricta a toda costa.

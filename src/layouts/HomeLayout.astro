@@ -1,5 +1,6 @@
 ---
 import { ClientRouter } from "astro:transitions";
+import FontPreload from "../components/FontPreload.astro";
 import SeoHead from "../components/SeoHead.astro";
 import PageChange from "../components/PageChange.astro";
 import type { Lang } from "../i18n/ui";
@@ -23,6 +24,7 @@ const { title, description, lang, noindex = false, jsonLd = [] } = Astro.props;
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<SeoHead title={title} description={description} lang={lang} noindex={noindex} jsonLd={jsonLd} />
+		<FontPreload />
 		<title>{title}</title>
 
 		<ClientRouter />

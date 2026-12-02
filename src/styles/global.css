@@ -1,3 +1,5 @@
+@import "./fonts.css";
+
 /* ================================
    CSS Variables & Theme Colors
    ================================ */
@@ -17,7 +19,6 @@
    Base Document & Layout
    ================================ */
 html {
-	font-family: system-ui, sans-serif;
 	background: var(--dark-bg);
 	color: var(--text-color);
 	scroll-behavior: smooth;
@@ -77,7 +78,7 @@ hr {
 h1 {
 	/* Scales down on narrow screens so long titles never overflow at 320px (WCAG 1.4.10) */
 	font-size: clamp(2rem, 8vw + 0.5rem, 4rem);
-	font-weight: 700;
+	font-weight: 800;
 	line-height: 1;
 	margin-bottom: 0.5em;
 	overflow-wrap: break-word;

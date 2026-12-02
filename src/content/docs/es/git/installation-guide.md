@@ -111,9 +111,9 @@ Antes de hacer tu primer commit, Git necesita saber quién eres, para que cada c
 
 ```
 
-*La sección 1.2 de la siguiente guía trata esta configuración con más detalle.*
+*La sección 2 de la siguiente guía trata esta configuración con más detalle.*
 
-**Error común:** saltarse este paso y no darse cuenta hasta haber hecho varios commits. Si lo olvidas, Git puede negarse a confirmar el commit y mostrar un aviso, o usar un nombre de autor genérico que tendrás que corregir más tarde.
+**Error habitual:** saltarse este paso y no darse cuenta hasta haber hecho varios commits. Si lo olvidas, Git puede negarse a confirmar el commit y mostrar un aviso, o usar un nombre de autor genérico que tendrás que corregir más tarde.
 
 ---
 

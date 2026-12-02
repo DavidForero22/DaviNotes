@@ -137,4 +137,4 @@ Before installing your first library, get familiar with the command that starts 
 
 `npm init -y` creates a `package.json` file with default values (the `-y` flag skips the interactive questionnaire). From here on, any library you install with `npm install <package>` will be recorded in this file automatically.
 
-*Section 1.5 of the next guide covers `package.json` and dependency management in detail.*
+*Section 5 of the next guide covers `package.json` and dependency management in detail.*

@@ -8,7 +8,7 @@ Antes de construir nada con Node.js, conviene entender qué es realmente, cómo 
 
 ---
 
-## 1.1. Introducción a Node.js y al motor V8
+## 1. Introducción a Node.js y al motor V8
 
 **Node.js** no es un lenguaje ni un framework: es un **entorno de ejecución** que te permite ejecutar código JavaScript fuera de un navegador web. Antes de que existiera Node.js (2009), JavaScript solo podía ejecutarse dentro de navegadores, lo que significaba que no se podía usar para construir servidores, herramientas de línea de comandos o scripts que accedieran al sistema de archivos.
 
@@ -22,11 +22,11 @@ Node.js está construido sobre **V8**, el mismo motor de JavaScript que usa Goog
 | **Acceso al DOM** | Sí | No |
 | **Uso típico** | Páginas web interactivas | Servidores, CLIs, scripts, herramientas |
 
-**Error común:** asumir que el código que funciona en el navegador (como manipular el DOM con `document.querySelector`) también funcionará en Node.js, o al revés. Ambos usan el lenguaje JavaScript, pero cada uno expone un conjunto distinto de APIs globales adecuadas a su entorno.
+**Error habitual:** asumir que el código que funciona en el navegador (como manipular el DOM con `document.querySelector`) también funcionará en Node.js, o al revés. Ambos usan el lenguaje JavaScript, pero cada uno expone un conjunto distinto de APIs globales adecuadas a su entorno.
 
 ---
 
-## 1.2. Instalación y configuración del entorno
+## 2. Instalación y configuración del entorno
 
 *Si Node.js todavía no está instalado en tu máquina, consulta primero la Guía de instalación, que cubre tanto la instalación directa como el uso de nvm.*
 
@@ -52,11 +52,11 @@ Una vez instalado, hay dos comandos que vienen juntos y conviene conocer bien:
 
 El **REPL** (Read-Eval-Print Loop) es útil para probar rápidamente un fragmento de JavaScript sin crear un archivo. Escribe `.exit` o pulsa `Ctrl + C` dos veces para salir.
 
-**Error común:** ejecutar un proyecto clonado de otra persona sin comprobar qué versión de Node.js espera (a menudo indicada en un archivo `.nvmrc` o en el campo `"engines"` de `package.json`). Usar una versión mucho más nueva o más antigua puede causar errores sutiles o fallos de instalación.
+**Error habitual:** ejecutar un proyecto clonado de otra persona sin comprobar qué versión de Node.js espera (a menudo indicada en un archivo `.nvmrc` o en el campo `"engines"` de `package.json`). Usar una versión mucho más nueva o más antigua puede causar errores sutiles o fallos de instalación.
 
 ---
 
-## 1.3. Arquitectura: Event Loop y Modelo Asíncrono
+## 3. Arquitectura: Event Loop y Modelo Asíncrono
 
 Node.js ejecuta JavaScript en un **único hilo**, y aun así puede gestionar miles de conexiones simultáneas sin ralentizarse. La clave es que Node.js es **non-blocking** (no bloqueante): en lugar de esperar a que termine una operación lenta (leer un archivo, consultar una base de datos, hacer una petición de red) antes de pasar a la siguiente línea, delega ese trabajo y sigue ejecutando otro código. Cuando la operación lenta termina, Node.js recibe una notificación y ejecuta el callback correspondiente.
 
@@ -104,11 +104,11 @@ Como el código basado en callbacks puede volverse difícil de leer rápidamente
 
 ```
 
-**Error común:** usar una función `*Sync` (como `readFileSync`) dentro de un servidor que atiende a muchos usuarios a la vez. Como Node.js se ejecuta en un único hilo, una llamada bloqueante congela **todo** el servidor para todos los usuarios hasta que termina, no solo la petición actual.
+**Error habitual:** usar una función `*Sync` (como `readFileSync`) dentro de un servidor que atiende a muchos usuarios a la vez. Como Node.js se ejecuta en un único hilo, una llamada bloqueante congela **todo** el servidor para todos los usuarios hasta que termina, no solo la petición actual.
 
 ---
 
-## 1.4. Módulos esenciales del sistema
+## 4. Módulos esenciales del sistema
 
 Node.js viene con un conjunto de módulos incorporados —sin necesidad de instalación— que cubren las necesidades más comunes de un programa del lado del servidor. `require` (o `import` con sintaxis ESM) los carga por nombre.
 
@@ -140,11 +140,11 @@ Node.js viene con un conjunto de módulos incorporados —sin necesidad de insta
 
 ```
 
-**Error común:** construir rutas de archivo concatenando cadenas de texto manualmente (p. ej. `dir + "/" + file`). Esto se rompe en Windows, que usa `\` en lugar de `/`. Usa siempre `path.join()` o `path.resolve()` en su lugar.
+**Error habitual:** construir rutas de archivo concatenando cadenas de texto manualmente (p. ej. `dir + "/" + file`). Esto se rompe en Windows, que usa `\` en lugar de `/`. Usa siempre `path.join()` o `path.resolve()` en su lugar.
 
 ---
 
-## 1.5. Gestión de paquetes
+## 5. Gestión de paquetes
 
 Todo proyecto de Node.js se describe mediante un archivo `package.json`: lista el nombre del proyecto, su versión, sus scripts y, lo más importante, sus **dependencias** (las librerías externas que necesita para funcionar).
 
@@ -182,4 +182,4 @@ Las librerías instaladas se descargan en una carpeta `node_modules`, y la versi
 
 La sección `scripts` define atajos que ejecutas con `npm run <nombre>` (p. ej. `npm run dev`), que es como la mayoría de proyectos estandarizan comandos como iniciar el servidor o ejecutar los tests.
 
-**Error común:** subir la carpeta `node_modules` al control de versiones. Puede contener decenas de miles de archivos y es totalmente reproducible a partir de `package.json` y `package-lock.json` ejecutando `npm install`, así que siempre debería excluirse mediante `.gitignore`.
+**Error habitual:** subir la carpeta `node_modules` al control de versiones. Puede contener decenas de miles de archivos y es totalmente reproducible a partir de `package.json` y `package-lock.json` ejecutando `npm install`, así que siempre debería excluirse mediante `.gitignore`.

@@ -8,7 +8,7 @@ Once you are comfortable working solo, the next step is learning to work in para
 
 ---
 
-## 2.1. Branch Management
+## 1. Branch Management
 
 A **branch** is an independent line of development: it lets you work on a new feature or a fix without touching the stable code other people depend on. Under the hood, a branch is just a movable pointer to a specific commit, which is why creating one in Git is instant and cheap.
 
@@ -28,7 +28,7 @@ A common naming strategy prefixes the branch with the type of work, for example 
 
 ---
 
-## 2.2. Integrating Changes (Merging)
+## 2. Integrating Changes (Merging)
 
 **Merging** brings the changes from one branch into another. Git resolves this in one of two ways:
 
@@ -49,7 +49,7 @@ A common naming strategy prefixes the branch with the type of work, for example 
 
 ---
 
-## 2.3. Resolving Conflicts
+## 3. Resolving Conflicts
 
 A **conflict** happens when Git cannot automatically decide how to combine two changes — usually because both branches edited the same lines of the same file. Git pauses the merge and marks the file with conflict markers for you to resolve by hand:
 
@@ -80,7 +80,7 @@ Everything between `<<<<<<< HEAD` and `=======` is your current branch's version
 
 ---
 
-## 2.4. Remote Synchronization
+## 4. Remote Synchronization
 
 A **remote** is a version of your repository hosted elsewhere (like GitHub). Connecting to one lets you exchange commits with your team.
 
@@ -98,4 +98,4 @@ A **remote** is a version of your repository hosted elsewhere (like GitHub). Con
 
 **GUI:** direct **Fetch**, **Pull** and **Push** buttons, usually paired with indicators showing how many commits you are ahead or behind the remote.
 
-**Common mistake:** running `git pull` on a branch with unstaged local changes, causing avoidable conflicts — commit or `stash` your work first (see section 3.1). Also, avoid force-pushing (`git push --force`) to a branch other people are working on, since it can overwrite their commits.
+**Common mistake:** running `git pull` on a branch with unstaged local changes, causing avoidable conflicts — commit or `stash` your work first (see section 1 of lesson 3). Also, avoid force-pushing (`git push --force`) to a branch other people are working on, since it can overwrite their commits.

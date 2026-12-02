@@ -8,9 +8,9 @@ With the fundamentals in place, it is time to make searches faster with indexes 
 
 ---
 
-## 2.1. Indexing in MongoDB
+## 1. Indexing in MongoDB
 
-Just like MySQL (section 2.4 of its guide), MongoDB has to scan every document in a collection to satisfy a query unless it can use an **index** — a separate structure that lets it jump straight to matching documents instead of checking each one.
+Just like MySQL (section 4 of its lesson 2), MongoDB has to scan every document in a collection to satisfy a query unless it can use an **index** — a separate structure that lets it jump straight to matching documents instead of checking each one.
 
 ```js
 
@@ -35,7 +35,7 @@ Just like MySQL (section 2.4 of its guide), MongoDB has to scan every document i
 
 ---
 
-## 2.2. Aggregation Pipeline I: Basic Stages
+## 2. Aggregation Pipeline I: Basic Stages
 
 The **aggregation pipeline** is MongoDB's tool for anything beyond a simple filter: totals, grouped counts, reshaping documents, and more. It works as a sequence of **stages**, each one taking the documents produced by the previous stage and transforming them further — like an assembly line for data.
 
@@ -72,9 +72,9 @@ The **aggregation pipeline** is MongoDB's tool for anything beyond a simple filt
 
 ---
 
-## 2.3. Aggregation Pipeline II: Joining & Unwinding
+## 3. Aggregation Pipeline II: Joining & Unwinding
 
-MongoDB favors embedding (section 1.5), but when data is referenced across separate collections, `$lookup` performs a join, much like SQL's `JOIN`, pulling in matching documents from another collection.
+MongoDB favors embedding (section 5 of lesson 1), but when data is referenced across separate collections, `$lookup` performs a join, much like SQL's `JOIN`, pulling in matching documents from another collection.
 
 ```js
 
@@ -110,7 +110,7 @@ Because a `$lookup` can match more than one document, its result is always place
 
 ---
 
-## 2.4. Schema Validation
+## 4. Schema Validation
 
 MongoDB does not force every document in a collection to share the same shape, but a collection can still be given optional **validation rules**, written using the **JSON Schema** standard, so the database itself rejects documents that do not meet a minimum structure.
 
@@ -132,15 +132,15 @@ MongoDB does not force every document in a collection to share the same shape, b
 
 ```
 
-With this rule in place, `db.books.insertOne({ price: -5 })` is rejected outright: `title` is missing, and a negative `price` violates the `minimum` rule. This gives a document database a safety net similar to the `NOT NULL` and data-type constraints that come for free in a SQL table (section 1.2 of the MySQL guide).
+With this rule in place, `db.books.insertOne({ price: -5 })` is rejected outright: `title` is missing, and a negative `price` violates the `minimum` rule. This gives a document database a safety net similar to the `NOT NULL` and data-type constraints that come for free in a SQL table (section 2 of MySQL lesson 1).
 
 **Common mistake:** relying only on the application's code to check the shape of the data, with no validation at the database level. If more than one application (or a future teammate running a one-off script) ever writes to that same collection, only a rule enforced by the database itself is guaranteed to be respected by all of them.
 
 ---
 
-## 2.5. NoSQL Design Patterns
+## 5. NoSQL Design Patterns
 
-Beyond the basic embed-vs-reference choice (section 1.5), a few named patterns solve common, recurring modeling problems in MongoDB:
+Beyond the basic embed-vs-reference choice (section 5 of lesson 1), a few named patterns solve common, recurring modeling problems in MongoDB:
 
 | Pattern | Problem it solves | How |
 | :--- | :--- | :--- |

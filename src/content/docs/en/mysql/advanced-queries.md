@@ -8,9 +8,9 @@ With the basics in place, it is time to combine information spread across severa
 
 ---
 
-## 2.1. Multi-Table Queries: JOINs & Subqueries
+## 1. Multi-Table Queries: JOINs & Subqueries
 
-Because a relational database splits information across several linked tables (see section 1.4 on foreign keys), reading a complete picture — like "each order together with the customer's name" — usually requires combining, or **joining**, two or more tables in a single query.
+Because a relational database splits information across several linked tables (see section 4 of lesson 1 on foreign keys), reading a complete picture — like "each order together with the customer's name" — usually requires combining, or **joining**, two or more tables in a single query.
 
 ```sql
 
@@ -58,7 +58,7 @@ A **subquery** is a query nested inside another one, useful when a filter depend
 
 ---
 
-## 2.2. Data Aggregation
+## 2. Data Aggregation
 
 **Aggregate functions** collapse many rows into a single summary value — a total, an average, a count. `GROUP BY` applies that calculation separately for each distinct value in a column, turning "the total of all orders" into "the total of orders, per customer."
 
@@ -97,7 +97,7 @@ A **subquery** is a query nested inside another one, useful when a filter depend
 
 ---
 
-## 2.3. Transactions & ACID Properties
+## 3. Transactions & ACID Properties
 
 A **transaction** groups several changes into a single, all-or-nothing unit of work — essential when one real-world action requires multiple database changes to succeed together. The classic example is a bank transfer: subtracting money from one account and adding it to another must either **both** happen, or **neither** should, otherwise money disappears or appears out of nowhere.
 
@@ -129,7 +129,7 @@ Transactions are guaranteed by four properties known by the acronym **ACID**:
 
 ---
 
-## 2.4. Indexes
+## 4. Indexes
 
 Without help, MySQL has to scan every single row of a table to find the ones matching a `WHERE` condition — fast for a hundred rows, painfully slow for ten million. An **index** is an extra, separate structure MySQL maintains that lets it jump almost directly to the matching rows, similar to how a book's index lets you find a topic without reading every page.
 
@@ -153,13 +153,13 @@ By default, MySQL (via InnoDB) builds indexes using a **B-Tree**, a structure or
 
 ```
 
-Indexes are not free: every index MySQL must also update every time a row is inserted, updated, or deleted, so adding one to a column that is rarely searched but frequently written to can slow the database down rather than speed it up. `EXPLAIN` (covered in section 3.1) shows whether a query is actually using an available index.
+Indexes are not free: every index MySQL must also update every time a row is inserted, updated, or deleted, so adding one to a column that is rarely searched but frequently written to can slow the database down rather than speed it up. `EXPLAIN` (covered in section 1 of lesson 3) shows whether a query is actually using an available index.
 
 **Common mistake:** adding an index to every column "just in case." Indexes speed up reads but slow down writes and take up extra disk space, so they should be added deliberately, based on the columns that queries actually filter or sort by.
 
 ---
 
-## 2.5. Views, Stored Procedures & Triggers
+## 5. Views, Stored Procedures & Triggers
 
 A **view** is a saved query that behaves like a virtual table: it does not store data itself, but re-runs its underlying query every time it is used, which is handy for hiding a complex `JOIN` behind a simple name.
 
