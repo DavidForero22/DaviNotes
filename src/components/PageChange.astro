@@ -1,0 +1,12 @@
+---
+/**
+ * How one page gives way to the next. The default cross-fade of the whole screen is turned off
+ * (`transition:animate="none"` on <html>, in each layout), so what stays the same, such as the
+ * header and the menu, does not blink: only the new content fades in (see `global.css`).
+ */
+---
+
+<script>
+	// Marks that the visitor has navigated: the first page loads without any fade
+	document.addEventListener("astro:after-swap", () => document.documentElement.setAttribute("data-navigated", ""));
+</script>

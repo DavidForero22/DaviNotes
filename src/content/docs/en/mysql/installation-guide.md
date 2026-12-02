@@ -19,9 +19,7 @@ Unlike a regular app you open by clicking an icon, a database server has no wind
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="Official MySQL Installer">
-       official MySQL Installer page
-    </a>
+       title="Official MySQL Installer">official MySQL Installer page</a>
     and download <strong>MySQL Installer for Windows</strong> (choose the smaller "web" version unless you are offline during setup).
   </li>
   <li>

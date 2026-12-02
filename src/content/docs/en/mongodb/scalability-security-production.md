@@ -103,9 +103,7 @@ By default during initial setup, MongoDB may allow local connections with no use
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="MongoDB Atlas Registration">
-       MongoDB Atlas
-    </a>
+       title="MongoDB Atlas Registration">MongoDB Atlas</a>
     and create a new free-tier cluster.
   </li>
   <li>

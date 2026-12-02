@@ -229,7 +229,8 @@ const jsonLd = [
 
 	.cue span {
 		display: inline-block;
-		animation: bob 2.2s ease-in-out infinite;
+		/* Twice, once the cue has appeared: enough to be noticed without distracting afterwards */
+		animation: bob 1.6s ease-in-out 2.4s 2;
 	}
 
 	/* ---------- How it works: three statements, each one a little further to the right ---------- */

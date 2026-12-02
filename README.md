@@ -140,6 +140,8 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `NotFound.astro:` The "page not found" screen: header, notebook icon, search and a link home. `pages/404.astro` renders it once per locale and shows the one matching the missing URL.
 
+- `PageChange.astro:` Keeps the header and the menu still between pages: the default cross-fade of the whole screen is off and only the new content fades in.
+
 - `TechnologiesPage.astro:` The page that lists every language and tool, grouped by category, with the level of each one. The filter by category is added by the browser; without it the whole list is simply there. Each row is a `LanguageRow.astro`.
 
 ### 2. Core Data Model

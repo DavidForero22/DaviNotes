@@ -19,9 +19,7 @@ A lo largo de esta serie de guías verás tanto los **comandos** de terminal com
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="Sitio oficial de Git">
-       sitio oficial de Git
-    </a>
+       title="Sitio oficial de Git">sitio oficial de Git</a>
     y descarga el instalador para Windows.
   </li>
   <li>

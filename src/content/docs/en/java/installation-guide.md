@@ -23,17 +23,13 @@ Several steps below use the **terminal** (also called *command line*, *Command P
        class="doc-link" 
        target="_blank" 
        rel="noopener noreferrer"
-       title="Download Java from Eclipse Adoptium">
-       Eclipse Adoptium
-    </a> 
+       title="Download Java from Eclipse Adoptium">Eclipse Adoptium</a> 
     website (free) or from the
     <a href="https://www.oracle.com/java/technologies/downloads/" 
        class="doc-link" 
        target="_blank" 
        rel="noopener noreferrer"
-       title="Download Java from Oracle Website">
-       Oracle website
-    </a>.
+       title="Download Java from Oracle Website">Oracle website</a>.
   </li>
   <li>
     Run the downloaded <code>.msi</code> or <code>.exe</code> file and follow the on-screen instructions.

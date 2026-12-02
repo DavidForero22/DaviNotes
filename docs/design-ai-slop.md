@@ -66,7 +66,13 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 - **Dónde:** ya no queda aparición escalonada ni elevación en tarjetas, lecciones o frameworks. Quedan: el logotipo del menú lateral y el botón de ayuda crecen al pasar el cursor ([SideBar.astro](../src/components/SideBar.astro), [HelpModal.astro](../src/components/HelpModal.astro)), el subrayado animado de los enlaces, el botón de subir y la ventana de ayuda.
 - **Por qué parece genérico:** se mueven sin comunicar nada. La aparición escalonada, además, retrasa la lectura.
-- **Solución:** pendiente.
+- **Solución (hecho):** se anima solo para responder, orientar o mostrar un cambio.
+  - Logotipo: «Notes» se aclara; ya no crece.
+  - Ayuda: la ventana nace del botón «?» y vuelve a él; el botón muestra «Ayuda» si te detienes.
+  - Enlaces de las guías: subrayado fijo que engorda al pasar el cursor, y ↗ en los que salen del sitio.
+  - Botón de subir: anillo que se llena con lo leído; sin desplazamientos ni turquesa.
+  - Cambio de página: solo se funde el contenido.
+  - Flecha de la portada: rebota dos veces y se queda quieta.
 
 ### 7. Cajas con franja lateral
 

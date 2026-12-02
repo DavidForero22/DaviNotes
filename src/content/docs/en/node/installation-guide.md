@@ -19,9 +19,7 @@ Instead of installing Node.js directly, most developers use a **version manager*
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="Official Node.js Website">
-       official Node.js website
-    </a>
+       title="Official Node.js Website">official Node.js website</a>
     and download the <strong>LTS</strong> (Long-Term Support) installer, the recommended version for most projects.
   </li>
   <li>

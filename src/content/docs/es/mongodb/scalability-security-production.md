@@ -103,9 +103,7 @@ El **cifrado** protege los datos en dos situaciones distintas: el **cifrado en t
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="Registro en MongoDB Atlas">
-       MongoDB Atlas
-    </a>
+       title="Registro en MongoDB Atlas">MongoDB Atlas</a>
     y crea un clúster nuevo del nivel gratuito.
   </li>
   <li>

@@ -19,9 +19,7 @@ Throughout this series of guides you will see both the terminal **commands** and
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="Official Git Website">
-       official Git website
-    </a>
+       title="Official Git Website">official Git website</a>
     and download the Windows installer.
   </li>
   <li>

@@ -21,9 +21,7 @@ Varios pasos usan la **terminal** (también llamada *línea de comandos*, *Símb
        class="doc-link" 
        target="_blank" 
        rel="noopener noreferrer"
-       title="Descargar XAMPP desde Apache Friends">
-       web de Apache Friends
-    </a>. XAMPP es un paquete gratuito que instala PHP junto con un servidor web (Apache) y una base de datos (MariaDB).
+       title="Descargar XAMPP desde Apache Friends">web de Apache Friends</a>. XAMPP es un paquete gratuito que instala PHP junto con un servidor web (Apache) y una base de datos (MariaDB).
   </li>
   <li>
     Ejecuta el archivo <code>.exe</code> descargado. Durante la instalación puedes desmarcar los componentes que no necesites, como «FileZilla» o «Tomcat», para que ocupe menos.

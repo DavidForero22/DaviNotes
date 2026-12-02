@@ -95,6 +95,26 @@ p, li {
 /* "Notes" in the logo uses the accent purple, as a solid colour */
 .brand-mark {
 	color: #a78bfa;
+	transition: color 0.12s;
+}
+
+/* On a logo that is a link, "Notes" gets lighter: nothing grows or moves */
+a:hover .brand-mark {
+	color: #c4b5fd;
+}
+
+/* ================================
+   Page change
+   ================================ */
+/* After a navigation only the content fades in (see components/PageChange.astro) */
+html[data-navigated] .page-content {
+	animation: content-in 0.15s ease-out;
+}
+
+@keyframes content-in {
+	from {
+		opacity: 0;
+	}
 }
 
 /* ================================

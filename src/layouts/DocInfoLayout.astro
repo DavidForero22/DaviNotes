@@ -2,6 +2,7 @@
 import type { MarkdownHeading } from "astro";
 import { ClientRouter } from "astro:transitions";
 import SideBar from "../components/SideBar.astro";
+import PageChange from "../components/PageChange.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Footer from "../components/Footer.astro";
@@ -76,7 +77,7 @@ if (type === "article") {
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} transition:animate="none">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -86,6 +87,7 @@ if (type === "article") {
     <ClientRouter />
   </head>
   <body>
+    <PageChange />
     <a class="skip-link" href="#main-content">{t("nav.skipToContent")}</a>
     <div class:list={["layout-container", { "no-sidebar": !course }]}>
       {course && <SideBar course={course} sections={sections} sectionsLang={sectionsLang} lang={lang} />}

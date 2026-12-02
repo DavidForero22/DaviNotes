@@ -19,9 +19,7 @@ Installing MongoDB gives you the database server itself (`mongod`) plus **mongos
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="MongoDB Community Server Download">
-       MongoDB Community Server download page
-    </a>
+       title="MongoDB Community Server Download">MongoDB Community Server download page</a>
     and download the Windows <code>.msi</code> installer.
   </li>
   <li>

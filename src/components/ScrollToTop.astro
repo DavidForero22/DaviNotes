@@ -10,84 +10,103 @@ const t = useTranslations(Astro.props.lang);
 ---
 
 <button id="scroll-to-top" aria-label={t("nav.scrollTop")} title={t("nav.scrollTop")} class="scroll-btn">
-    <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-    >
-        <path d="M18 15l-6-6-6 6"></path>
-    </svg>
+	<svg
+		aria-hidden="true"
+		xmlns="http://www.w3.org/2000/svg"
+		width="24"
+		height="24"
+		viewBox="0 0 24 24"
+		fill="none"
+		stroke="currentColor"
+		stroke-width="2"
+		stroke-linecap="round"
+		stroke-linejoin="round"
+	>
+		<path d="M18 15l-6-6-6 6"></path>
+	</svg>
 </button>
 
 <style>
-	/**
-     * The button is fixed to the bottom-right of the viewport but remains hidden by default using a combination of zero opacity, hidden visibility, and a downward translation. 
-	 * This setup allows for a smooth entrance animation when the user scrolls down, preventing the button from blocking content before it is needed.
-     */
+	/* Hidden until the visitor has scrolled a bit. Its ring tells how much of the page has been read */
 	.scroll-btn {
 		position: fixed;
 		bottom: 2rem;
 		right: 2rem;
-		background-color: #a78bfa;
-		color: #13151a;
-		border: none;
-		border-radius: 50%;
-		width: 3rem;
-		height: 3rem;
+		z-index: 50;
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		width: 3rem;
+		height: 3rem;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		background: conic-gradient(#a78bfa calc(var(--progress, 0) * 1turn), rgba(255, 255, 255, 0.18) 0);
+		color: #c4b5fd;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 		cursor: pointer;
 		opacity: 0;
 		visibility: hidden;
-		transform: translateY(20px);
-		transition: all 0.3s ease-in-out;
-		z-index: 50;
-		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+		transition: opacity 0.15s, visibility 0s linear 0.15s;
 	}
 
-	.scroll-btn:hover {
-		background-color: #2dd4bf;
-		transform: translateY(-2px);
+	/* The inside of the button: what is left of the circle is the ring */
+	.scroll-btn::before {
+		content: "";
+		position: absolute;
+		inset: 4px;
+		border-radius: 50%;
+		background: #1e2127;
+		transition: background-color 0.12s;
 	}
 
-	/**
-     * This modifier class is toggled via JavaScript to trigger the appearance of the button. By resetting the opacity to one and the translation to zero, the button smoothly fades in and slides up into its final position.
-     */
+	.scroll-btn:hover::before {
+		background: #2a2d35;
+	}
+
+	svg {
+		position: relative;
+	}
+
 	.scroll-btn.visible {
 		opacity: 1;
 		visibility: visible;
-		transform: translateY(0);
+		transition: opacity 0.15s;
 	}
 </style>
 
 <script>
 	/**
-	 * Initializes the scroll behavior logic wrapped in the 'astro:page-load' event to ensure compatibility with Astro's View Transitions. The script attaches a scroll listener that reveals the button once the user has scrolled past 300 pixels, and a click listener that smoothly scrolls the window back to the top coordinates when triggered.
+	 * Shows the button once the page has been scrolled and fills its ring with the reading
+	 * progress. The listeners of the previous page are removed after every navigation.
 	 */
+	let controller: AbortController | null = null;
+
 	document.addEventListener("astro:page-load", () => {
-		const scrollTopBtn = document.getElementById("scroll-to-top");
+		controller?.abort();
+		controller = new AbortController();
+		const { signal } = controller;
 
-		if (scrollTopBtn) {
-			window.addEventListener("scroll", () => {
-				if (window.scrollY > 300) {
-					scrollTopBtn.classList.add("visible");
-				} else {
-					scrollTopBtn.classList.remove("visible");
-				}
-			});
+		const button = document.getElementById("scroll-to-top");
+		if (!button) return;
 
-			scrollTopBtn.addEventListener("click", () => {
-				window.scrollTo({
-					top: 0,
-				});
-			});
-		}
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			const max = document.documentElement.scrollHeight - window.innerHeight;
+			const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+			button.style.setProperty("--progress", String(progress));
+			button.classList.toggle("visible", window.scrollY > 300);
+		};
+		const schedule = () => {
+			frame ||= requestAnimationFrame(update);
+		};
+
+		window.addEventListener("scroll", schedule, { passive: true, signal });
+		window.addEventListener("resize", schedule, { signal });
+		button.addEventListener("click", () => window.scrollTo({ top: 0 }), { signal });
+		signal.addEventListener("abort", () => cancelAnimationFrame(frame));
+
+		update();
 	});
 </script>

@@ -23,9 +23,7 @@ The easiest way to install Python on Windows is with the official installer.
        class="doc-link" 
        target="_blank" 
        rel="noopener noreferrer"
-       title="Official Python Website">
-       official Python website
-    </a>.
+       title="Official Python Website">official Python website</a>.
   </li>
   <li>
     Click the <strong>Download Python 3.x.x</strong> button (the latest version).
@@ -71,9 +69,7 @@ macOS may include an old version of Python used by the system itself. It is bett
        class="doc-link" 
        target="_blank" 
        rel="noopener noreferrer"
-       title="Python downloads for macOS">
-       Python downloads page for macOS
-    </a>.
+       title="Python downloads for macOS">Python downloads page for macOS</a>.
   </li>
   <li>
     Download the <strong>macOS 64-bit universal2 installer</strong> of the latest version.

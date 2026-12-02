@@ -19,9 +19,7 @@ A diferencia de una aplicación normal que abres haciendo clic en un icono, un s
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="Instalador oficial de MySQL">
-       página oficial del instalador de MySQL
-    </a>
+       title="Instalador oficial de MySQL">página oficial del instalador de MySQL</a>
     y descarga <strong>MySQL Installer for Windows</strong> (elige la versión "web", más pequeña, salvo que vayas a estar sin conexión durante la instalación).
   </li>
   <li>

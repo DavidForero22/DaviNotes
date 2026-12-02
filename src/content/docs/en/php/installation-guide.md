@@ -21,9 +21,7 @@ Several steps below use the **terminal** (also called *command line*, *Command P
        class="doc-link" 
        target="_blank" 
        rel="noopener noreferrer"
-       title="Download XAMPP from Apache Friends">
-       Apache Friends website
-    </a>. XAMPP is a free package that installs PHP together with a web server (Apache) and a database (MariaDB).
+       title="Download XAMPP from Apache Friends">Apache Friends website</a>. XAMPP is a free package that installs PHP together with a web server (Apache) and a database (MariaDB).
   </li>
   <li>
     Run the downloaded <code>.exe</code> file. During installation you can untick components you do not need, such as "FileZilla" or "Tomcat", to keep it light.

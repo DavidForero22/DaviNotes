@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
 import SeoHead from "../components/SeoHead.astro";
+import PageChange from "../components/PageChange.astro";
 import type { Lang } from "../i18n/ui";
 
 interface Props {
@@ -17,7 +18,7 @@ const { title, description, lang, noindex = false, jsonLd = [] } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} transition:animate="none">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,6 +28,7 @@ const { title, description, lang, noindex = false, jsonLd = [] } = Astro.props;
 		<ClientRouter />
 	</head>
 	<body>
+		<PageChange />
 		<slot />
 	</body>
 </html>

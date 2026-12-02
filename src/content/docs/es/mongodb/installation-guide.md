@@ -19,9 +19,7 @@ Instalar MongoDB te da el propio servidor de base de datos (`mongod`) más **mon
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="Descarga de MongoDB Community Server">
-       página de descarga de MongoDB Community Server
-    </a>
+       title="Descarga de MongoDB Community Server">página de descarga de MongoDB Community Server</a>
     y descarga el instalador <code>.msi</code> para Windows.
   </li>
   <li>

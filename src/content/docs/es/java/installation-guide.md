@@ -23,17 +23,13 @@ Varios pasos usan la **terminal** (también llamada *línea de comandos*, *Símb
        class="doc-link" 
        target="_blank" 
        rel="noopener noreferrer"
-       title="Descargar Java desde Eclipse Adoptium">
-       Eclipse Adoptium
-    </a> 
+       title="Descargar Java desde Eclipse Adoptium">Eclipse Adoptium</a> 
     (gratuito) o desde la
     <a href="https://www.oracle.com/java/technologies/downloads/" 
        class="doc-link" 
        target="_blank" 
        rel="noopener noreferrer"
-       title="Descargar Java desde la web de Oracle">
-       web de Oracle
-    </a>.
+       title="Descargar Java desde la web de Oracle">web de Oracle</a>.
   </li>
   <li>
     Ejecuta el archivo <code>.msi</code> o <code>.exe</code> descargado y sigue las instrucciones en pantalla.

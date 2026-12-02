@@ -196,10 +196,15 @@
 
 .doc-link {
     color: #ffffff;
-    position: relative;
-    text-decoration: none;
     font-weight: bold;
-    transition: 0.2s ease;
+    text-decoration: underline;
+    text-decoration-color: rgba(167, 139, 250, 0.6);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition:
+        color 0.12s,
+        text-decoration-color 0.12s,
+        text-decoration-thickness 0.12s;
 }
 
 .doc-link:visited {
@@ -207,32 +212,20 @@
 }
 
 .doc-link:hover {
+    color: #c4b5fd;
+    text-decoration-color: #a78bfa;
+    text-decoration-thickness: 2px;
+}
+
+/* Links that open another site say so. The second `content` keeps the arrow out of screen readers */
+.doc-link[target="_blank"]::after {
+    content: "↗";
+    content: "↗" / "";
+    display: inline-block;
+    margin-left: 0.15em;
     color: #a78bfa;
-}
-
-/* Underline Animation Logic */
-.doc-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -2px;
-    width: 100%;
-    height: 2px;
-    background-color: #a78bfa;
-    transform: scaleX(0);
-    transform-origin: left;
-}
-
-.doc-link:hover::after {
-    animation: underline-in 0.25s ease-out forwards;
-}
-
-/* =========================================
-   Keyframe Animations
-   ========================================= */
-@keyframes underline-in {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+    font-size: 0.85em;
+    font-weight: normal;
 }
 
 /* =========================================

@@ -19,9 +19,7 @@ En lugar de instalar Node.js directamente, la mayoría de desarrolladores usan u
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="Sitio oficial de Node.js">
-       sitio oficial de Node.js
-    </a>
+       title="Sitio oficial de Node.js">sitio oficial de Node.js</a>
     y descarga el instalador <strong>LTS</strong> (soporte a largo plazo), la versión recomendada para la mayoría de proyectos.
   </li>
   <li>
