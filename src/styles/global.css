@@ -142,12 +142,6 @@ html[data-navigated] .page-content {
 	color: white;
 }
 
-.nav-div a.active {
-	background: rgba(136, 58, 234, 0.15);
-	color: #a78bfa;
-	border-left: 3px solid #a78bfa;
-}
-
 /* ================================
    Tables
    ================================ */

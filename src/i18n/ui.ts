@@ -109,7 +109,7 @@ export const ui = {
 		"help.diff.int": "More complex architectures and frameworks.",
 		"help.diff.adv": "Deep dives and production-level concepts.",
 		"help.beginnerTitle": "Where to start?",
-		"help.beginnerText": "If you are completely new to programming, we highly recommend starting with HTML. It will teach you the basic structure of the web. From there, you can explore Python for its easy-to-read logic, or Astro if you want to build websites!",
+		"help.beginnerText": "If you have never programmed, start with HTML. Then Python for its easy-to-read syntax, or Astro (which first needs CSS, basic JavaScript and Markdown).",
 	},
 	es: {
 		"site.description": "DaviNotes - Apuntes de desarrollo",
@@ -199,7 +199,7 @@ export const ui = {
         "help.diff.int": "Arquitecturas y frameworks más complejos.",
         "help.diff.adv": "Conceptos avanzados y a nivel de producción.",
         "help.beginnerTitle": "¿Por dónde empezar?",
-        "help.beginnerText": "Si eres completamente nuevo en la programación, te recomendamos empezar por HTML para aprender la estructura básica de la web. A partir de ahí, puedes explorar Python por su lógica amigable, ¡o Astro si quieres crear páginas web reales!",
+        "help.beginnerText": "Si nunca has programado, empieza por HTML. Después, Python por su sintaxis fácil de leer, o Astro (antes pide CSS, JavaScript básico y Markdown).",
 	},
 } as const satisfies Record<Lang, Record<string, string>>;
 

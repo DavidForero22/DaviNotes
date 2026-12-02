@@ -128,7 +128,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `DocInfoLayout.astro:` The main wrapper for documentation content. It includes the `ClientRouter` (for View Transitions), the header (logo, `SiteSearch`, help, `LanguagePicker` and, below them, the `Breadcrumbs`) and, in guides, the `SideBar`. Language landing pages have no sidebar.
 
-- `SideBar.astro:` The menu of a guide. It only lists the lessons of the current language or framework, in order, with the index of the page (built from its headings) under the lesson being read. The index highlights the section on screen while scrolling.
+- `SideBar.astro:` The menu of a guide. It only lists the lessons of the current language or framework, as a numbered path, with the index of the page (built from its headings) under the lesson being read. The index highlights the section on screen while scrolling.
 
 - `LanguagePicker.astro:` Links to the current page in every available language. It is shown on the home page and in the header of every other page.
 

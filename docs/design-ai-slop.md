@@ -78,7 +78,7 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 - **Dónde:** elemento activo del menú lateral ([global.css](../src/styles/global.css)) y recomendación de la ventana de ayuda ([HelpModal.astro](../src/components/HelpModal.astro)).
 - **Por qué parece genérico:** una caja redondeada con una barra de color a un lado es un recurso muy típico.
-- **Solución:** pendiente.
+- **Solución (hecho):** en el menú lateral las lecciones son una ruta numerada, como en el índice del lenguaje, y la activa es el número relleno. La recomendación de la ayuda es un apartado más, separado por una línea (y con el texto sobre Astro corregido).
 
 ### 8. Emojis como iconos
 

@@ -56,7 +56,7 @@ const homeHref = localizePath("/", lang);
 			{course.title}
 		</a>
 
-		<ol class="nav-list">
+		<ol class="nav-list lessons">
 			{
 				course.lessons.map((lesson, index) => (
 					<li>
@@ -227,23 +227,66 @@ const homeHref = localizePath("/", lang);
 		margin: 0;
 	}
 
+	/* The lessons are a path, like in the index of the language: numbered steps joined by a line */
+	.lessons > li {
+		position: relative;
+		margin: 0;
+		padding-bottom: 0.5rem;
+	}
+
+	.lessons > li:not(:last-child)::before {
+		content: "";
+		position: absolute;
+		left: calc(0.5rem + 12px);
+		top: 38px;
+		bottom: 2px;
+		border-left: 2px solid rgba(167, 139, 250, 0.35);
+	}
+
 	.nav-div .lesson {
+		align-items: flex-start;
+		gap: 12px;
 		padding-inline: 0.5rem;
 		line-height: 1.4;
 	}
 
+	.nav-div .lesson:hover {
+		background: none;
+	}
+
 	.number {
-		flex: 0 0 1.25rem;
-		text-align: center;
+		box-sizing: border-box;
+		flex: 0 0 26px;
+		display: grid;
+		place-items: center;
+		height: 26px;
+		margin-top: -2px;
+		border: 2px solid #a78bfa;
+		border-radius: 50%;
+		color: #a78bfa;
+		font-size: 0.8rem;
 		font-variant-numeric: tabular-nums;
 	}
 
-	/* The thin rule lines the index up with the title of its lesson */
+	.nav-div .lesson:hover .number {
+		background: rgba(136, 58, 234, 0.15);
+	}
+
+	/* The lesson being read: its step is filled, and nothing boxes it in */
+	.nav-div .lesson.active {
+		color: white;
+	}
+
+	.nav-div .lesson.active .number {
+		background: #a78bfa;
+		color: #13151a;
+	}
+
+	/* The index of the page hangs from the path, lined up with the title of its lesson */
 	.toc {
 		list-style: none;
-		margin: 0.25rem 0 0.75rem 1.1rem;
-		padding: 0 0 0 0.6rem;
-		border-left: 1px solid rgba(255, 255, 255, 0.15);
+		margin: 0.15rem 0 0.25rem 38px;
+		padding: 0;
 	}
 
 	.toc li {
