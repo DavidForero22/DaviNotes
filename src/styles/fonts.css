@@ -71,6 +71,13 @@ pre {
 	font-size: 0.875rem;
 }
 
+/* Narrow screens fit a few more characters per line, so fewer long lines get cut */
+@media (max-width: 600px) {
+	pre {
+		font-size: 0.8125rem;
+	}
+}
+
 pre code {
 	font-size: inherit;
 }

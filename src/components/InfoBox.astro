@@ -37,12 +37,11 @@ const t = useTranslations(lang);
 </dl>
 
 <style>
+	/* No box: a rule above, and the divider that follows closes it */
 	.info-box {
-		background: rgba(255, 255, 255, 0.03);
-		border: 1px solid rgba(255, 255, 255, 0.1);
-		border-radius: 8px;
-		padding: 1rem 1.5rem;
-		margin-top: 1.5rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+		padding: 1rem 0 0;
+		margin: 1.5rem 0 0;
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;

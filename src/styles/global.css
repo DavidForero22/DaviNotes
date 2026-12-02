@@ -6,7 +6,9 @@
 :root {
 	--accent: 136, 58, 234;
 	--accent-light: 224, 204, 250;
+	/* One surface for every page; code sits on a darker one */
 	--dark-bg: #13151a;
+	--code-bg: #0d0f14;
 	--card-bg: #23262d;
 	--text-color: #ffffff;
 	/* Secondary text: >= 4.5:1 on every dark surface of the site */

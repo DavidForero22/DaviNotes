@@ -102,7 +102,11 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 - **Dónde:** índices, guías y portada.
 - **Por qué resta personalidad:** hay cuatro fondos oscuros casi iguales; el color de cada lenguaje aparece en su índice pero no en sus guías; las tarjetas de la portada cambian de ancho según cuántas tenga la categoría.
-- **Solución:** pendiente.
+- **Solución (hecho):**
+  - Un solo fondo gris para todas las páginas; el código va sobre uno más oscuro (`--dark-bg` y `--code-bg` en [global.css](../src/styles/global.css)).
+  - Cada lenguaje conserva su color en el título de su índice, porque le da personalidad propia; el resto del sitio usa el morado.
+  - Se mantienen los anchos y se ordenan los detalles: la portada empieza donde el logotipo, todos los separadores son iguales, el código tiene las esquinas redondeadas y la ficha de dificultad ya no es una caja.
+  - Las tarjetas de distinto ancho desaparecieron con la portada nueva.
 
 ## Fallos funcionales (aparte de la estética)
 
