@@ -115,4 +115,4 @@ No hacen que la web parezca genérica, pero conviene no perderlos de vista.
 - [x] Índices y guías se desbordaban en horizontal (96 px en escritorio y 40 px en móvil).
 - [x] En la portada móvil, el botón de ayuda y el selector de idioma tapaban el título.
 - [x] En las guías, las líneas llegaban a unos 150-168 caracteres en una pantalla de 1440 px (ahora el texto se limita a 66ch).
-- [x] En móvil, la cabecera fija medía entre 136 y 164 px (ahora 81 px; 114 px si las migas ocupan dos líneas a 320 px).
+- [x] En móvil, la cabecera fija medía entre 136 y 164 px (ahora 77 px: en móvil las migas van en una sola línea, sin «Inicio», con «Lenguajes» abreviado y la página actual recortada si no cabe).

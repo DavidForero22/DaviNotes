@@ -9,17 +9,18 @@ import { INSTALLATION_GUIDE_SLUG, languages, type LanguageItem } from "../data/l
 import { frameworks } from "../data/frameworks";
 import { defaultLang, type Lang } from "../i18n/ui";
 import { langs, pick, useTranslations } from "../i18n/utils";
-import { TECHNOLOGIES_SLUG, getAllLanguageItems, getFrameworksForLanguage, languageHref } from "../utils/utils";
+import { TECHNOLOGIES_SLUG, getAllLanguageItems, getFrameworksForLanguage, languageHref, technologyPath } from "../utils/utils";
 import { descriptionFromMarkdown } from "../utils/description";
 import { getPageSections, type Course } from "../utils/course";
 
 /**
  * Generates every page of the site for every language from a single file:
  *
- *   /                    /es/                     -> home
- *   /java                /es/java                 -> language landing page
- *   /java/oop            /es/java/oop             -> guide (Markdown)
- *   /php/laravel/routing /es/php/laravel/routing  -> framework guide (Markdown)
+ *   /                                 /es                                  -> home
+ *   /technologies                     /es/technologies                     -> every language and tool
+ *   /technologies/java                /es/technologies/java                -> language landing page
+ *   /technologies/java/oop            /es/technologies/java/oop            -> guide (Markdown)
+ *   /technologies/php/laravel/routing /es/technologies/php/laravel/routing -> framework guide (Markdown)
  *
  * Guides are read from `src/content/docs/<lang>/<language>/<page>.md`, and framework guides
  * from `src/content/docs/<lang>/<language>/<framework>/<page>.md`. When a translation does not
@@ -55,6 +56,9 @@ export async function getStaticPaths() {
 	const docs = await getCollection("docs");
 	const findDoc = (lang: Lang, id: string) => docs.find((doc) => doc.id === `${lang}/${id}`);
 	const prefix = (lang: Lang) => (lang === defaultLang ? "" : `${lang}/`);
+	/** Route of a technology page, as `params.path` expects it (no leading slash). */
+	const route = (lang: Lang, slug: string, pageSlug?: string) =>
+		`${prefix(lang)}${technologyPath(slug, pageSlug).slice(1)}`;
 
 	return langs.flatMap((lang) => {
 		const home = {
@@ -66,7 +70,7 @@ export async function getStaticPaths() {
 
 		const languagePages = getAllLanguageItems(languages).flatMap((item) => {
 			const index = {
-				params: { path: `${prefix(lang)}${item.slug}` },
+				params: { path: route(lang, item.slug) },
 				props: { kind: "index", lang, item } as const,
 			};
 
@@ -128,7 +132,7 @@ export async function getStaticPaths() {
 				const next = getNextLesson(slug);
 
 				return [{
-					params: { path: `${prefix(lang)}${id}` },
+					params: { path: route(lang, item.slug, slug) },
 					props: {
 						kind: "doc",
 						lang,
@@ -166,7 +170,7 @@ export async function getStaticPaths() {
 					if (!entry) return [];
 
 					return [{
-						params: { path: `${prefix(lang)}${id}` },
+						params: { path: route(lang, item.slug, `${framework.slug}/${concept.slug}`) },
 						props: {
 							kind: "doc",
 							lang,

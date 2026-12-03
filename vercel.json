@@ -1,4 +1,26 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:tech(astro|git|html|java|mongodb|mysql|node|php|python|react)",
+      "destination": "/technologies/:tech",
+      "permanent": true
+    },
+    {
+      "source": "/:tech(astro|git|html|java|mongodb|mysql|node|php|python|react)/:path*",
+      "destination": "/technologies/:tech/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/es/:tech(astro|git|html|java|mongodb|mysql|node|php|python|react)",
+      "destination": "/es/technologies/:tech",
+      "permanent": true
+    },
+    {
+      "source": "/es/:tech(astro|git|html|java|mongodb|mysql|node|php|python|react)/:path*",
+      "destination": "/es/technologies/:tech/:path*",
+      "permanent": true
+    }
+  ]
 }

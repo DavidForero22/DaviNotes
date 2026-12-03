@@ -10,7 +10,7 @@ export default defineConfig({
 	site: 'https://davinotes.vercel.app',
 
 	/**
-	 * One URL per page, without trailing slash or extension (/java/oop).
+	 * One URL per page, without trailing slash or extension (/technologies/java/oop).
 	 * Keep in sync with `cleanUrls` and `trailingSlash` in vercel.json.
 	 */
 	trailingSlash: 'never',
@@ -27,8 +27,8 @@ export default defineConfig({
 	},
 
 	/**
-	 * English is served without a prefix (/java/oop), while the other
-	 * languages live under their own folder (/es/java/oop).
+	 * English is served without a prefix (/technologies/java/oop), while the other
+	 * languages live under their own folder (/es/technologies/java/oop).
 	 */
 	i18n: {
 		locales: ['en', 'es'],

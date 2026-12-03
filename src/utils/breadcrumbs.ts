@@ -4,7 +4,8 @@ import type { Lang } from "../i18n/ui";
 import { localizePath, normalizePath, pick, stripLang, useTranslations } from "../i18n/utils";
 import { TECHNOLOGIES_SLUG, getAllLanguageItems } from "./utils";
 
-export type Breadcrumb = { label: string; href: string };
+/** `short` is the label of narrow screens, for the crumbs that have one. */
+export type Breadcrumb = { label: string; short?: string; href: string };
 
 /**
  * Builds the breadcrumb trail of a page (without the "Home" crumb), shared by the visible
@@ -12,24 +13,26 @@ export type Breadcrumb = { label: string; href: string };
  *
  * Each segment gets a readable, translated label from `languages.ts` and `frameworks.ts`;
  * unknown segments fall back to converting hyphens into spaces and capitalizing each word.
- * A framework has no landing page of its own (it is only ever the middle of a 3-segment path
- * like /php/laravel/routing), so its crumb links back to the "Frameworks" section of its
+ * A framework has no landing page of its own (it is only ever in the middle of a path
+ * like /technologies/php/laravel/routing), so its crumb links back to the "Frameworks" section of its
  * language's landing page.
  */
 export function getBreadcrumbs(pathname: string, lang: Lang): Breadcrumb[] {
 	const t = useTranslations(lang);
 	const segments = stripLang(normalizePath(pathname)).split("/").filter(Boolean);
 
-	const item = getAllLanguageItems(languages).find((entry) => entry.slug === segments[0]);
+	// Position 0 is "technologies", 1 the language and, for framework guides, 2 the framework
+	const inTechnologies = segments[0] === TECHNOLOGIES_SLUG;
+	const item = inTechnologies ? getAllLanguageItems(languages).find((entry) => entry.slug === segments[1]) : undefined;
 	const framework =
-		item && segments.length >= 2
-			? frameworks.find((entry) => entry.language === item.slug && entry.slug === segments[1])
+		item && segments.length >= 3
+			? frameworks.find((entry) => entry.language === item.slug && entry.slug === segments[2])
 			: undefined;
 
 	const getLabel = (segment: string, index: number) => {
-		if (index === 0 && segment === TECHNOLOGIES_SLUG) return t("nav.technologies");
-		if (index === 0 && item) return item.title;
-		if (index === 1 && framework) return framework.name;
+		if (index === 0 && inTechnologies) return t("nav.technologies");
+		if (index === 1 && item) return item.title;
+		if (index === 2 && framework) return framework.name;
 		if (segment === INSTALLATION_GUIDE_SLUG) return t("index.installGuide");
 
 		const concept = framework
@@ -42,9 +45,10 @@ export function getBreadcrumbs(pathname: string, lang: Lang): Breadcrumb[] {
 
 	return segments.map((segment, index) => ({
 		label: getLabel(segment, index),
+		short: index === 0 && inTechnologies ? t("nav.technologiesShort") : undefined,
 		href:
-			index === 1 && framework
-				? `${localizePath("/" + segments[0], lang)}#frameworks`
+			index === 2 && framework
+				? `${localizePath("/" + segments.slice(0, 2).join("/"), lang)}#frameworks`
 				: localizePath("/" + segments.slice(0, index + 1).join("/"), lang),
 	}));
 }

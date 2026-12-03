@@ -26,8 +26,8 @@ const t = useTranslations(lang);
 /** The full list of languages and tools has a page of its own. */
 const allHref = technologiesHref(lang);
 
-/** Slug of the language being read ("php" in /es/php/fundamentals): its results go first. */
-const current = stripLang(normalizePath(Astro.url.pathname)).split("/")[1] ?? "";
+/** Slug of the language being read ("php" in /es/technologies/php/fundamentals): its results go first. */
+const current = stripLang(normalizePath(Astro.url.pathname)).split("/")[2] ?? "";
 
 /** Texts used by the browser script, with the placeholders left for it to fill. */
 const messages = {

@@ -122,7 +122,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 **Key Components:**
 
-- `[...path].astro:` The only route of the site. It reads `languages.ts` and the `docs` collection and generates `/`, `/java`, `/java/oop`... for English, and the same pages under `/es/`.
+- `[...path].astro:` The only route of the site. It reads `languages.ts` and the `docs` collection and generates `/`, `/technologies/java`, `/technologies/java/oop`... for English, and the same pages under `/es/`.
 
 - `DocIndexLayout.astro:` The "Landing Page" of a specific language. It receives the language item from `languages.ts` and uses its color for the text highlights.
 
@@ -156,7 +156,7 @@ The heart of the application is located at `data/languages.ts`. This file acts a
 
 - **Navigation:** Populates the home page and the lesson list of the `SideBar`.
 
-- **Routing:** Maps each technology and concept to its URL and Markdown file (e.g., `java` + `basic-syntax` → `/java/basic-syntax`).
+- **Routing:** Maps each technology and concept to its URL and Markdown file (e.g., `java` + `basic-syntax` → `/technologies/java/basic-syntax`).
 
 - **Theming:** Defines specific colors (`#f89820`) and icons for each technology.
 
@@ -179,7 +179,7 @@ The heart of the application is located at `data/languages.ts`. This file acts a
         desc: Localized;     // Short description for the home page list
         intro: Localized;    // Introduction of the landing page
         theme: { color: string }; // Landing page accent color
-        slug: string;        // e.g., "java" -> /java
+        slug: string;        // e.g., "java" -> /technologies/java
         icon: string;        // Icon for the sidebar item
         difficulty: "Fundamental" | "Beginner" | "Elementary" | "Intermediate" | "Advanced";
         prerequisites: Localized[]; // Recommended prior knowledge
@@ -203,7 +203,7 @@ By modifying this single file, you can add new categories, languages, or topics 
         name: string;        // e.g., "Laravel" (not localized: proper nouns aren't translated)
         desc: Localized;     // Short description shown on the collapsed row
         difficulty: "Fundamental" | "Beginner" | "Elementary" | "Intermediate" | "Advanced";
-        slug: string;        // e.g., "laravel" -> /php/laravel
+        slug: string;        // e.g., "laravel" -> /technologies/php/laravel
         concepts: Concept[]; // Same shape as a language's own concepts
     }
 ```

@@ -33,7 +33,7 @@ Open [`src/data/languages.ts`](../src/data/languages.ts) and find the `LanguageI
 ```
 
 - `title` and `desc` must be filled in **both locales** (`en`, `es`) — these strings power the sidebar and the language landing page directly, they are not translated automatically.
-- `slug` should be a short, kebab-case identifier. It will become part of the URL (`/<technology>/<slug>`) and must match the Markdown file name in the next step.
+- `slug` should be a short, kebab-case identifier. It will become part of the URL (`/technologies/<technology>/<slug>`) and must match the Markdown file name in the next step.
 
 ### 2. Create the Markdown file for each locale
 
@@ -82,7 +82,7 @@ npm run dev
 Check that:
 
 - The new topic appears in the technology's landing page and in the sidebar, with the correct title/description in each locale you filled in.
-- The guide renders correctly at `/<technology>/<slug>` (and `/es/<technology>/<slug>` if translated).
+- The guide renders correctly at `/technologies/<technology>/<slug>` (and `/es/technologies/<technology>/<slug>` if translated).
 - Internal links, headings and the page index in the sidebar work as expected.
 - The guide shows up in the search of the header, since the search index is generated at build time from the rendered content.
 
@@ -126,7 +126,7 @@ Open [`src/data/frameworks.ts`](../src/data/frameworks.ts) and add a new entry t
         es: "El framework de PHP más popular, para crear aplicaciones web elegantes y completas con rapidez.",
     },
     difficulty: "Intermediate", // Same DifficultyLevel type used by languages
-    slug: "laravel", // URL segment, nested under its language: /php/laravel
+    slug: "laravel", // URL segment, nested under its language: /technologies/php/laravel
     concepts: [ /* same shape as a LanguageItem's concepts */ ],
 },
 ```

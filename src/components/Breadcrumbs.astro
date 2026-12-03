@@ -14,7 +14,7 @@ const breadcrumbs = getBreadcrumbs(Astro.url.pathname, lang);
 
 <nav class="breadcrumb" aria-label={t("nav.breadcrumb")}>
     <ol>
-        <li>
+        <li class="crumb-home">
             <a href={localizePath("/", lang)} class="crumb-link">{t("nav.home")}</a>
         </li>
 
@@ -29,7 +29,14 @@ const breadcrumbs = getBreadcrumbs(Astro.url.pathname, lang);
                             <span class="crumb-text" aria-current="page">{crumb.label}</span>
                         ) : (
                             <a href={crumb.href} class="crumb-link">
-                                {crumb.label}
+                                {crumb.short ? (
+                                    <>
+                                        <span class="full">{crumb.label}</span>
+                                        <span class="short" aria-hidden="true">{crumb.short}</span>
+                                    </>
+                                ) : (
+                                    crumb.label
+                                )}
                             </a>
                         )}
                     </li>
@@ -81,5 +88,55 @@ const breadcrumbs = getBreadcrumbs(Astro.url.pathname, lang);
     .separator {
         color: #444;
         user-select: none;
+    }
+
+    .short {
+        display: none;
+    }
+
+    /* Phones: one line, so the fixed header stays low. The logo already leads home */
+    @media (max-width: 600px) {
+        .breadcrumb .crumb-home,
+        .crumb-home + li .separator {
+            display: none;
+        }
+
+        .breadcrumb ol {
+            flex-wrap: nowrap;
+        }
+
+        .breadcrumb li {
+            flex: none;
+        }
+
+        /* Only the current page gives way: its title is right below, in the heading */
+        .breadcrumb li:last-child {
+            flex: 0 1 auto;
+            min-width: 0;
+        }
+
+        .crumb-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .short {
+            display: inline;
+        }
+
+        /* Still read in full by screen readers */
+        .full {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .crumb-link {
+            position: relative;
+        }
     }
 </style>

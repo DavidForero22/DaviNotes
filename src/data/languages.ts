@@ -34,7 +34,7 @@ export interface LanguageItem {
     intro: Localized;
     /** Accent color used on the language landing page (highlights). */
     theme: { color: string };
-    /** URL segment of the language, e.g. "java" -> /java */
+    /** URL segment of the language, e.g. "java" -> /technologies/java */
     slug: string;
     icon: string;
     difficulty: DifficultyLevel;

@@ -71,11 +71,19 @@ export function technologiesHref(lang: Lang): string {
 }
 
 /**
+ * Path of a language landing page or one of its pages, without the language prefix.
+ * Every technology hangs from the page that lists them: "/technologies/java/oop".
+ */
+export function technologyPath(slug: string, pageSlug?: string): string {
+	const path = `/${TECHNOLOGIES_SLUG}/${slug}`;
+	return pageSlug ? `${path}/${pageSlug}` : path;
+}
+
+/**
  * Builds the localized URL of a language landing page or one of its pages.
- * languageHref(java, "es") -> "/es/java"
- * languageHref(java, "es", "oop") -> "/es/java/oop"
+ * languageHref(java, "es") -> "/es/technologies/java"
+ * languageHref(java, "es", "oop") -> "/es/technologies/java/oop"
  */
 export function languageHref(item: LanguageItem, lang: Lang, pageSlug?: string): string {
-	const path = pageSlug ? `/${item.slug}/${pageSlug}` : `/${item.slug}`;
-	return localizePath(path, lang);
+	return localizePath(technologyPath(item.slug, pageSlug), lang);
 }
