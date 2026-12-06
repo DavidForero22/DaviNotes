@@ -4,13 +4,7 @@
     The logo is a copy of assets-src/icon.svg (embedded so the file is self-contained).
     No third-party logos. Regenerate the PNG with `npm run generate:icons`.
   -->
-  <defs>
-    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#2d313a"/>
-    </pattern>
-  </defs>
   <rect width="1200" height="630" fill="#0d0f14"/>
-  <rect width="1200" height="630" fill="url(#dots)"/>
 
   <rect x="70" y="95" width="440" height="440" rx="88" fill="#a78bfa"/>
   <svg x="102" y="127" width="376" height="376" viewBox="-21.5 0 392 392">
@@ -54,6 +48,5 @@
     <text x="530" y="300" font-size="116" font-weight="700" fill="#ffffff">Davi<tspan fill="#a78bfa">Notes</tspan></text>
     <text x="534" y="370" font-size="38" fill="#a1a1aa">Development notes</text>
     <text x="534" y="420" font-size="38" fill="#a1a1aa">Apuntes de desarrollo</text>
-    <text x="534" y="500" font-size="30" font-weight="700" fill="#a78bfa">davinotes.vercel.app</text>
   </g>
 </svg>
