@@ -1,11 +1,11 @@
 ---
-import DocInfoLayout from "../layouts/DocInfoLayout.astro";
-import DifficultyLegend from "./DifficultyLegend.astro";
-import LanguageRow from "./LanguageRow.astro";
-import { languages } from "../data/languages";
-import type { Lang } from "../i18n/ui";
-import { pick, useTranslations } from "../i18n/utils";
-import { getSortedCategories, languageHref } from "../utils/utils";
+import DocInfoLayout from "../../layouts/DocInfoLayout.astro";
+import DifficultyLegend from "../difficulty/DifficultyLegend.astro";
+import LanguageRow from "../languages/LanguageRow.astro";
+import { languages } from "../../data/languages";
+import type { Lang } from "../../i18n/ui";
+import { pick, useTranslations } from "../../i18n/utils";
+import { getSortedCategories, languageHref } from "../../utils/utils";
 
 /**
  * Every language and tool with notes, grouped by category, with both difficulty levels of each one.

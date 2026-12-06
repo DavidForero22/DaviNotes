@@ -1,24 +1,24 @@
 ---
 import type { MarkdownHeading } from "astro";
 import { ClientRouter } from "astro:transitions";
-import SideBar from "../components/SideBar.astro";
-import PageChange from "../components/PageChange.astro";
-import BackButton from "../components/BackButton.astro";
-import ScrollToTop from "../components/ScrollToTop.astro";
-import Breadcrumbs from "../components/Breadcrumbs.astro";
-import Footer from "../components/Footer.astro";
+import SideBar from "../components/layout/SideBar.astro";
+import PageChange from "../components/layout/PageChange.astro";
+import BackButton from "../components/layout/BackButton.astro";
+import ScrollToTop from "../components/layout/ScrollToTop.astro";
+import Breadcrumbs from "../components/layout/Breadcrumbs.astro";
+import Footer from "../components/layout/Footer.astro";
 
-import LanguagePicker from "../components/LanguagePicker.astro";
-import FontPreload from "../components/FontPreload.astro";
-import SeoHead from "../components/SeoHead.astro";
+import LanguagePicker from "../components/languages/LanguagePicker.astro";
+import FontPreload from "../components/head/FontPreload.astro";
+import SeoHead from "../components/head/SeoHead.astro";
 import "../styles/global.css";
 import "../styles/doc-layout.css";
 import type { Lang } from "../i18n/ui";
 import { normalizePath, useTranslations } from "../i18n/utils";
 import { getBreadcrumbs } from "../utils/breadcrumbs";
 import type { Course } from "../utils/course";
-import HelpModal from "../components/HelpModal.astro";
-import SiteSearch from "../components/SiteSearch.astro";
+import HelpModal from "../components/ui/HelpModal.astro";
+import SiteSearch from "../components/ui/SiteSearch.astro";
 
 interface Props {
   title: string;

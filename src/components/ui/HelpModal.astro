@@ -1,9 +1,9 @@
 ---
-import type { Lang } from "../i18n/ui";
-import { useTranslations } from "../i18n/utils";
-import DifficultyLegend from "./DifficultyLegend.astro";
-import { languages } from "../data/languages";
-import { getAllLanguageItems, linkPlaceholders } from "../utils/utils";
+import type { Lang } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+import DifficultyLegend from "../difficulty/DifficultyLegend.astro";
+import { languages } from "../../data/languages";
+import { getAllLanguageItems, linkPlaceholders } from "../../utils/utils";
 
 interface Props {
     lang: Lang;

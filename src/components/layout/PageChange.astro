@@ -9,7 +9,7 @@
 ---
 
 <script>
-	import { normalizePath, stripLang } from "../i18n/utils";
+	import { normalizePath, stripLang } from "../../i18n/utils";
 
 	/** Home 0, languages 1, a technology 2, a guide 3 (framework guides are one level deeper but count as 3). */
 	const depth = (path: string) => Math.min(stripLang(path).split("/").filter(Boolean).length, 3);

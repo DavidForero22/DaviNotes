@@ -141,9 +141,9 @@ Los scores calculados coinciden con las estimaciones iniciales del análisis pre
 
 ## 8. Dónde se muestra
 
-- **Listado de tecnologías y filas de frameworks:** los dos niveles, cada uno junto al nombre de su dimensión ([`DifficultySummary.astro`](../src/components/DifficultySummary.astro)).
-- **Ficha de cada tecnología:** los dos niveles con su score sobre 5 ([`InfoBox.astro`](../src/components/InfoBox.astro)).
-- **Leyendas** de la página de tecnologías y de la ayuda: qué significa cada nivel de cada dimensión ([`DifficultyLegend.astro`](../src/components/DifficultyLegend.astro)).
-- **Badge** de un nivel ([`DifficultyBadge.astro`](../src/components/DifficultyBadge.astro)): el nivel siempre aparece como texto y el color solo lo refuerza.
+- **Listado de tecnologías y filas de frameworks:** los dos niveles, cada uno junto al nombre de su dimensión ([`DifficultySummary.astro`](../src/components/difficulty/DifficultySummary.astro)).
+- **Ficha de cada tecnología:** los dos niveles con su score sobre 5 ([`InfoBox.astro`](../src/components/languages/InfoBox.astro)).
+- **Leyendas** de la página de tecnologías y de la ayuda: qué significa cada nivel de cada dimensión ([`DifficultyLegend.astro`](../src/components/difficulty/DifficultyLegend.astro)).
+- **Badge** de un nivel ([`DifficultyBadge.astro`](../src/components/difficulty/DifficultyBadge.astro)): el nivel siempre aparece como texto y el color solo lo refuerza.
 
 Los textos están en `src/i18n/ui.ts`, con las claves `difficulty.*` e `info.*`, en inglés y español. Por ahora no hay filtros ni ordenaciones por dificultad.

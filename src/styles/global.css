@@ -113,7 +113,7 @@ a:hover .brand-mark {
    ================================ */
 /*
  * The page moves a little in the direction of the navigation while it fades, instead of crossing the
- * whole screen: the old one leaves quickly, the new one appears as it moves (components/PageChange.astro
+ * whole screen: the old one leaves quickly, the new one appears as it moves (components/layout/PageChange.astro
  * sets `data-nav`). What stays the same, like the header and the sidebar, does not move.
  */
 @supports (view-transition-name: none) {

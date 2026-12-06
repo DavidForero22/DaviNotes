@@ -32,7 +32,7 @@ npm run generate:icons
 | `og-image.png` | PNG (or JPG), under 8 MB | **1200×630** (1.91:1) | `og:image` / X card (`summary_large_image`) when sharing any page | `og-image.svg` | `<meta property="og:image">` in `SeoHead.astro` |
 | `site.webmanifest` | JSON | — | Declares name, colors and the three manifest icons above | written by hand | `<link rel="manifest" href="/site.webmanifest">` |
 
-All `<link>`/`<meta>` tags are emitted by [`src/components/SeoHead.astro`](../src/components/SeoHead.astro),
+All `<link>`/`<meta>` tags are emitted by [`src/components/head/SeoHead.astro`](../src/components/head/SeoHead.astro),
 together with `theme-color` (`#13151a`). The file names above are referenced from there and
 from `site.webmanifest`: if you rename one, update both.
 

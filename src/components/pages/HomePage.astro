@@ -1,13 +1,13 @@
 ---
-import HomeLayout from "../layouts/HomeLayout.astro";
-import Footer from "./Footer.astro";
-import LanguagePicker from "./LanguagePicker.astro";
-import SiteSearch from "./SiteSearch.astro";
-import "../styles/global.css";
-import { languages } from "../data/languages";
-import type { Lang } from "../i18n/ui";
-import { localizePath, useTranslations } from "../i18n/utils";
-import { getAllLanguageItems, linkPlaceholders, technologiesHref } from "../utils/utils";
+import HomeLayout from "../../layouts/HomeLayout.astro";
+import Footer from "../layout/Footer.astro";
+import LanguagePicker from "../languages/LanguagePicker.astro";
+import SiteSearch from "../ui/SiteSearch.astro";
+import "../../styles/global.css";
+import { languages } from "../../data/languages";
+import type { Lang } from "../../i18n/ui";
+import { localizePath, useTranslations } from "../../i18n/utils";
+import { getAllLanguageItems, linkPlaceholders, technologiesHref } from "../../utils/utils";
 
 /**
  * The home page is a question: what do you want to learn? The search answers it, and the rest

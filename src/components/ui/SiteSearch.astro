@@ -1,7 +1,7 @@
 ---
-import type { Lang } from "../i18n/ui";
-import { normalizePath, stripLang, useTranslations } from "../i18n/utils";
-import { technologiesHref } from "../utils/utils";
+import type { Lang } from "../../i18n/ui";
+import { normalizePath, stripLang, useTranslations } from "../../i18n/utils";
+import { technologiesHref } from "../../utils/utils";
 
 /**
  * The only search of the site, placed in the header. It answers first whether a language or tool
@@ -107,7 +107,7 @@ const messages = {
 </div>
 
 <script>
-	import { CELL_SEPARATOR, type SearchIndex, type SearchSection } from "../utils/search-shared";
+	import { CELL_SEPARATOR, type SearchIndex, type SearchSection } from "../../utils/search-shared";
 
 	type Normalized = { text: string; map: number[] };
 	type Range = [number, number];

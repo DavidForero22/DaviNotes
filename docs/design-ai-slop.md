@@ -36,7 +36,7 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 ### 2. Página 404 con terminal falsa
 
-- **Dónde:** [404.astro](../src/pages/404.astro) y [NotFound.astro](../src/components/NotFound.astro).
+- **Dónde:** [404.astro](../src/pages/404.astro) y [NotFound.astro](../src/components/pages/NotFound.astro).
 - **Por qué parece genérico:** acumula varios clichés a la vez (ventana con tres puntos, resplandor en el número, degradado y botón en forma de píldora). Además no se parece al resto del sitio.
 - **Solución (hecho):** header del sitio, el icono del cuaderno, un mensaje, el buscador y un enlace al inicio.
 
@@ -45,16 +45,16 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 - **Dónde:** portada, conceptos clave, frameworks y navegación entre lecciones.
 - **Por qué parece genérico:** todo tiene la misma caja redondeada, así que nada destaca. Los conceptos son una secuencia, pero se muestran como un catálogo.
 - **Solución (hecho):**
-  - Portada (hecho): filas con icono, descripción y nivel ([LanguageRow.astro](../src/components/LanguageRow.astro)).
+  - Portada (hecho): filas con icono, descripción y nivel ([LanguageRow.astro](../src/components/languages/LanguageRow.astro)).
   - Conceptos clave (hecho): ruta numerada con la guía de instalación como paso 0; ya no hay botón de instalación al final.
   - Siguiente y anterior lección (hecho): enlaces de texto bajo una línea fina.
   - Frameworks (hecho): fuera de la ruta principal, cada uno es una fila con su descripción y su nivel; al abrirla (solo una a la vez) muestra sus lecciones como una ruta más pequeña.
 
 ### 4. Portada predecible
 
-- **Dónde:** [HomePage.astro](../src/components/HomePage.astro).
+- **Dónde:** [HomePage.astro](../src/components/pages/HomePage.astro).
 - **Por qué parece genérico:** titular centrado y subtítulo corto. La cuadrícula de tarjetas ya está al final y los niveles y por dónde empezar ya se ven; queda por decidir el aspecto de la cabecera.
-- **Solución (hecho):** la portada es una pregunta, «¿Qué quieres aprender?», con un titular enorme que sube palabra a palabra y un buscador grande que sugiere nombres. Debajo, tres frases sobre cómo funcionan los apuntes y un enlace a la página nueva «Todos los lenguajes y herramientas» ([TechnologiesPage.astro](../src/components/TechnologiesPage.astro)), donde está el listado con filtro por categoría.
+- **Solución (hecho):** la portada es una pregunta, «¿Qué quieres aprender?», con un titular enorme que sube palabra a palabra y un buscador grande que sugiere nombres. Debajo, tres frases sobre cómo funcionan los apuntes y un enlace a la página nueva «Todos los lenguajes y herramientas» ([TechnologiesPage.astro](../src/components/pages/TechnologiesPage.astro)), donde está el listado con filtro por categoría.
 
 ### 5. Rejilla de puntos de fondo
 
@@ -64,7 +64,7 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 ### 6. Animaciones sin función
 
-- **Dónde:** ya no queda aparición escalonada ni elevación en tarjetas, lecciones o frameworks. Quedan: el logotipo del menú lateral y el botón de ayuda crecen al pasar el cursor ([SideBar.astro](../src/components/SideBar.astro), [HelpModal.astro](../src/components/HelpModal.astro)), el subrayado animado de los enlaces, el botón de subir y la ventana de ayuda.
+- **Dónde:** ya no queda aparición escalonada ni elevación en tarjetas, lecciones o frameworks. Quedan: el logotipo del menú lateral y el botón de ayuda crecen al pasar el cursor ([SideBar.astro](../src/components/layout/SideBar.astro), [HelpModal.astro](../src/components/ui/HelpModal.astro)), el subrayado animado de los enlaces, el botón de subir y la ventana de ayuda.
 - **Por qué parece genérico:** se mueven sin comunicar nada. La aparición escalonada, además, retrasa la lectura.
 - **Solución (hecho):** se anima solo para responder, orientar o mostrar un cambio.
   - Logotipo: «Notes» se aclara; ya no crece.
@@ -76,7 +76,7 @@ La portada ofrece diez opciones iguales, el menú lateral once y hay que recorda
 
 ### 7. Cajas con franja lateral
 
-- **Dónde:** elemento activo del menú lateral ([global.css](../src/styles/global.css)) y recomendación de la ventana de ayuda ([HelpModal.astro](../src/components/HelpModal.astro)).
+- **Dónde:** elemento activo del menú lateral ([global.css](../src/styles/global.css)) y recomendación de la ventana de ayuda ([HelpModal.astro](../src/components/ui/HelpModal.astro)).
 - **Por qué parece genérico:** una caja redondeada con una barra de color a un lado es un recurso muy típico.
 - **Solución (hecho):** en el menú lateral las lecciones son una ruta numerada, como en el índice del lenguaje, y la activa es el número relleno. La recomendación de la ayuda es un apartado más, separado por una línea (y con el texto sobre Astro corregido).
 
