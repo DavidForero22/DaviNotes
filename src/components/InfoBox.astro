@@ -1,23 +1,48 @@
 ---
-import type { DifficultyLevel } from "../data/languages";
+import { resolveDifficulty, type DifficultyRating } from "../data/difficulty";
 import type { Lang, Localized } from "../i18n/ui";
 import { pick, useTranslations } from "../i18n/utils";
 import DifficultyBadge from "./DifficultyBadge.astro";
 
 interface Props {
 	lang: Lang;
-	difficulty: DifficultyLevel | undefined;
+	difficulty: DifficultyRating;
+	/** Name of the technology, used only in error messages. */
+	name: string;
 	prerequisites?: Localized[];
 }
 
-const { lang, difficulty, prerequisites } = Astro.props;
+const { lang, difficulty: rating, name, prerequisites } = Astro.props;
 const t = useTranslations(lang);
+const difficulty = resolveDifficulty(rating, name);
+
+const number = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const initiationScore = number.format(difficulty.initiation.score);
+const masteryScore = number.format(difficulty.mastery.score);
+/** Fundamental replaces the visible level, so the level of its score is shown next to it. */
+const initiationDetail = difficulty.isFundamental
+	? t("info.fundamentalScore", {
+			level: t(`difficulty.initiation.${difficulty.initiation.scoreLevel}`),
+			score: initiationScore,
+		})
+	: t("info.score", { score: initiationScore });
 ---
 
 <dl class="info-box">
 	<div class="info-item">
-		<dt class="label">{t("info.difficulty")}</dt>
-		<dd>{difficulty && <DifficultyBadge lang={lang} difficulty={difficulty} />}</dd>
+		<dt class="label">{t("info.initiation")}</dt>
+		<dd class="level">
+			<DifficultyBadge lang={lang} dimension="initiation" level={difficulty.initiation.level} />
+			<span class="score">{initiationDetail}</span>
+		</dd>
+	</div>
+
+	<div class="info-item">
+		<dt class="label">{t("info.mastery")}</dt>
+		<dd class="level">
+			<DifficultyBadge lang={lang} dimension="mastery" level={difficulty.mastery.level} />
+			<span class="score">{t("info.score", { score: masteryScore })}</span>
+		</dd>
 	</div>
 
 	{
@@ -52,18 +77,31 @@ const t = useTranslations(lang);
 		margin: 0;
 	}
 
+	/* Small screens: each label goes above its value, so badges and scores keep their line */
 	.info-item {
 		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.4rem;
+	}
+
+	.level {
+		display: flex;
 		align-items: center;
-		gap: 1rem;
+		gap: 0.6rem;
 		flex-wrap: wrap;
+	}
+
+	.score {
+		color: #a1a1aa;
+		font-size: 0.85rem;
+		font-variant-numeric: tabular-nums;
 	}
 
 	.label {
 		font-weight: 600;
 		color: #e0e0e0;
 		font-size: 0.9rem;
-		min-width: 100px;
 	}
 
 	.prereq-tags {
@@ -85,11 +123,19 @@ const t = useTranslations(lang);
 		border: 1px solid rgba(255, 255, 255, 0.1);
 	}
 
+	/* Wide screens: the items share a line while they fit, and wrap when they do not */
 	@media (min-width: 600px) {
 		.info-box {
 			flex-direction: row;
+			flex-wrap: wrap;
 			align-items: center;
-			justify-content: space-between;
+			gap: 1rem 2.5rem;
+		}
+
+		.info-item {
+			flex-direction: row;
+			align-items: center;
+			gap: 1rem;
 		}
 	}
 </style>

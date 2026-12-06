@@ -1,0 +1,79 @@
+---
+import { resolveDifficulty, type DifficultyRating } from "../data/difficulty";
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+import DifficultyBadge from "./DifficultyBadge.astro";
+
+/**
+ * Both difficulty dimensions in little space, for list rows: each level next to the name
+ * of its dimension, so they are never confused. Scores are only shown on the technology page.
+ */
+interface Props {
+	lang: Lang;
+	difficulty: DifficultyRating;
+	/** Name of the technology, used only in error messages. */
+	name: string;
+}
+
+const { lang, difficulty: rating, name } = Astro.props;
+const t = useTranslations(lang);
+const difficulty = resolveDifficulty(rating, name);
+---
+
+<dl class="difficulty-summary">
+	<div>
+		<dt>{t("difficulty.initiation")}</dt>
+		<dd><DifficultyBadge lang={lang} size="sm" dimension="initiation" level={difficulty.initiation.level} /></dd>
+	</div>
+	<div>
+		<dt>{t("difficulty.mastery")}</dt>
+		<dd><DifficultyBadge lang={lang} size="sm" dimension="mastery" level={difficulty.mastery.level} /></dd>
+	</div>
+</dl>
+
+<style>
+	.difficulty-summary {
+		display: grid;
+		/* Fixed badge column, so the labels line up from one row to the next */
+		grid-template-columns: auto 7.5rem;
+		align-items: center;
+		gap: 0.35rem 0.6rem;
+		margin: 0;
+	}
+
+	/* Each pair shares the grid of the list, so labels and badges line up */
+	.difficulty-summary div {
+		display: contents;
+	}
+
+	dt {
+		color: var(--text-muted, #a1a1aa);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		text-align: right;
+	}
+
+	dd {
+		margin: 0;
+	}
+
+	/* Small screens: the row puts this under the text, so the two pairs go side by side */
+	@media (max-width: 600px) {
+		.difficulty-summary {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.4rem 1rem;
+		}
+
+		.difficulty-summary div {
+			display: flex;
+			align-items: center;
+			gap: 0.4rem;
+		}
+
+		dt {
+			text-align: left;
+		}
+	}
+</style>

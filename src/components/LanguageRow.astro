@@ -1,10 +1,10 @@
 ---
-import DifficultyBadge from "./DifficultyBadge.astro";
-import type { DifficultyLevel } from "../data/languages";
+import DifficultySummary from "./DifficultySummary.astro";
+import type { DifficultyRating } from "../data/difficulty";
 import type { Lang } from "../i18n/ui";
 
 /**
- * A language or tool in the list of the technologies page: its icon, name, description and level.
+ * A language or tool in the list of the technologies page: its icon, name, description and both difficulty levels.
  * It is a list item, so the whole list is announced as such.
  */
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 	description: string;
 	href: string;
 	icon: string;
-	difficulty: DifficultyLevel;
+	difficulty: DifficultyRating;
 	lang: Lang;
 	/** Position in the list: the rows appear one after another. */
 	index?: number;
@@ -28,7 +28,7 @@ const { href, title, description, icon, difficulty, lang, index = 0 } = Astro.pr
 			<h3>{title}</h3>
 			<p>{description}</p>
 		</div>
-		<span class="level"><DifficultyBadge lang={lang} difficulty={difficulty} /></span>
+		<span class="level"><DifficultySummary lang={lang} difficulty={difficulty} name={title} /></span>
 		<span class="arrow" aria-hidden="true">&rarr;</span>
 	</a>
 </li>

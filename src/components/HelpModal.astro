@@ -1,7 +1,7 @@
 ---
 import type { Lang } from "../i18n/ui";
 import { useTranslations } from "../i18n/utils";
-import DifficultyBadge from "./DifficultyBadge.astro";
+import DifficultyLegend from "./DifficultyLegend.astro";
 import { languages } from "../data/languages";
 import { getAllLanguageItems, linkPlaceholders } from "../utils/utils";
 
@@ -44,32 +44,9 @@ const beginnerText = linkPlaceholders(t("help.beginnerText"), getAllLanguageItem
             <section>
                 <h3>{t("help.difficultyTitle")}</h3>
                 <p>{t("help.difficultyText")}</p>
-                <ul class="difficulty-list">
-                    <li>
-                        <DifficultyBadge lang={lang} difficulty="Fundamental" /> :
-                        {t("help.diff.fund")}
-                    </li>
-                    <li>
-                        <DifficultyBadge lang={lang} difficulty="Beginner" /> : {
-                            t("help.diff.beg")
-                        }
-                    </li>
-                    <li>
-                        <DifficultyBadge lang={lang} difficulty="Elementary" /> :
-                        {t("help.diff.elem")}
-                    </li>
-                    <li>
-                        <DifficultyBadge
-                            lang={lang}
-                            difficulty="Intermediate"
-                        /> : {t("help.diff.int")}
-                    </li>
-                    <li>
-                        <DifficultyBadge lang={lang} difficulty="Advanced" /> : {
-                            t("help.diff.adv")
-                        }
-                    </li>
-                </ul>
+                <div class="difficulty-legend-wrap">
+                    <DifficultyLegend lang={lang} heading="h4" />
+                </div>
             </section>
 
             <section class="beginner-recommendation">
@@ -236,20 +213,9 @@ const beginnerText = linkPlaceholders(t("help.beginnerText"), getAllLanguageItem
         margin: 0;
     }
 
-    .difficulty-list {
-        list-style: none;
-        padding: 0;
+    .difficulty-legend-wrap {
         margin-top: 1rem;
-    }
-
-    .difficulty-list li {
-        margin-bottom: 0.75rem;
-        color: #a1a1aa;
         font-size: 0.95rem;
-        line-height: 2; /* Un poco más de espacio debido al padding del badge */
-        display: flex;
-        align-items: center; /* Alinea texto y etiqueta de forma limpia */
-        gap: 0.5rem;
     }
 
     .beginner-recommendation a {

@@ -1,16 +1,5 @@
 import type { Localized } from "../i18n/ui";
-
-/**
- * Defines the specific levels of complexity assigned to learning paths.
- * These string literals are used by UI components to determine the visual styling, such as the color of difficulty badges found on landing pages.
- * Their visible labels are translated in `src/i18n/ui.ts`.
- */
-export type DifficultyLevel =
-    | "Fundamental"
-    | "Beginner"
-    | "Elementary"
-    | "Intermediate"
-    | "Advanced";
+import type { DifficultyRating } from "./difficulty";
 
 /**
  * Represents a high-level grouping of technologies, such as "Frontend" or "Backend".
@@ -37,7 +26,11 @@ export interface LanguageItem {
     /** URL segment of the language, e.g. "java" -> /technologies/java */
     slug: string;
     icon: string;
-    difficulty: DifficultyLevel;
+    /**
+     * Criteria of both difficulty dimensions, plus `isFundamental` for essential technologies.
+     * Scores and levels are derived with `resolveDifficulty` (see `docs/difficulty-system.md`).
+     */
+    difficulty: DifficultyRating;
     prerequisites: Localized[];
     concepts: Concept[];
 }
@@ -90,7 +83,10 @@ export const languages: Category[] = [
                 theme: { color: "#f7b72e" },
                 slug: "java",
                 icon: "/images/logos/language/java-logo.svg",
-                difficulty: "Intermediate",
+                difficulty: {
+                    initiation: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 4 },
+                },
                 prerequisites: [prereq.none],
                 concepts: [
                     {
@@ -135,7 +131,10 @@ export const languages: Category[] = [
                 theme: { color: "#3776ab" },
                 slug: "python",
                 icon: "/images/logos/language/python-logo.svg",
-                difficulty: "Beginner",
+                difficulty: {
+                    initiation: { prerequisites: 1, conceptualComplexity: 2, syntaxApi: 2, debuggingTools: 2, architecturePractice: 2, ecosystem: 2 },
+                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 3 },
+                },
                 prerequisites: [prereq.none],
                 concepts: [
                     {
@@ -180,7 +179,10 @@ export const languages: Category[] = [
                 theme: { color: "#777bb4" },
                 slug: "php",
                 icon: "/images/logos/language/php-logo.svg",
-                difficulty: "Elementary",
+                difficulty: {
+                    initiation: { prerequisites: 2, conceptualComplexity: 2, syntaxApi: 3, debuggingTools: 2, architecturePractice: 2, ecosystem: 3 },
+                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 3 },
+                },
                 prerequisites: [prereq.html],
                 concepts: [
                     {
@@ -233,7 +235,10 @@ export const languages: Category[] = [
                 theme: { color: "#ff5a03" },
                 slug: "astro",
                 icon: "/images/logos/language/astro-logo.svg",
-                difficulty: "Beginner",
+                difficulty: {
+                    initiation: { prerequisites: 3, conceptualComplexity: 2, syntaxApi: 2, debuggingTools: 2, architecturePractice: 3, ecosystem: 3 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 4 },
+                },
                 prerequisites: [prereq.html, prereq.css, prereq.basicJs, prereq.markdown],
                 concepts: [
                     {
@@ -275,7 +280,10 @@ export const languages: Category[] = [
                 theme: { color: "#61dafb" },
                 slug: "react",
                 icon: "/images/logos/language/react-logo.svg",
-                difficulty: "Intermediate",
+                difficulty: {
+                    initiation: { prerequisites: 3, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 4 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 5 },
+                },
                 prerequisites: [prereq.html, prereq.css, prereq.js],
                 concepts: [
                     {
@@ -317,7 +325,11 @@ export const languages: Category[] = [
                 theme: { color: "#e34c26" },
                 slug: "html",
                 icon: "/images/logos/language/html-logo.svg",
-                difficulty: "Fundamental",
+                difficulty: {
+                    initiation: { prerequisites: 1, conceptualComplexity: 1, syntaxApi: 1, debuggingTools: 2, architecturePractice: 2, ecosystem: 1 },
+                    mastery: { prerequisites: 1, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
+                    isFundamental: true,
+                },
                 prerequisites: [prereq.none],
                 concepts: [
                     {
@@ -364,7 +376,11 @@ export const languages: Category[] = [
                 theme: { color: "#f05033" },
                 slug: "git",
                 icon: "/images/logos/language/git-logo.svg",
-                difficulty: "Beginner",
+                difficulty: {
+                    initiation: { prerequisites: 1, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 3, ecosystem: 1 },
+                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 4 },
+                    isFundamental: true,
+                },
                 prerequisites: [prereq.none],
                 concepts: [
                     {
@@ -415,7 +431,10 @@ export const languages: Category[] = [
                 theme: { color: "#339933" },
                 slug: "node",
                 icon: "/images/logos/language/nodejs-logo.svg",
-                difficulty: "Intermediate",
+                difficulty: {
+                    initiation: { prerequisites: 3, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 3, architecturePractice: 4, ecosystem: 4 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 5 },
+                },
                 prerequisites: [prereq.js],
                 concepts: [
                     {
@@ -471,7 +490,10 @@ export const languages: Category[] = [
                 theme: { color: "#00758f" },
                 slug: "mysql",
                 icon: "/images/logos/language/mysql-logo.svg",
-                difficulty: "Beginner",
+                difficulty: {
+                    initiation: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 3 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 4 },
+                },
                 prerequisites: [prereq.none],
                 concepts: [
                     {
@@ -522,7 +544,10 @@ export const languages: Category[] = [
                 theme: { color: "#47a248" },
                 slug: "mongodb",
                 icon: "/images/logos/language/mongodb-logo.svg",
-                difficulty: "Beginner",
+                difficulty: {
+                    initiation: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 2, debuggingTools: 3, architecturePractice: 3, ecosystem: 4 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 4, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 4 },
+                },
                 prerequisites: [prereq.none],
                 concepts: [
                     {

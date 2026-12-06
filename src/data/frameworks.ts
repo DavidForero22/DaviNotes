@@ -1,4 +1,5 @@
-import type { Concept, DifficultyLevel } from "./languages";
+import type { Concept } from "./languages";
+import type { DifficultyRating } from "./difficulty";
 import type { Localized } from "../i18n/ui";
 
 /**
@@ -13,7 +14,8 @@ export interface Framework {
     name: string;
     /** Short text shown on the collapsed framework row. */
     desc: Localized;
-    difficulty: DifficultyLevel;
+    /** Same difficulty rating languages use (see `docs/difficulty-system.md`). */
+    difficulty: DifficultyRating;
     /** URL segment of the framework, nested under its language: "laravel" -> /php/laravel */
     slug: string;
     icon: string;
@@ -33,7 +35,10 @@ export const frameworks: Framework[] = [
             en: "The most popular PHP framework, for building elegant, full-featured web applications fast.",
             es: "El framework de PHP más popular, para crear aplicaciones web elegantes y completas con rapidez.",
         },
-        difficulty: "Intermediate",
+        difficulty: {
+            initiation: { prerequisites: 4, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 5 },
+            mastery: { prerequisites: 4, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 5 },
+        },
         icon: "/images/logos/framework/laravel-logo.svg",
         slug: "laravel",
         concepts: [

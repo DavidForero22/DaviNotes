@@ -1,7 +1,7 @@
 ---
 import DocsLayout from "./DocInfoLayout.astro";
 import InfoBox from "../components/InfoBox.astro";
-import DifficultyBadge from "../components/DifficultyBadge.astro";
+import DifficultySummary from "../components/DifficultySummary.astro";
 import LessonPath from "../components/LessonPath.astro";
 import { INSTALLATION_GUIDE_SLUG, type LanguageItem } from "../data/languages";
 import { frameworks } from "../data/frameworks";
@@ -54,6 +54,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 		<InfoBox
 			lang={lang}
 			difficulty={item.difficulty}
+			name={item.title}
 			prerequisites={item.prerequisites}
 		/>
 
@@ -83,7 +84,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 											<p>{pick(framework.desc, lang)}</p>
 										</div>
 										<span class="framework-level">
-											<DifficultyBadge lang={lang} difficulty={framework.difficulty} />
+											<DifficultySummary lang={lang} difficulty={framework.difficulty} name={framework.name} />
 										</span>
 										<svg
 											class="chevron"

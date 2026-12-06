@@ -1,14 +1,14 @@
 ---
 import DocInfoLayout from "../layouts/DocInfoLayout.astro";
-import DifficultyBadge from "./DifficultyBadge.astro";
+import DifficultyLegend from "./DifficultyLegend.astro";
 import LanguageRow from "./LanguageRow.astro";
-import { languages, type DifficultyLevel } from "../data/languages";
-import type { Lang, UIKey } from "../i18n/ui";
+import { languages } from "../data/languages";
+import type { Lang } from "../i18n/ui";
 import { pick, useTranslations } from "../i18n/utils";
 import { getSortedCategories, languageHref } from "../utils/utils";
 
 /**
- * Every language and tool with notes, grouped by category, with the level of each one.
+ * Every language and tool with notes, grouped by category, with both difficulty levels of each one.
  * The filter by category is added by the browser; without it the whole list is simply there.
  */
 interface Props {
@@ -18,14 +18,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const sections = getSortedCategories(languages);
-
-const levels: { level: DifficultyLevel; text: UIKey }[] = [
-	{ level: "Fundamental", text: "help.diff.fund" },
-	{ level: "Beginner", text: "help.diff.beg" },
-	{ level: "Elementary", text: "help.diff.elem" },
-	{ level: "Intermediate", text: "help.diff.int" },
-	{ level: "Advanced", text: "help.diff.adv" },
-];
 
 /** Position of each row in the whole page, so they appear one after another. */
 let position = 0;
@@ -74,18 +66,7 @@ let position = 0;
 
 		<section class="levels" aria-labelledby="levels-title">
 			<h2 id="levels-title">{t("technologies.levels")}</h2>
-			<dl>
-				{
-					levels.map(({ level, text }) => (
-						<div>
-							<dt>
-								<DifficultyBadge lang={lang} difficulty={level} />
-							</dt>
-							<dd>{t(text)}</dd>
-						</div>
-					))
-				}
-			</dl>
+			<DifficultyLegend lang={lang} heading="h3" />
 		</section>
 	</div>
 </DocInfoLayout>
@@ -173,30 +154,6 @@ let position = 0;
 		margin: 0 0 1rem;
 		color: white;
 		font-size: 1.5rem;
-	}
-
-	.levels dl {
-		margin: 0;
-	}
-
-	.levels dl div {
-		display: grid;
-		grid-template-columns: 11rem minmax(0, 1fr);
-		align-items: baseline;
-		gap: 0.25rem 1rem;
-		margin-bottom: 0.75rem;
-	}
-
-	.levels dd {
-		margin: 0;
-		color: #a1a1aa;
-		line-height: 1.5;
-	}
-
-	@media (max-width: 600px) {
-		.levels dl div {
-			grid-template-columns: 1fr;
-		}
 	}
 
 	@keyframes rise {

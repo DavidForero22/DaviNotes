@@ -56,6 +56,12 @@ To run this project locally, you will need **Node.js** installed. This project u
 
 Open your browser and navigate to `http://localhost:4321`.
 
+4. **Run the tests** (difficulty system and its data, with the test runner built into Node.js):
+
+```bash
+    npm test
+```
+
 ---
 
 ## How to Use
@@ -70,19 +76,19 @@ Navigating through DaviNotes is intuitive and designed for quick access to infor
 
 - **Technology Overview:** Clicking on a technology takes you to its specific DocIndexLayout. Here you will find:
 
-    - **Difficulty Level:** An estimate of the learning curve.
+    - **Difficulty:** Two separate levels, each with its score out of 5: getting started (how hard it is to start learning it) and mastery (how hard it is to know it in depth). Some technologies are marked **Fundamental** because they are essential to the learning path. See [the difficulty system](docs/difficulty-system.md).
 
     - **Prerequisites:** Concepts recommended before starting.
 
     - **Key Concepts:** A numbered path that starts with the installation guide (0) and follows the lessons in order.
 
-    - **Frameworks:** If the technology has at least one framework built on top of it (e.g. Laravel for PHP), a "Frameworks" section lists each one as a row with its description and level, right below Key Concepts. Opening a row (only one is open at a time) shows that framework's own lessons as a numbered path, each a full guide with its own learning path.
+    - **Frameworks:** If the technology has at least one framework built on top of it (e.g. Laravel for PHP), a "Frameworks" section lists each one as a row with its description and both difficulty levels, right below Key Concepts. Opening a row (only one is open at a time) shows that framework's own lessons as a numbered path, each a full guide with its own learning path.
 
 ![Language index showcase](/public/images/docs/doc-index-showcase.png)
 
 - **Documentation Pages:** Inside a topic (e.g., "Basic Syntax" or "Hooks"), you can read the detailed documentation.
 
-- **Help System:** A built-in, accessible help modal is located next to the language selector in the header of every page except the home page. It provides quick guidance for newcomers, explaining the site's purpose, a breakdown of difficulty levels, and recommended starting paths.
+- **Help System:** A built-in, accessible help modal is located next to the language selector in the header of every page except the home page. It provides quick guidance for newcomers, explaining the site's purpose, what each level of both difficulty dimensions means, and recommended starting paths.
 
 ![Language documentation showcase](/public/images/docs/doc-showcase.png)
 
@@ -109,7 +115,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
     │       │   ├───python
     │       │   └───react
     │       ├───es          # Same structure as en
-    ├───data                # Static data sources (languages.ts, frameworks.ts)
+    ├───data                # Static data sources (languages.ts, frameworks.ts) and the difficulty system (difficulty.ts)
     ├───i18n                # Interface translations (ui.ts) and language helpers (utils.ts)
     ├───layouts             # Page wrappers (HomeLayout, DocInfoLayout, DocIndexLayout)
     ├───pages
@@ -148,7 +154,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `styles/fonts.css:` The typefaces of the site, served by the site itself: Recursive for text and code, Figtree for titles. `FontPreload.astro` asks for the first two along with each page. License in [ASSETS.md](ASSETS.md).
 
-- `TechnologiesPage.astro:` The page that lists every language and tool, grouped by category, with the level of each one. The filter by category is added by the browser; without it the whole list is simply there. Each row is a `LanguageRow.astro`.
+- `TechnologiesPage.astro:` The page that lists every language and tool, grouped by category, with both difficulty levels of each one. The filter by category is added by the browser; without it the whole list is simply there. Each row is a `LanguageRow.astro`.
 
 ### 2. Core Data Model
 
@@ -160,7 +166,7 @@ The heart of the application is located at `data/languages.ts`. This file acts a
 
 - **Theming:** Defines specific colors (`#f89820`) and icons for each technology.
 
-- **Metadata:** Stores difficulty levels and prerequisites.
+- **Metadata:** Stores the difficulty criteria and prerequisites. Difficulty scores and levels are derived from the criteria by [`data/difficulty.ts`](src/data/difficulty.ts) and never stored.
 
 **Type Definitions:** The data adheres to strict TypeScript interfaces to ensure consistency across the UI. Every text a visitor reads is `Localized`, which means it is written once per language:
 
@@ -181,7 +187,7 @@ The heart of the application is located at `data/languages.ts`. This file acts a
         theme: { color: string }; // Landing page accent color
         slug: string;        // e.g., "java" -> /technologies/java
         icon: string;        // Icon for the sidebar item
-        difficulty: "Fundamental" | "Beginner" | "Elementary" | "Intermediate" | "Advanced";
+        difficulty: DifficultyRating; // Criteria of both difficulty dimensions, see docs/difficulty-system.md
         prerequisites: Localized[]; // Recommended prior knowledge
         concepts: Concept[]; // List of documentation topics
     }
@@ -202,7 +208,7 @@ By modifying this single file, you can add new categories, languages, or topics 
         language: string;    // Slug of the parent LanguageItem, e.g. "php"
         name: string;        // e.g., "Laravel" (not localized: proper nouns aren't translated)
         desc: Localized;     // Short description shown on the collapsed row
-        difficulty: "Fundamental" | "Beginner" | "Elementary" | "Intermediate" | "Advanced";
+        difficulty: DifficultyRating; // Criteria of both difficulty dimensions, see docs/difficulty-system.md
         slug: string;        // e.g., "laravel" -> /technologies/php/laravel
         concepts: Concept[]; // Same shape as a language's own concepts
     }
