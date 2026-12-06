@@ -2,7 +2,7 @@ import { INSTALLATION_GUIDE_SLUG, languages } from "../data/languages";
 import { frameworks } from "../data/frameworks";
 import type { Lang } from "../i18n/ui";
 import { localizePath, normalizePath, pick, stripLang, useTranslations } from "../i18n/utils";
-import { TECHNOLOGIES_SLUG, getAllLanguageItems } from "./utils";
+import { ABOUT_SLUG, TECHNOLOGIES_SLUG, getAllLanguageItems } from "./utils";
 
 /** `short` is the label of narrow screens, for the crumbs that have one. */
 export type Breadcrumb = { label: string; short?: string; href: string };
@@ -31,6 +31,7 @@ export function getBreadcrumbs(pathname: string, lang: Lang): Breadcrumb[] {
 
 	const getLabel = (segment: string, index: number) => {
 		if (index === 0 && inTechnologies) return t("nav.technologies");
+		if (index === 0 && segment === ABOUT_SLUG) return t("about.title");
 		if (index === 1 && item) return item.title;
 		if (index === 2 && framework) return framework.name;
 		if (segment === INSTALLATION_GUIDE_SLUG) return t("index.installGuide");

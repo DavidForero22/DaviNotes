@@ -82,6 +82,14 @@ export function getFrameworksForLanguage(frameworks: Framework[], languageSlug: 
 /** URL segment of the page that lists every language and tool. */
 export const TECHNOLOGIES_SLUG = "technologies";
 
+/** URL segment of the "Learn more" page: what the project is, and its version history. */
+export const ABOUT_SLUG = "about";
+
+/** Localized URL of the "Learn more" page. */
+export function aboutHref(lang: Lang): string {
+	return localizePath(`/${ABOUT_SLUG}`, lang);
+}
+
 /** Localized URL of the page that lists every language and tool. */
 export function technologiesHref(lang: Lang): string {
 	return localizePath(`/${TECHNOLOGIES_SLUG}`, lang);

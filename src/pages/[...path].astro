@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from "astro:content";
 import HomePage from "../components/HomePage.astro";
+import AboutPage from "../components/AboutPage.astro";
 import TechnologiesPage from "../components/TechnologiesPage.astro";
 import LessonNav from "../components/LessonNav.astro";
 import DocIndexLayout from "../layouts/DocIndexLayout.astro";
@@ -9,7 +10,7 @@ import { INSTALLATION_GUIDE_SLUG, languages, type LanguageItem } from "../data/l
 import { frameworks } from "../data/frameworks";
 import { defaultLang, type Lang } from "../i18n/ui";
 import { langs, pick, useTranslations } from "../i18n/utils";
-import { TECHNOLOGIES_SLUG, getAllLanguageItems, getFrameworksForLanguage, languageHref, technologyPath } from "../utils/utils";
+import { ABOUT_SLUG, TECHNOLOGIES_SLUG, getAllLanguageItems, getFrameworksForLanguage, languageHref, technologyPath } from "../utils/utils";
 import { descriptionFromMarkdown } from "../utils/description";
 import { getPageSections, type Course } from "../utils/course";
 
@@ -17,6 +18,7 @@ import { getPageSections, type Course } from "../utils/course";
  * Generates every page of the site for every language from a single file:
  *
  *   /                                 /es                                  -> home
+ *   /about                            /es/about                            -> what the project is, and its version history
  *   /technologies                     /es/technologies                     -> every language and tool
  *   /technologies/java                /es/technologies/java                -> language landing page
  *   /technologies/java/oop            /es/technologies/java/oop            -> guide (Markdown)
@@ -40,6 +42,7 @@ type DiscoverFrameworksLink = { href: string; languageName: string };
 type Props =
 	| { kind: "home"; lang: Lang }
 	| { kind: "technologies"; lang: Lang }
+	| { kind: "about"; lang: Lang }
 	| { kind: "index"; lang: Lang; item: LanguageItem }
 	| {
 			kind: "doc";
@@ -202,7 +205,12 @@ export async function getStaticPaths() {
 			props: { kind: "technologies", lang } as const,
 		};
 
-		return [home, technologies, ...languagePages];
+		const about = {
+			params: { path: `${prefix(lang)}${ABOUT_SLUG}` },
+			props: { kind: "about", lang } as const,
+		};
+
+		return [home, technologies, about, ...languagePages];
 	});
 }
 
@@ -216,6 +224,8 @@ const sections = getPageSections(rendered?.headings ?? []);
 {props.kind === "home" && <HomePage lang={props.lang} />}
 
 {props.kind === "technologies" && <TechnologiesPage lang={props.lang} />}
+
+{props.kind === "about" && <AboutPage lang={props.lang} />}
 
 {props.kind === "index" && <DocIndexLayout item={props.item} lang={props.lang} />}
 

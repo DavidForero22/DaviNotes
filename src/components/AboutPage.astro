@@ -1,0 +1,293 @@
+---
+import DocInfoLayout from "../layouts/DocInfoLayout.astro";
+import { changelog, isMajorVersion } from "../data/changelog";
+import type { Lang } from "../i18n/ui";
+import { pick, useTranslations } from "../i18n/utils";
+
+/**
+ * What the project is, and the history of its versions. Each version shows a short summary and
+ * can be expanded to see its changes; without JavaScript the changes are simply open.
+ */
+interface Props {
+	lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const formatDate = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" });
+const releases = changelog.map((release, index) => ({
+	...release,
+	id: `release-${release.version.replace(".", "-")}`,
+	major: isMajorVersion(release.version),
+	/** `<time>` needs the machine-readable date; the one shown is localized. */
+	label: release.date ? formatDate.format(new Date(`${release.date}T12:00:00`)) : t("about.inDevelopment"),
+	index,
+}));
+---
+
+<DocInfoLayout title={t("about.title")} description={t("about.description")} lang={lang}>
+	<div class="about">
+		<h1>
+			<span class="mask"><span>{t("about.title")}</span></span>
+		</h1>
+		<p class="lead">{t("about.lead")}</p>
+		<p class="text">{t("about.text1")}</p>
+		<p class="text">{t("about.text2")}</p>
+
+		<section class="changelog" aria-labelledby="changelog-title">
+			<h2 id="changelog-title">{t("about.changelog")}</h2>
+
+			<ol class="timeline">
+				{
+					releases.map((release) => (
+						<li class:list={["release", { major: release.major }]}>
+							<div class="head">
+								<h3>v{release.version}</h3>
+								{release.date ? (
+									<time class="date" datetime={release.date}>
+										{release.label}
+									</time>
+								) : (
+									<span class="date">{release.label}</span>
+								)}
+							</div>
+							<p class="intro">{pick(release.intro, lang)}</p>
+
+							<button class="more" type="button" aria-expanded="false" aria-controls={`${release.id}-changes`} hidden>
+								{t("about.showChanges")}
+								<svg class="chevron" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+									<path d="M6 9l6 6 6-6" />
+								</svg>
+							</button>
+
+							<div class="changes" id={`${release.id}-changes`}>
+								<div class="changes-inner">
+									<ul>
+										{release.changes.map((change) => (
+											<li>{pick(change, lang)}</li>
+										))}
+									</ul>
+								</div>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</section>
+	</div>
+</DocInfoLayout>
+
+<style>
+	.about h1 {
+		margin: 0;
+		font-size: clamp(2rem, 6vw, 3.4rem);
+		font-weight: 800;
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+
+	/* The title rises into view from under its own line */
+	.mask {
+		display: block;
+		overflow: hidden;
+		padding-bottom: 0.08em;
+	}
+
+	.mask > span {
+		display: block;
+		transform: translateY(105%);
+		animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+	}
+
+	.lead {
+		max-width: 56ch;
+		margin: 0.9rem 0 0;
+		color: #e0e0e0;
+		font-size: 1.15rem;
+		font-weight: 600;
+	}
+
+	.text {
+		max-width: 62ch;
+		margin: 0.9rem 0 0;
+		color: #a1a1aa;
+	}
+
+	.changelog {
+		margin-top: 3.5rem;
+	}
+
+	.changelog h2 {
+		margin: 0 0 1.5rem;
+		color: white;
+		font-size: 1.5rem;
+	}
+
+	.timeline {
+		list-style: none;
+		margin: 0;
+		padding: 0 0 0 1.5rem;
+		border-left: 2px solid #23262d;
+		display: grid;
+		gap: 2rem;
+	}
+
+	.release {
+		position: relative;
+		margin: 0;
+	}
+
+	/* Minor versions: an empty dot. Major versions: a filled one */
+	.release::before {
+		content: "";
+		position: absolute;
+		left: calc(-1.5rem - 6px);
+		top: 0.55rem;
+		width: 10px;
+		height: 10px;
+		box-sizing: border-box;
+		border-radius: 50%;
+		border: 2px solid #a78bfa;
+		background: var(--dark-bg, #13151a);
+	}
+
+	.release.major::before {
+		background: #a78bfa;
+	}
+
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.75rem;
+	}
+
+	.head h3 {
+		margin: 0;
+		font-size: 1.35rem;
+		font-weight: 800;
+		letter-spacing: -0.02em;
+	}
+
+	.date {
+		color: #8b8b97;
+		font-size: 0.85rem;
+	}
+
+	.intro {
+		margin: 0.35rem 0 0.6rem;
+		max-width: 62ch;
+		color: #c9c9d3;
+	}
+
+	.more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: #a78bfa;
+		font: inherit;
+		font-size: 0.85rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.more:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.more:focus-visible {
+		outline: 2px solid #a78bfa;
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+
+	.chevron {
+		flex: none;
+		transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	[aria-expanded="true"] .chevron {
+		transform: rotate(180deg);
+	}
+
+	.changes-inner ul {
+		margin: 0.6rem 0 0;
+		padding-left: 1.1rem;
+		display: grid;
+		gap: 0.3rem;
+		color: #a1a1aa;
+		font-size: 0.92rem;
+	}
+
+	.changes-inner li {
+		margin: 0;
+	}
+
+	/* With JavaScript the changes start closed and open downwards: the row goes from 0fr to 1fr */
+	:global(.js) .changes {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		transition:
+			grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+			opacity 0.25s ease;
+	}
+
+	:global(.js) .changes.open {
+		grid-template-rows: 1fr;
+		opacity: 1;
+	}
+
+	:global(.js) .changes-inner {
+		overflow: hidden;
+		min-height: 0;
+	}
+
+	@keyframes rise {
+		to {
+			transform: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mask > span {
+			transform: none;
+			animation: none;
+		}
+
+		.chevron,
+		:global(.js) .changes {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	/** Re-runs after every page swap, since the router replaces the DOM without reloading. */
+	document.addEventListener("astro:page-load", () => {
+		document.documentElement.classList.add("js");
+
+		document.querySelectorAll<HTMLButtonElement>(".release .more").forEach((button) => {
+			if (button.dataset.ready) return;
+			button.dataset.ready = "true";
+			button.hidden = false;
+
+			const panel = document.getElementById(button.getAttribute("aria-controls") ?? "");
+			if (!panel) return;
+			panel.setAttribute("inert", "");
+
+			button.addEventListener("click", () => {
+				const open = button.getAttribute("aria-expanded") !== "true";
+				button.setAttribute("aria-expanded", String(open));
+				panel.classList.toggle("open", open);
+				panel.toggleAttribute("inert", !open);
+			});
+		});
+	});
+</script>
