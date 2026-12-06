@@ -38,7 +38,7 @@ To run this project locally, you will need **Node.js** installed. This project u
 1. **Clone the repository:**
 
 ```bash
-    git clone https://github.com/your-username/davinotes.git
+    git clone https://github.com/DavidForero22/DaviNotes.git
     cd davinotes
 ```
 

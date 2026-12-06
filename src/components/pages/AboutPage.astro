@@ -31,9 +31,18 @@ const releases = changelog.map((release, index) => ({
 		<h1>
 			<span class="mask"><span>{t("about.title")}</span></span>
 		</h1>
-		<p class="lead">{t("about.lead")}</p>
+		<h2>{t("about.lead")}</h2>
 		<p class="text">{t("about.text1")}</p>
 		<p class="text">{t("about.text2")}</p>
+
+		<section class="open-source" aria-labelledby="open-source-title">
+			<h2 id="open-source-title">{t("about.openSourceTitle")}</h2>
+			<p class="text">{t("about.openSourceText")}</p>
+			<a class="repo-link" href="https://github.com/DavidForero22/DaviNotes" target="_blank" rel="noopener noreferrer">
+				{t("about.openSourceLink")}
+				<span aria-hidden="true">↗</span>
+			</a>
+		</section>
 
 		<section class="changelog" aria-labelledby="changelog-title">
 			<h2 id="changelog-title">{t("about.changelog")}</h2>
@@ -113,6 +122,36 @@ const releases = changelog.map((release, index) => ({
 		max-width: 90ch;
 		margin: 0.9rem 0 0;
 		color: #a1a1aa;
+	}
+
+	.open-source {
+		margin-top: 3rem;
+	}
+
+	.open-source h2,
+	.changelog h2 {
+		margin: 0 0 0.6rem;
+		color: white;
+		font-size: 1.5rem;
+	}
+
+	.repo-link {
+		display: inline-block;
+		margin-top: 0.9rem;
+		color: #a78bfa;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.repo-link:hover {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.repo-link:focus-visible {
+		outline: 2px solid #a78bfa;
+		outline-offset: 3px;
+		border-radius: 4px;
 	}
 
 	.changelog {
