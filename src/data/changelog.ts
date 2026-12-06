@@ -24,6 +24,7 @@ export function isMajorVersion(version: string): boolean {
 export const changelog: Release[] = [
 	{
 		version: "2.0",
+		date: "2026-12-06",
 		intro: {
 			en: "A redesign of the whole site: new navigation and home page, fewer cards and animations, new typography and a difficulty system with two dimensions and a breakdown.",
 			es: "Rediseño de toda la web: navegación y portada nuevas, menos tarjetas y animaciones, nuevas tipografías y un sistema de dificultad con dos dimensiones y desglose.",
