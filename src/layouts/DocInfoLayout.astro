@@ -3,6 +3,7 @@ import type { MarkdownHeading } from "astro";
 import { ClientRouter } from "astro:transitions";
 import SideBar from "../components/SideBar.astro";
 import PageChange from "../components/PageChange.astro";
+import BackButton from "../components/BackButton.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Footer from "../components/Footer.astro";
@@ -47,6 +48,12 @@ const crumbs = [
   { label: t("nav.home"), href: homeHref },
   ...getBreadcrumbs(Astro.url.pathname, lang),
 ].filter((crumb) => !crumb.href.includes("#"));
+
+/** The hierarchy has one parent per page (a guide's is its technology): the back button goes there. */
+const trail = [{ label: t("nav.home"), href: homeHref }, ...getBreadcrumbs(Astro.url.pathname, lang)];
+const parent = trail.length > 1 ? trail[trail.length - 2] : undefined;
+/** A framework has no page of its own: its crumb leads to the section of its language, so that is the name. */
+const parentName = parent?.href.includes("#") ? trail[trail.length - 3].label : parent?.label;
 
 const jsonLd: Record<string, unknown>[] = [
   {
@@ -180,6 +187,7 @@ if (type === "article") {
       </div>
     </div>
 
+    {parent && <BackButton lang={lang} href={parent.href} name={parentName ?? parent.label} beside={Boolean(course)} />}
     <ScrollToTop lang={lang} />
 
     <script>

@@ -1,0 +1,125 @@
+---
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+
+interface Props {
+	lang: Lang;
+	/** The page one level up in the hierarchy: Home < Languages and tools < a technology < its guides. */
+	href: string;
+	/** Name of that page, for the accessible label and the tooltip. */
+	name: string;
+	/** The guide has a fixed sidebar on wide screens: the button sits next to it, not over it. */
+	beside?: boolean;
+}
+
+const { lang, href, name, beside = false } = Astro.props;
+const t = useTranslations(lang);
+const label = t("nav.backTo", { name });
+---
+
+<a href={href} class:list={["back-btn", { beside }]} aria-label={label} title={label}>
+	<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M15 5l-7 7 7 7"></path>
+	</svg>
+</a>
+
+<style>
+	/* A half circle on the left edge, a link to the parent page., centered vertically. Resting, it only peeks out; it comes out fully
+	   on hover and on keyboard focus. The invisible ::after makes the touch target at least 44px. */
+	.back-btn {
+		--d: 64px;
+		--peek: 0.62; /* how much of the half circle shows at rest */
+		position: fixed;
+		left: 0;
+		top: 50%;
+		z-index: 40;
+		width: calc(var(--d) / 2);
+		height: var(--d);
+		margin-top: calc(var(--d) / -2);
+		padding: 0;
+		border: 0;
+		border-radius: 0 var(--d) var(--d) 0;
+		display: grid;
+		place-items: center;
+		background: #c4b5fd;
+		color: #1e2127;
+		cursor: pointer;
+		box-shadow: 0 0 0 rgba(196, 181, 253, 0);
+		transform: translateX(calc(-1 * (1 - var(--peek)) * 100%));
+		transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+		text-decoration: none;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.back-btn::after {
+		content: "";
+		position: absolute;
+		inset: -0.5rem -0.75rem -0.5rem 0;
+	}
+
+	.back-btn svg {
+		width: calc(var(--d) * 0.3);
+		height: calc(var(--d) * 0.3);
+		display: block;
+		/* The arrow sits in the part that stays visible at rest */
+		margin-right: calc(var(--d) * 0.04);
+		transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.back-btn:focus-visible {
+		outline: 2px solid #ffffff;
+		outline-offset: 3px;
+		transform: translateX(0);
+		box-shadow: 6px 0 28px rgba(196, 181, 253, 0.28);
+	}
+
+	.back-btn:focus-visible svg {
+		transform: translateX(-3px);
+	}
+
+	@media (hover: hover) {
+		.back-btn:hover {
+			transform: translateX(0);
+			box-shadow: 6px 0 28px rgba(196, 181, 253, 0.28);
+		}
+
+		.back-btn:hover svg {
+			transform: translateX(-3px);
+		}
+	}
+
+	.back-btn:active {
+		transform: translateX(0) scale(0.94);
+		transform-origin: left center;
+	}
+
+	/* Guides: the sidebar takes the first 250px on wide screens */
+	@media (min-width: 847px) {
+		.back-btn.beside {
+			left: 250px;
+		}
+	}
+
+	/* Small screens: smaller, and less of it shows at rest so it never covers the text (20px of margin) */
+	@media (max-width: 600px) {
+		.back-btn {
+			--d: 52px;
+			--peek: 0.55;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.back-btn {
+			border: 2px solid ButtonText;
+			background: ButtonFace;
+			color: ButtonText;
+			forced-color-adjust: none;
+		}
+	}
+
+	@media print {
+		.back-btn {
+			display: none;
+		}
+	}
+</style>
