@@ -263,8 +263,18 @@ const messages = {
 			let word = 0;
 			let count = suggestions[0].length;
 			let direction = -1;
+			let stopped = false;
+			// Moving text that starts by itself must be stoppable (WCAG 2.2.2): it stops as soon as the
+			// field is used, and by itself after going once through every suggestion
+			const stop = () => {
+				if (stopped) return;
+				stopped = true;
+				ghost.textContent = suggestions[word];
+			};
+			input.addEventListener("focus", stop, { signal });
+			input.addEventListener("input", stop, { signal });
 			const tick = () => {
-				if (signal.aborted) return;
+				if (signal.aborted || stopped) return;
 				count += direction;
 				ghost.textContent = suggestions[word].slice(0, count);
 				let wait = 90;
@@ -272,6 +282,7 @@ const messages = {
 					direction = 1;
 					word = (word + 1) % suggestions.length;
 					wait = 350;
+					if (word === 0) return stop();
 				} else if (direction === 1 && count === suggestions[word].length) {
 					direction = -1;
 					wait = 1400;
@@ -747,7 +758,8 @@ const messages = {
 		margin-left: 3px;
 		vertical-align: -0.12em;
 		background: #a78bfa;
-		animation: blink 1s steps(1) infinite;
+		/* A few blinks, then the cursor stays on: blinking that never ends cannot be stopped */
+		animation: blink 1s steps(1) 5;
 	}
 
 	input:not(:placeholder-shown) ~ .ghost {

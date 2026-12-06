@@ -53,6 +53,8 @@ html {
 	*::after {
 		animation-duration: 0.01ms !important;
 		animation-delay: 0s !important;
+		/* An endless animation must not turn into a flicker at 0.01ms */
+		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 	}
 }

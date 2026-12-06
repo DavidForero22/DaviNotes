@@ -149,18 +149,18 @@ const beginnerText = linkPlaceholders(t("help.beginnerText"), getAllLanguageItem
         margin: auto;
     }
 
+    /* No blur: blurring what is behind while the backdrop fades makes the animation stutter */
     .help-modal::backdrop {
         background: rgba(0, 0, 0, 0.7);
-        backdrop-filter: blur(3px);
     }
 
-    /* The window itself is animated by the script, from the button; the backdrop only fades */
+    /* The window itself is animated by the script; the backdrop only fades */
     .help-modal[open]::backdrop {
-        animation: backdrop-fade-in 0.16s ease;
+        animation: backdrop-fade-in 0.22s ease-out;
     }
 
     .help-modal.closing::backdrop {
-        animation: backdrop-fade-out 0.16s ease forwards;
+        animation: backdrop-fade-out 0.15s ease-in forwards;
     }
 
     @keyframes backdrop-fade-in {
@@ -265,11 +265,12 @@ const beginnerText = linkPlaceholders(t("help.beginnerText"), getAllLanguageItem
 
 <script>
     /**
-     * Opens and closes the help window. It grows from the "?" button and shrinks back into it,
-     * so it is clear where it comes from and where it can be found again.
+     * Opens and closes the help window: it grows a little while it fades in, in the center of the
+     * screen, and shrinks back while it fades out. Only transform and opacity are animated, so the
+     * browser can do it on the graphics card without recalculating the page.
      */
     const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
-    const SMALL = { opacity: 0, transform: "scale(0.6)" };
+    const SMALL = { opacity: 0, transform: "scale(0.88)" };
     const FULL = { opacity: 1, transform: "none" };
 
     document.addEventListener("astro:page-load", () => {
@@ -282,19 +283,11 @@ const beginnerText = linkPlaceholders(t("help.beginnerText"), getAllLanguageItem
         const duration = (ms: number) => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms);
         let closing = false;
 
-        /** Points the scaling of the window at the button. Must be measured while it has no transform. */
-        const aimAtButton = () => {
-            const from = btn.getBoundingClientRect();
-            const box = modal.getBoundingClientRect();
-            modal.style.transformOrigin = `${from.left + from.width / 2 - box.left}px ${from.top + from.height / 2 - box.top}px`;
-        };
-
         // Abrir Modal y bloquear scroll
         btn.addEventListener("click", () => {
             document.body.style.overflow = "hidden"; // Bloquea el scroll de la página
             modal.showModal();
-            aimAtButton();
-            modal.animate([SMALL, FULL], { duration: duration(200), easing: EASE });
+            modal.animate([SMALL, FULL], { duration: duration(220), easing: EASE });
         });
 
         // Función para cerrar con animación y restaurar scroll
@@ -302,8 +295,7 @@ const beginnerText = linkPlaceholders(t("help.beginnerText"), getAllLanguageItem
             if (closing || !modal.open) return;
             closing = true;
             modal.classList.add("closing");
-            aimAtButton();
-            const animation = modal.animate([FULL, SMALL], { duration: duration(160), easing: "ease-in", fill: "forwards" });
+            const animation = modal.animate([FULL, SMALL], { duration: duration(150), easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" });
             const finish = () => {
                 if (!closing) return;
                 closing = false;
