@@ -3,7 +3,7 @@
    ========================================= */
 .layout-container {
     /* Width of the content column; the header is aligned to it */
-    --column: 56rem;
+    --column: 76rem;
     display: grid;
     /* minmax(0, …) lets wide code blocks scroll instead of stretching the column */
     grid-template-columns: 250px minmax(0, 1fr);
@@ -30,10 +30,10 @@
     grid-template-columns: minmax(0, 1fr);
 }
 
-/* Guides: text lines stay around 75-80 characters, while code and tables use the whole column */
+/* Guides: text lines stay around 80 characters, while code, tables and boxes use the whole column */
 .layout-container:not(.no-sidebar) .page-content > :is(p, ul, ol, blockquote),
 .layout-container:not(.no-sidebar) .page-content > [lang] > :is(p, ul, ol, blockquote) {
-    max-width: 66ch;
+    max-width: 74ch;
 }
 
 /* Recursive is wide: guide text is a notch smaller so lines keep a comfortable length */
@@ -92,7 +92,7 @@ pre.astro-code {
 
 .doc-img img {
     width: 100%;
-    max-width: 864px;
+    max-width: 1000px;
     height: auto;
 }
 
