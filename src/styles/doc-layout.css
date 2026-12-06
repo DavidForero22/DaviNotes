@@ -30,10 +30,10 @@
     grid-template-columns: minmax(0, 1fr);
 }
 
-/* Guides: text lines stay around 80 characters, while code, tables and boxes use the whole column */
+/* Guides: text lines stay below 100 characters, while code, tables and boxes use the whole column */
 .layout-container:not(.no-sidebar) .page-content > :is(p, ul, ol, blockquote),
 .layout-container:not(.no-sidebar) .page-content > [lang] > :is(p, ul, ol, blockquote) {
-    max-width: 74ch;
+    max-width: 95ch;
 }
 
 /* Recursive is wide: guide text is a notch smaller so lines keep a comfortable length */
@@ -76,7 +76,7 @@ pre.astro-code {
 .intro {
     color: #a1a1aa;
     font-size: 1.1rem;
-    max-width: 60ch;
+    max-width: 90ch;
 }
 
 .divider,
