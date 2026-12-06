@@ -1,5 +1,5 @@
 ---
-import { resolveDifficulty, type DifficultyRating } from "../data/difficulty";
+import { CRITERIA, MAX_SCORE, resolveDifficulty, type DifficultyRating } from "../data/difficulty";
 import type { Lang, Localized } from "../i18n/ui";
 import { pick, useTranslations } from "../i18n/utils";
 import DifficultyBadge from "./DifficultyBadge.astro";
@@ -16,6 +16,7 @@ const { lang, difficulty: rating, name, prerequisites } = Astro.props;
 const t = useTranslations(lang);
 const difficulty = resolveDifficulty(rating, name);
 
+const levels = Array.from({ length: MAX_SCORE }, (_, index) => index + 1);
 const number = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const initiationScore = number.format(difficulty.initiation.score);
 const masteryScore = number.format(difficulty.mastery.score);
@@ -28,26 +29,73 @@ const initiationDetail = difficulty.isFundamental
 	: t("info.score", { score: initiationScore });
 ---
 
-<dl class="info-box">
-	<div class="info-item">
-		<dt class="label">{t("info.initiation")}</dt>
-		<dd class="level">
-			<DifficultyBadge lang={lang} dimension="initiation" level={difficulty.initiation.level} />
-			<span class="score">{initiationDetail}</span>
-		</dd>
-	</div>
+<div class="info-box">
+	<button
+		class="difficulty-toggle"
+		type="button"
+		aria-expanded="false"
+		aria-controls="difficulty-breakdown"
+	>
+		<span class="info-item">
+			<span class="label">{t("info.initiation")}</span>
+			<span class="level">
+				<DifficultyBadge lang={lang} dimension="initiation" level={difficulty.initiation.level} />
+				<span class="score">{initiationDetail}</span>
+			</span>
+		</span>
 
-	<div class="info-item">
-		<dt class="label">{t("info.mastery")}</dt>
-		<dd class="level">
-			<DifficultyBadge lang={lang} dimension="mastery" level={difficulty.mastery.level} />
-			<span class="score">{t("info.score", { score: masteryScore })}</span>
-		</dd>
+		<span class="info-item">
+			<span class="label">{t("info.mastery")}</span>
+			<span class="level">
+				<DifficultyBadge lang={lang} dimension="mastery" level={difficulty.mastery.level} />
+				<span class="score">{t("info.score", { score: masteryScore })}</span>
+			</span>
+		</span>
+
+		<span class="hint">
+			{t("info.breakdown")}
+			<svg class="chevron" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+				<path d="M6 9l6 6 6-6"></path>
+			</svg>
+		</span>
+	</button>
+
+	<div class="breakdown" id="difficulty-breakdown" inert>
+		<div class="breakdown-inner">
+			<table>
+				<caption class="sr-only">{t("info.breakdownTitle")}</caption>
+				<thead>
+					<tr>
+						<th scope="col">{t("info.criterion")}</th>
+						<th scope="col">{t("difficulty.initiation")}</th>
+						<th scope="col">{t("difficulty.mastery")}</th>
+					</tr>
+				</thead>
+				<tbody>
+					{
+						CRITERIA.map((criterion) => (
+							<tr>
+								<th scope="row">{t(`difficulty.criteria.${criterion}`)}</th>
+								{[difficulty.initiation.criteria[criterion], difficulty.mastery.criteria[criterion]].map((value) => (
+									<td>
+										<span class="dots" role="img" aria-label={t("info.criterionScore", { score: value })}>
+											{levels.map((n) => (
+												<i class:list={{ on: n <= value }}></i>
+											))}
+										</span>
+									</td>
+								))}
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+		</div>
 	</div>
 
 	{
 		prerequisites && (
-			<div class="info-item">
+			<dl class="info-item prerequisites">
 				<dt class="label">{t("info.prerequisites")}</dt>
 				<dd>
 					<ul class="prereq-tags">
@@ -56,10 +104,29 @@ const initiationDetail = difficulty.isFundamental
 						))}
 					</ul>
 				</dd>
-			</div>
+			</dl>
 		)
 	}
-</dl>
+</div>
+
+<script>
+	/** Re-runs after every page swap, since the router replaces the DOM without reloading. */
+	document.addEventListener("astro:page-load", () => {
+		document.querySelectorAll<HTMLButtonElement>(".difficulty-toggle").forEach((button) => {
+			if (button.dataset.ready) return;
+			button.dataset.ready = "true";
+			const panel = document.getElementById(button.getAttribute("aria-controls") ?? "");
+			if (!panel) return;
+
+			button.addEventListener("click", () => {
+				const open = button.getAttribute("aria-expanded") !== "true";
+				button.setAttribute("aria-expanded", String(open));
+				panel.classList.toggle("open", open);
+				panel.toggleAttribute("inert", !open);
+			});
+		});
+	});
+</script>
 
 <style>
 	/* No box: a rule above, and the divider that follows closes it */
@@ -77,12 +144,58 @@ const initiationDetail = difficulty.isFundamental
 		margin: 0;
 	}
 
+	/* The whole difficulty line is the button that opens the breakdown */
+	.difficulty-toggle {
+		font: inherit;
+		color: inherit;
+		text-align: left;
+		background: none;
+		border: 0;
+		cursor: pointer;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1rem;
+		padding: 0.6rem 0.75rem;
+		margin: -0.6rem -0.75rem;
+		border-radius: 10px;
+		transition: background-color 0.2s ease;
+	}
+
+	.difficulty-toggle:hover {
+		background-color: rgba(167, 139, 250, 0.07);
+	}
+
+	.difficulty-toggle:focus-visible {
+		outline: 2px solid #a78bfa;
+		outline-offset: 2px;
+	}
+
+	.hint {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		color: #a78bfa;
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	.chevron {
+		flex: none;
+		transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	[aria-expanded="true"] .chevron {
+		transform: rotate(180deg);
+	}
+
 	/* Small screens: each label goes above its value, so badges and scores keep their line */
 	.info-item {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 0.4rem;
+		margin: 0;
 	}
 
 	.level {
@@ -123,11 +236,116 @@ const initiationDetail = difficulty.isFundamental
 		border: 1px solid rgba(255, 255, 255, 0.1);
 	}
 
-	/* Wide screens: the items share a line while they fit, and wrap when they do not */
+	/* Opens downwards: the row goes from 0fr to 1fr, so the height needs no measuring */
+	.breakdown {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		/* The flex gap would leave an empty strip while closed, so it is cancelled until it opens */
+		margin-top: -1rem;
+		transition:
+			grid-template-rows 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+			margin-top 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+			opacity 0.25s ease;
+	}
+
+	.breakdown.open {
+		grid-template-rows: 1fr;
+		margin-top: 0;
+		opacity: 1;
+	}
+
+	.breakdown-inner {
+		overflow: hidden;
+		min-height: 0;
+	}
+
+	/* The site's global table styles (borders, fills, block display) are reset here */
+	table {
+		display: table;
+		overflow: visible;
+		width: 100%;
+		max-width: 34rem;
+		border-collapse: collapse;
+		font-size: 0.85rem;
+		margin: 0;
+	}
+
+	tr:hover {
+		background-color: transparent;
+	}
+
+	th,
+	td {
+		border: 0;
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+		background: none;
+		padding: 0.5rem 0;
+		text-align: left;
+		font-weight: 400;
+		color: #d4d4d8;
+	}
+
+	thead th {
+		border-top: 0;
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: #6b6b78;
+		padding: 0 0 0.5rem;
+	}
+
+	thead th:not(:first-child),
+	td {
+		text-align: right;
+		width: 6.5rem;
+	}
+
+	td {
+		padding-left: 0.5rem;
+	}
+
+	.dots {
+		justify-content: flex-end;
+	}
+
+	.dots {
+		display: inline-flex;
+		gap: 3px;
+	}
+
+	.dots i {
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 50%;
+		background: #2d3038;
+	}
+
+	.dots i.on {
+		background: #a78bfa;
+	}
+
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.breakdown,
+		.chevron {
+			transition: none;
+		}
+	}
+
+	/* Wide screens: label and value share a line */
 	@media (min-width: 600px) {
-		.info-box {
+		.difficulty-toggle {
 			flex-direction: row;
-			flex-wrap: wrap;
 			align-items: center;
 			gap: 1rem 2.5rem;
 		}
