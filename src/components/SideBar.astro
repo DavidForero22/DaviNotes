@@ -1,7 +1,7 @@
 ---
 import type { MarkdownHeading } from "astro";
 import type { Lang } from "../i18n/ui";
-import { localizePath, useTranslations } from "../i18n/utils";
+import { useTranslations } from "../i18n/utils";
 import type { Course } from "../utils/course";
 
 /**
@@ -18,18 +18,13 @@ interface Props {
 
 const { course, sections, sectionsLang, lang } = Astro.props;
 const t = useTranslations(lang);
-const homeHref = localizePath("/", lang);
 ---
 
 <div class="sidebar-overlay"></div>
 
 <aside class="sidebar" id="site-sidebar">
 	<div class="sidebar-header">
-		<div class="logo">
-			<a href={homeHref} title={t("nav.goHome")}
-				>Davi<span class="brand-mark">Notes</span></a
-			>
-		</div>
+		<div class="logo">{t("nav.index")}</div>
 
 		<button id="sidebar-close" aria-label={t("nav.closeMenu")}>
 			<svg
@@ -186,18 +181,13 @@ const homeHref = localizePath("/", lang);
 	}
 
 	/* =========================================
-     Branding & Logo
+     Title of the sidebar
      ========================================= */
 	.logo {
 		font-size: 1.5rem;
 		font-weight: bold;
 		color: #fff;
 		padding-left: 0.5rem;
-	}
-
-	.logo a {
-		text-decoration: none;
-		color: inherit;
 	}
 
 	/* =========================================

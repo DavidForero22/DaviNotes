@@ -109,14 +109,208 @@ a:hover .brand-mark {
 /* ================================
    Page change
    ================================ */
-/* After a navigation only the content fades in (see components/PageChange.astro) */
-html[data-navigated] .page-content {
-	animation: content-in 0.15s ease-out;
+/*
+ * The page moves a little in the direction of the navigation while it fades, instead of crossing the
+ * whole screen: the old one leaves quickly, the new one appears as it moves (components/PageChange.astro
+ * sets `data-nav`). What stays the same, like the header and the sidebar, does not move.
+ */
+@supports (view-transition-name: none) {
+	:root {
+		--shift: 28px;
+		--dir: 0;
+	}
+
+	html[data-nav="forward"] {
+		--dir: 1;
+	}
+
+	html[data-nav="back"] {
+		--dir: -1;
+	}
+
+	@media (max-width: 600px) {
+		:root {
+			--shift: 18px;
+		}
+	}
+
+	::view-transition-group(root) {
+		animation-duration: 0s;
+	}
+
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		mix-blend-mode: normal;
+		animation-fill-mode: both;
+	}
+
+	::view-transition-old(root) {
+		animation: page-out 0.14s cubic-bezier(0.4, 0, 1, 1) both;
+	}
+
+	::view-transition-new(root) {
+		animation: page-in 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) 0.08s both;
+	}
+
+	@keyframes page-out {
+		to {
+			opacity: 0;
+			transform: translateX(calc(var(--dir) * var(--shift) * -1));
+		}
+	}
+
+	@keyframes page-in {
+		from {
+			opacity: 0;
+			transform: translateX(calc(var(--dir) * var(--shift)));
+		}
+	}
+
+	/*
+	 * When the sidebar appears or leaves (a technology <-> a guide) the content changes place, so it
+	 * only fades: the sidebar gives the direction. The header then changes with the page, and the logo
+	 * glides to its new place. Between lessons everything that stays the same stays still.
+	 */
+	html[data-nav-layout="changed"] {
+		--shift: 0px;
+	}
+
+	html:not([data-nav-layout="changed"]) .top-bar {
+		view-transition-name: top-bar;
+	}
+
+	.back-btn {
+		view-transition-name: back-button;
+	}
+
+	/*
+	 * The parts of the header glide to their new place when it changes width, instead of fading out
+	 * and in. The logo, the search, the buttons and the language picker keep their look; the crumbs
+	 * and the search change width, so their image is not stretched to follow it.
+	 */
+	.top-bar .brand {
+		display: inline-block;
+		view-transition-name: brand;
+	}
+
+	.top-bar [data-site-search] {
+		view-transition-name: search;
+	}
+
+	.top-bar .menu-btn {
+		view-transition-name: menu-button;
+	}
+
+	.top-bar .search-toggle {
+		view-transition-name: search-button;
+	}
+
+	.top-bar .help-btn {
+		view-transition-name: help-button;
+	}
+
+	.top-bar .lang-picker {
+		view-transition-name: language;
+	}
+
+	.top-bar .breadcrumb {
+		view-transition-name: breadcrumb;
+	}
+
+	::view-transition-old(breadcrumb),
+	::view-transition-new(breadcrumb),
+	::view-transition-old(search),
+	::view-transition-new(search) {
+		width: auto;
+		height: auto;
+	}
+
+	@media (min-width: 847px) {
+		.sidebar {
+			view-transition-name: sidebar;
+		}
+
+		/* The sidebar slides in from the left edge and back into it */
+		::view-transition-new(sidebar):only-child {
+			animation: sidebar-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+		}
+
+		::view-transition-old(sidebar):only-child {
+			animation: sidebar-out 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+		}
+
+		/* Between lessons the sidebar does not animate */
+		html[data-nav-layout="same"]::view-transition-group(sidebar) {
+			animation: none;
+		}
+
+		html[data-nav-layout="same"]::view-transition-old(sidebar) {
+			display: none;
+		}
+
+		html[data-nav-layout="same"]::view-transition-new(sidebar) {
+			animation: none;
+		}
+	}
+
+	@keyframes sidebar-in {
+		from {
+			transform: translateX(-100%);
+		}
+	}
+
+	@keyframes sidebar-out {
+		to {
+			transform: translateX(-100%);
+		}
+	}
+
+	/* Reduced motion: nothing moves, the page only fades quickly */
+	@media (prefers-reduced-motion: reduce) {
+		::view-transition-old(root) {
+			animation: page-out-still 0.1s linear both;
+		}
+
+		::view-transition-new(root) {
+			animation: page-in-still 0.1s linear both;
+		}
+
+		::view-transition-group(*),
+		::view-transition-old(sidebar),
+		::view-transition-new(sidebar),
+		::view-transition-old(top-bar),
+		::view-transition-new(top-bar),
+		::view-transition-old(back-button),
+		::view-transition-new(back-button),
+		::view-transition-old(brand),
+		::view-transition-new(brand) {
+			animation-duration: 0.01ms !important;
+		}
+
+		@keyframes page-out-still {
+			to {
+				opacity: 0;
+			}
+		}
+
+		@keyframes page-in-still {
+			from {
+				opacity: 0;
+			}
+		}
+	}
 }
 
-@keyframes content-in {
-	from {
-		opacity: 0;
+/* Browsers without view transitions: only the new content fades in */
+@supports not (view-transition-name: none) {
+	html[data-navigated] .page-content {
+		animation: content-in 0.15s ease-out;
+	}
+
+	@keyframes content-in {
+		from {
+			opacity: 0;
+		}
 	}
 }
 

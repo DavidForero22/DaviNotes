@@ -1,12 +1,57 @@
 ---
 /**
- * How one page gives way to the next. The default cross-fade of the whole screen is turned off
- * (`transition:animate="none"` on <html>, in each layout), so what stays the same, such as the
- * header and the menu, does not blink: only the new content fades in (see `global.css`).
+ * How one page gives way to the next. The styles are in `global.css` ("Page change"); this script
+ * only tells them which way to move. The hierarchy decides it, not the browser history:
+ *   Home < Languages and tools < a technology < a guide
+ * Going deeper moves the content to the left, going up moves it to the right, and moving between
+ * lessons follows their order in the sidebar. Changing language only fades.
  */
 ---
 
 <script>
+	import { normalizePath, stripLang } from "../i18n/utils";
+
+	/** Home 0, languages 1, a technology 2, a guide 3 (framework guides are one level deeper but count as 3). */
+	const depth = (path: string) => Math.min(stripLang(path).split("/").filter(Boolean).length, 3);
+
+	type Direction = "forward" | "back" | "none";
+
+	function direction(from: URL, to: URL): Direction {
+		const a = normalizePath(from.pathname);
+		const b = normalizePath(to.pathname);
+		if (stripLang(a) === stripLang(b)) return "none";
+
+		const deeper = depth(b) - depth(a);
+		if (deeper !== 0) return deeper > 0 ? "forward" : "back";
+
+		// Same level: between lessons the order of the sidebar decides, and the sidebar of the
+		// page being left lists both of them
+		const order = [...document.querySelectorAll<HTMLAnchorElement>(".sidebar a[href]")].map((link) =>
+			normalizePath(new URL(link.href).pathname),
+		);
+		const [i, j] = [order.indexOf(a), order.indexOf(b)];
+		return i >= 0 && j >= 0 && j < i ? "back" : "forward";
+	}
+
+	/** Only guides have a sidebar. */
+	const hasSidebar = (path: string) => depth(path) >= 3;
+
+	let pending: { direction: Direction; layout: "same" | "changed" } = { direction: "none", layout: "same" };
+
+	// Before the old page is captured: the styles need to know whether the sidebar appears or leaves
+	document.addEventListener("astro:before-preparation", (event) => {
+		const [a, b] = [normalizePath(event.from.pathname), normalizePath(event.to.pathname)];
+		pending = { direction: direction(event.from, event.to), layout: hasSidebar(a) === hasSidebar(b) ? "same" : "changed" };
+		document.documentElement.setAttribute("data-nav-layout", pending.layout);
+	});
+
+	// Runs once the old page has been captured and before the new one is shown
+	document.addEventListener("astro:before-swap", (event) => {
+		const root = event.newDocument.documentElement;
+		root.setAttribute("data-nav", pending.direction);
+		root.setAttribute("data-nav-layout", pending.layout);
+	});
+
 	// Marks that the visitor has navigated: the first page loads without any fade
 	document.addEventListener("astro:after-swap", () => document.documentElement.setAttribute("data-navigated", ""));
 </script>

@@ -123,17 +123,6 @@ pre.astro-code {
     text-decoration: none;
 }
 
-/* On wide screens the sidebar already shows the logo, so the search starts at the edge of the column */
-@media (min-width: 847px) {
-    .layout-container:not(.no-sidebar) .brand {
-        display: none;
-    }
-
-    .layout-container:not(.no-sidebar) .top-bar-main > [data-site-search] {
-        margin-left: 0;
-    }
-}
-
 /* Pushes the help button and the language picker to the right edge of the header */
 .top-bar-end {
     display: flex;

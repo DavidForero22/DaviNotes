@@ -85,7 +85,7 @@ if (type === "article") {
 ---
 
 <!doctype html>
-<html lang={lang} transition:animate="none">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -93,7 +93,7 @@ if (type === "article") {
     <FontPreload />
     <title>{fullTitle}</title>
     {/* Enables Astro's View Transitions for SPA-like navigation */}
-    <ClientRouter />
+    <ClientRouter fallback="none" />
   </head>
   <body>
     <PageChange />
