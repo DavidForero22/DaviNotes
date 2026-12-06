@@ -427,9 +427,8 @@ pre.astro-code {
     display: block;
     margin-bottom: 0.2rem;
     color: var(--tone);
-    font-family: var(--font-casual);
+    font-family: var(--font-title);
     font-size: 1.05rem;
-    font-variation-settings: "CASL" 1;
     font-weight: 700;
 }
 

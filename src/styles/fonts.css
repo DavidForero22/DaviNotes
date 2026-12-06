@@ -1,9 +1,9 @@
 /*
- * Typography: Recursive (SIL Open Font License), served by the site itself.
- * One design in three uses, each from its own file so a page only downloads what it shows:
- *  - text:   upright and plain
- *  - casual: titles and the wordmark, looser, like a notebook heading ("CASL" axis)
- *  - code:   monospaced ("MONO" axis)
+ * Typography: Recursive and Figtree (SIL Open Font License), served by the site itself.
+ * Each use has its own file so a page only downloads what it shows:
+ *  - text:   Recursive, upright and plain
+ *  - titles: Figtree, for headings, indexes and the wordmark
+ *  - code:   Recursive, monospaced ("MONO" axis)
  */
 @font-face {
 	font-family: "Recursive Text";
@@ -14,11 +14,11 @@
 }
 
 @font-face {
-	font-family: "Recursive Casual";
+	font-family: "Figtree";
 	font-style: normal;
-	font-weight: 300 1000;
+	font-weight: 300 900;
 	font-display: swap;
-	src: url("@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2") format("woff2");
+	src: url("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2");
 }
 
 @font-face {
@@ -31,7 +31,7 @@
 
 :root {
 	--font-text: "Recursive Text", system-ui, sans-serif;
-	--font-casual: "Recursive Casual", system-ui, sans-serif;
+	--font-title: "Figtree", system-ui, sans-serif;
 	--font-code: "Recursive Code", ui-monospace, Consolas, monospace;
 }
 
@@ -53,8 +53,7 @@ h3,
 h4,
 .brand,
 :has(> .brand-mark) {
-	font-family: var(--font-casual);
-	font-variation-settings: "CASL" 1;
+	font-family: var(--font-title);
 }
 
 pre,

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DaviNotes · Comparación de tipografías para títulos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&family=Lexend:wght@300..800&family=Figtree:wght@300..900&family=Plus+Jakarta+Sans:wght@300..800&family=Nunito+Sans:wght@300..900&family=Inter:wght@300..900&family=DM+Sans:wght@300..900&family=Manrope:wght@300..800&family=Bricolage+Grotesque:wght@300..800&family=Fraunces:wght@300..900&family=Literata:wght@300..900&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Recursive Text"; font-weight: 300 1000; src: url("../node_modules/@fontsource-variable/recursive/files/recursive-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Recursive Casual"; font-weight: 300 1000; src: url("../node_modules/@fontsource-variable/recursive/files/recursive-latin-casl-normal.woff2") format("woff2"); }
+@font-face { font-family: "Recursive Code"; font-weight: 300 1000; src: url("../node_modules/@fontsource-variable/recursive/files/recursive-latin-mono-normal.woff2") format("woff2"); }
+
+:root { --bg:#13151a; --code:#0d0f14; --card:#23262d; --muted:#94949e; --accent:136,58,234; --accent-light:224,204,250; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:#fff; font-family:"Recursive Text", system-ui, sans-serif; line-height:1.6; }
+header.top { position:sticky; top:0; z-index:5; background:rgba(19,21,26,.92); backdrop-filter:blur(8px); border-bottom:1px solid #2e3139; padding:.9rem 1.5rem; display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center; }
+header.top h1 { font-size:1rem; margin:0; font-weight:600; }
+label { font-size:.85rem; color:var(--muted); display:flex; gap:.5rem; align-items:center; }
+input[type=range] { accent-color:rgb(var(--accent)); }
+output { color:#fff; font-variant-numeric:tabular-nums; min-width:2.5ch; }
+main { max-width:1400px; margin:0 auto; padding:1.5rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:1.25rem; }
+.card { background:var(--card); border:1px solid #2e3139; border-radius:12px; padding:1.25rem 1.5rem 1.5rem; }
+.card.current { border-color:#a33; }
+.card.keep { border-color:rgb(var(--accent)); }
+.meta { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; font-size:.78rem; color:var(--muted); margin-bottom:.9rem; font-family:"Recursive Text",sans-serif; }
+.meta strong { color:#fff; font-size:.9rem; }
+.tag { padding:.1rem .5rem; border-radius:99px; background:#33363f; }
+.current .tag { background:#5a2222; color:#fcc; }
+.keep .tag { background:rgba(var(--accent),.35); color:rgb(var(--accent-light)); }
+
+/* Sample: everything inside .sample uses the candidate font for headings only; body keeps Recursive Text */
+.sample h2 { font-family:var(--f); font-size:calc(1.9rem * var(--s,1)); font-weight:var(--w,700); line-height:1.2; margin:0 0 .35rem; font-variation-settings:var(--fvs,normal); letter-spacing:var(--ls,0); }
+.sample h3 { font-family:var(--f); font-size:calc(1.3rem * var(--s,1)); font-weight:var(--w,700); line-height:1.3; margin:1.1rem 0 .3rem; font-variation-settings:var(--fvs,normal); letter-spacing:var(--ls,0); }
+.sample p { margin:.2rem 0 .6rem; font-size:1rem; color:#e6e6ee; font-family:"Recursive Text",sans-serif; }
+.sample .idx-title { font-family:var(--f); font-size:.8rem; font-weight:var(--w,700); color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin:1.1rem 0 .3rem; }
+.sample ol { margin:0; padding:0; list-style:none; counter-reset:i; font-family:var(--f); font-weight:calc(var(--w,700) - 200); font-size:calc(1rem * var(--s,1)); font-variation-settings:var(--fvs,normal); }
+.sample li { counter-increment:i; padding:.3rem 0; border-left:2px solid #3a3d47; padding-left:.8rem; }
+.sample li::before { content:counter(i) "."; color:rgb(var(--accent-light)); margin-right:.6rem; font-variant-numeric:tabular-nums; }
+.sample li.on { border-left-color:rgb(var(--accent)); color:rgb(var(--accent-light)); font-weight:var(--w,700); }
+.sample code { font-family:"Recursive Code",monospace; font-variation-settings:"MONO" 1; font-size:.875em; background:var(--code); padding:.1em .4em; border-radius:4px; }
+.sample pre { margin:.6rem 0 0; background:var(--code); padding:.8rem 1rem; border-radius:8px; font-family:"Recursive Code",monospace; font-variation-settings:"MONO" 1; font-size:.85rem; overflow:auto; }
+.note { font-size:.78rem; color:var(--muted); margin-top:.9rem; font-family:"Recursive Text",sans-serif; }
+.intro { grid-column:1/-1; color:#cfcfd8; max-width:75ch; font-size:.95rem; }
+.intro b { color:#fff; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Títulos · comparación</h1>
+  <label>Peso <input id="w" type="range" min="400" max="800" step="50" value="700"><output id="wo">700</output></label>
+  <label>Tamaño <input id="s" type="range" min="0.8" max="1.2" step="0.05" value="1"><output id="so">1</output></label>
+  <label>Espaciado <input id="ls" type="range" min="-0.03" max="0.04" step="0.005" value="0"><output id="lso">0</output></label>
+</header>
+
+<main id="grid">
+  <p class="intro">
+    Solo cambian <b>títulos, encabezados e índices</b>. El texto de párrafo sigue en <b>Recursive Text</b> y el código en <b>Recursive Mono</b>, tal como en la web.
+    Los sliders de arriba afectan a todas las tarjetas. Rojo = lo actual (lo que no te gusta); morado = lo que ya te gusta / se queda.
+  </p>
+</main>
+
+<script>
+const sampleHeading = "Variables y tipos de datos";
+const candidates = [
+  { name:"Recursive Casual (actual)", f:'"Recursive Casual"', fvs:'"CASL" 1', cls:"current", tag:"actual", note:"Lo que hay hoy en h1–h4: CASL=1, trazo informal." },
+  { name:"Recursive Text (CASL 0)", f:'"Recursive Text"', fvs:'"CASL" 0', cls:"keep", tag:"el del texto", note:"La misma familia que ya te gusta en párrafos, también para títulos. Cero archivos nuevos: se elimina el .woff2 casl." },
+  { name:"Atkinson Hyperlegible Next", f:'"Atkinson Hyperlegible Next"', tag:"legibilidad", note:"Diseñada por el Braille Institute para que ningún carácter se confunda con otro. Muy cómoda; algo seria." },
+  { name:"Lexend", f:'Lexend', tag:"lectura", note:"Diseñada para mejorar la fluidez de lectura. Ancha y limpia; ocupa más espacio horizontal." },
+  { name:"Figtree", f:'Figtree', tag:"amable", note:"Geométrica y cálida, buena en tamaños grandes y en listas. Mi favorita para sustituir la casual." },
+  { name:"Plus Jakarta Sans", f:'"Plus Jakarta Sans"', tag:"moderna", note:"Con personalidad pero ordenada; muy buena en negritas." },
+  { name:"Nunito Sans", f:'"Nunito Sans"', tag:"suave", note:"Terminaciones suaves como la casual, pero sin la irregularidad." },
+  { name:"DM Sans", f:'"DM Sans"', tag:"neutra", note:"Geométrica baja de contraste, discreta y muy legible." },
+  { name:"Inter", f:'Inter', tag:"estándar", note:"La opción segura. Nítida y neutra; la más “de libro de texto digital”." },
+  { name:"Manrope", f:'Manrope', tag:"técnica", note:"Semi-geométrica, aspecto técnico, queda bien junto a código." },
+  { name:"Bricolage Grotesque", f:'"Bricolage Grotesque"', tag:"carácter", note:"Más expresiva, con rarezas de grotesca; compite con la casual en personalidad." },
+  { name:"Fraunces (serif)", f:'Fraunces', tag:"serif", note:"Serif suave con aire de cuaderno. Contrasta con el texto sans y con el código." },
+  { name:"Literata (serif)", f:'Literata', tag:"serif", note:"Serif diseñada para leer en pantalla. Sobria y muy cómoda en títulos largos." }
+];
+const grid = document.getElementById("grid");
+for (const c of candidates) {
+  const el = document.createElement("article");
+  el.className = "card " + (c.cls || "");
+  el.style.setProperty("--f", c.f + ", system-ui, sans-serif");
+  if (c.fvs) el.style.setProperty("--fvs", c.fvs);
+  el.innerHTML = `
+    <div class="meta"><strong style="font-family:inherit">${c.name}</strong><span class="tag">${c.tag}</span></div>
+    <div class="sample">
+      <h2>${sampleHeading}</h2>
+      <p>Una variable es un nombre que apunta a un valor. En Python escribes <code>edad = 25</code> y listo.</p>
+      <h3>¿Por qué importa el tipo?</h3>
+      <p>Los números enteros, los textos y los booleanos se comportan distinto: ñandú, camión, ¿qué?, 0O1lI.</p>
+      <div class="idx-title">En esta lección</div>
+      <ol>
+        <li>Qué es una variable</li>
+        <li class="on">Tipos básicos: int, str, bool</li>
+        <li>Conversión entre tipos</li>
+        <li>Errores comunes al empezar</li>
+      </ol>
+      <pre>nombre = "Davi"
+print(type(nombre))  # &lt;class 'str'&gt;</pre>
+    </div>
+    <div class="note">${c.note}</div>`;
+  grid.appendChild(el);
+}
+const bind = (id, prop, fmt = v => v) => {
+  const i = document.getElementById(id), o = document.getElementById(id + "o");
+  const apply = () => { document.documentElement.style.setProperty(prop, id === "ls" ? i.value + "em" : i.value); o.textContent = fmt(i.value); };
+  i.addEventListener("input", apply); apply();
+};
+bind("w", "--w"); bind("s", "--s"); bind("ls", "--ls");
+</script>
+</body>
+</html>

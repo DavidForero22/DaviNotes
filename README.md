@@ -146,7 +146,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `utils/notes.mjs:` Another build step: paragraphs starting with a label such as "Common mistake:" or "Tip:" become notes with their own heading and icon. Bold terms of the guides look highlighted with a marker (`styles/doc-layout.css`).
 
-- `styles/fonts.css:` The typeface of the site, Recursive, in three uses (text, casual titles and code), served by the site itself. `FontPreload.astro` asks for the first two along with each page. License in [ASSETS.md](ASSETS.md).
+- `styles/fonts.css:` The typefaces of the site, served by the site itself: Recursive for text and code, Figtree for titles. `FontPreload.astro` asks for the first two along with each page. License in [ASSETS.md](ASSETS.md).
 
 - `TechnologiesPage.astro:` The page that lists every language and tool, grouped by category, with the level of each one. The filter by category is added by the browser; without it the whole list is simply there. Each row is a `LanguageRow.astro`.
 

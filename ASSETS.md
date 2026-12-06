@@ -30,4 +30,5 @@ through searches; the exact source URL and license of each file were not recorde
 
 | Font | Files | Author | Origin / license | Status |
 |---|---|---|---|---|
-| Recursive (latin subset: text, casual and mono) | `@fontsource-variable/recursive` (npm), copied to `/_astro/` by the build | The Recursive Project Authors (Arrow Type) | SIL Open Font License 1.1, copy in `public/licenses/recursive-OFL.txt` | ✅ Documented |
+| Recursive (latin subset: text and mono) | `@fontsource-variable/recursive` (npm), copied to `/_astro/` by the build | The Recursive Project Authors (Arrow Type) | SIL Open Font License 1.1, copy in `public/licenses/recursive-OFL.txt` | ✅ Documented |
+| Figtree (latin subset, titles) | `@fontsource-variable/figtree` (npm), copied to `/_astro/` by the build | The Figtree Project Authors | SIL Open Font License 1.1, copy in `public/licenses/figtree-OFL.txt` | ✅ Documented |
