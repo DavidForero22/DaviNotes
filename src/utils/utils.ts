@@ -55,6 +55,23 @@ export function getAllLanguageItems(data: Category[]): LanguageItem[] {
 	return data.flatMap((category) => category.items);
 }
 
+export type PlaceholderPart = string | { href: string; title: string };
+
+/**
+ * Turns a translated text with placeholders such as "{html}" into plain text and links, so the
+ * names of languages inside a sentence can point to their guide in every language.
+ */
+export function linkPlaceholders(text: string, items: LanguageItem[], lang: Lang): PlaceholderPart[] {
+	return text
+		.split(/(\{[a-z0-9-]+\})/)
+		.filter(Boolean)
+		.map((part) => {
+			const slug = /^\{([a-z0-9-]+)\}$/.exec(part)?.[1];
+			const item = slug && items.find((entry) => entry.slug === slug);
+			return item ? { href: languageHref(item, lang), title: item.title } : part;
+		});
+}
+
 /**
  * Returns the frameworks that belong to a given language, e.g. Laravel for "php".
  */

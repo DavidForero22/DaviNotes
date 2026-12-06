@@ -2,6 +2,8 @@
 import type { Lang } from "../i18n/ui";
 import { useTranslations } from "../i18n/utils";
 import DifficultyBadge from "./DifficultyBadge.astro";
+import { languages } from "../data/languages";
+import { getAllLanguageItems, linkPlaceholders } from "../utils/utils";
 
 interface Props {
     lang: Lang;
@@ -9,6 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const beginnerText = linkPlaceholders(t("help.beginnerText"), getAllLanguageItems(languages), lang);
 ---
 
 <button
@@ -71,7 +74,9 @@ const t = useTranslations(lang);
 
             <section class="beginner-recommendation">
                 <h3>{t("help.beginnerTitle")}</h3>
-                <p>{t("help.beginnerText")}</p>
+                <p>
+                    {beginnerText.map((part) => (typeof part === "string" ? part : <a href={part.href}>{part.title}</a>))}
+                </p>
             </section>
         </div>
     </div>
@@ -245,6 +250,11 @@ const t = useTranslations(lang);
         display: flex;
         align-items: center; /* Alinea texto y etiqueta de forma limpia */
         gap: 0.5rem;
+    }
+
+    .beginner-recommendation a {
+        color: #c4b5fd;
+        text-underline-offset: 0.2em;
     }
 
     .beginner-recommendation {

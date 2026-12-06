@@ -6,7 +6,7 @@ import "../styles/global.css";
 import { languages } from "../data/languages";
 import type { Lang } from "../i18n/ui";
 import { localizePath, useTranslations } from "../i18n/utils";
-import { getAllLanguageItems, languageHref, technologiesHref } from "../utils/utils";
+import { getAllLanguageItems, linkPlaceholders, technologiesHref } from "../utils/utils";
 
 /**
  * The home page is a question: what do you want to learn? The search answers it, and the rest
@@ -26,14 +26,9 @@ const words = t("home.question").split(" ");
 /** The empty field suggests these names, one after another. */
 const suggestions = items.map((item) => item.title);
 
-/** The text of the last statement links to two languages: their names replace the placeholders. */
-const links: Record<string, { href: string; title: string } | undefined> = Object.fromEntries(
-	(["python", "astro"] as const).map((slug) => {
-		const item = items.find((entry) => entry.slug === slug);
-		return [`{${slug}}`, item && { href: languageHref(item, lang), title: item.title }];
-	}),
-);
-const firstText = t("home.firstText").split(/(\{python\}|\{astro\})/);
+/** The last statement names languages inside its sentences: each name becomes a link to its guide. */
+const firstTitle = linkPlaceholders(t("home.firstTitle"), items, lang);
+const firstText = linkPlaceholders(t("home.firstText"), items, lang);
 
 /** The home page describes the site as a whole (WebSite structured data). */
 const jsonLd = [
@@ -95,13 +90,14 @@ const jsonLd = [
 				<p class="small">{t("home.pathText")}</p>
 			</div>
 			<div class="statement">
-				<p class="big">{t("home.firstTitle")}</p>
+				<p class="big">
+						{firstTitle.map((part) => (typeof part === "string" ? part : <a href={part.href}>{part.title}</a>))}
+					</p>
 				<p class="small">
 					{
-						firstText.map((part) => {
-							const link = links[part];
-							return link ? <a href={link.href}>{link.title}</a> : part;
-						})
+						firstText.map((part) =>
+							typeof part === "string" ? part : <a href={part.href}>{part.title}</a>,
+						)
 					}
 				</p>
 			</div>
@@ -288,6 +284,12 @@ const jsonLd = [
 		color: #a1a1aa;
 		font-size: 1.05rem;
 		line-height: 1.55;
+	}
+
+	.big a {
+		color: #c4b5fd;
+		text-decoration-thickness: 0.06em;
+		text-underline-offset: 0.12em;
 	}
 
 	.small a {
