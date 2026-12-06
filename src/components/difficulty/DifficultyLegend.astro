@@ -1,74 +1,46 @@
 ---
-import { INITIATION_LEVELS, MASTERY_LEVELS } from "../../data/difficulty";
 import type { Lang } from "../../i18n/ui";
 import { useTranslations } from "../../i18n/utils";
 import DifficultyBadge from "./DifficultyBadge.astro";
 
 /**
- * What each level of both difficulty dimensions means. Shared by the technologies page and
- * the help dialog, so both always list the same levels in the same order.
+ * What each difficulty level means: one list for every level, shared by the technologies page
+ * and the help dialog. The levels rate both dimensions (getting started and mastery), so the
+ * descriptions are general. Expert only exists as a mastery level, hence its badge.
  */
 interface Props {
 	lang: Lang;
-	/** Heading level of each dimension, under the heading of the section that contains the legend. */
-	heading?: "h3" | "h4";
 }
 
-const { lang, heading: Heading = "h3" } = Astro.props;
+const { lang } = Astro.props;
 const t = useTranslations(lang);
+
+const LEVELS = ["fundamental", "beginner", "basic", "intermediate", "advanced", "expert"] as const;
 ---
 
 <div class="difficulty-legend">
-	<section>
-		<Heading>{t("difficulty.initiation")}</Heading>
-		<p>{t("difficulty.initiationIntro")}</p>
-		<dl>
-			{
-				INITIATION_LEVELS.map((level) => (
-					<div>
-						<dt>
+	<p>{t("difficulty.legendIntro")}</p>
+	<dl>
+		{
+			LEVELS.map((level) => (
+				<div>
+					<dt>
+						{level === "expert" ? (
+							<DifficultyBadge lang={lang} dimension="mastery" level="expert" />
+						) : (
 							<DifficultyBadge lang={lang} dimension="initiation" level={level} />
-						</dt>
-						<dd>{t(`difficulty.initiation.${level}.desc`)}</dd>
-					</div>
-				))
-			}
-		</dl>
-	</section>
-	<section>
-		<Heading>{t("difficulty.mastery")}</Heading>
-		<p>{t("difficulty.masteryIntro")}</p>
-		<dl>
-			{
-				MASTERY_LEVELS.map((level) => (
-					<div>
-						<dt>
-							<DifficultyBadge lang={lang} dimension="mastery" level={level} />
-						</dt>
-						<dd>{t(`difficulty.mastery.${level}.desc`)}</dd>
-					</div>
-				))
-			}
-		</dl>
-	</section>
+						)}
+					</dt>
+					<dd>{t(`difficulty.level.${level}.desc`)}</dd>
+				</div>
+			))
+		}
+	</dl>
 </div>
 
 <style>
-	.difficulty-legend {
-		display: flex;
-		flex-direction: column;
-		gap: 1.5rem;
-	}
-
-	h3,
-	h4 {
-		margin: 0;
-		color: white;
-		font-size: 1.1rem;
-	}
-
-	section > p {
-		margin: 0.25rem 0 0.9rem;
+	p {
+		margin: 0 0 0.9rem;
 		color: #a1a1aa;
 		line-height: 1.5;
 	}

@@ -270,6 +270,8 @@ const messages = {
 				if (stopped) return;
 				stopped = true;
 				ghost.textContent = suggestions[word];
+				// The purple cursor goes away with the animation
+				root.classList.add("ghost-done");
 			};
 			input.addEventListener("focus", stop, { signal });
 			input.addEventListener("input", stop, { signal });
@@ -290,6 +292,9 @@ const messages = {
 				setTimeout(tick, wait);
 			};
 			setTimeout(tick, 3200);
+		} else if (ghost) {
+			// No animation to show (reduced motion or a single suggestion): no cursor either
+			root.classList.add("ghost-done");
 		}
 
 		const fill = (template: string, values: Record<string, string | number>) =>
@@ -505,6 +510,12 @@ const messages = {
 		flex: 1;
 		min-width: 0;
 		margin-left: 0.75rem;
+	}
+
+	/* Its view-transition name makes the field a stacking context of its own, so the z-index of the
+	   panel only counts inside it: while open, the whole field must rise above what comes later (breadcrumb) */
+	.site-search.is-open {
+		z-index: 20;
 	}
 
 	.search-field {
@@ -760,6 +771,12 @@ const messages = {
 		background: #a78bfa;
 		/* A few blinks, then the cursor stays on: blinking that never ends cannot be stopped */
 		animation: blink 1s steps(1) 5;
+	}
+
+	/* The cursor hides while the pointer is over the field and once the animation has finished */
+	.search-field:hover .ghost i,
+	.ghost-done .ghost i {
+		display: none;
 	}
 
 	input:not(:placeholder-shown) ~ .ghost {
