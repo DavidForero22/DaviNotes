@@ -1,44 +1,78 @@
 ---
 import type { Lang } from "../i18n/ui";
-import { useTranslations } from "../i18n/utils";
+import { localizePath, useTranslations } from "../i18n/utils";
+import { technologiesHref } from "../utils/utils";
 
 interface Props {
 	lang: Lang;
 }
 
-const t = useTranslations(Astro.props.lang);
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+	{ href: localizePath("/", lang), label: t("nav.home") },
+	{ href: technologiesHref(lang), label: t("nav.technologies") },
+	{ href: localizePath("/about", lang), label: t("footer.about") },
+];
 ---
 
 <footer class="site-footer">
-	<div class="footer-content">
-		<p>© 2025–{new Date().getFullYear()} Davitroon — {t("footer.license")}</p>
-	</div>
+	<nav class="footer-links" aria-label={t("footer.label")}>
+		{
+			links.map((link, index) => (
+				<>
+					{index > 0 && (
+						<span class="separator" aria-hidden="true">
+							·
+						</span>
+					)}
+					<a href={link.href}>{link.label}</a>
+				</>
+			))
+		}
+	</nav>
+	<p class="legal">© 2025–{new Date().getFullYear()} Davitroon · {t("footer.license")}</p>
 </footer>
 
 <style>
+	/* Darker than the page, so it reads as the end of it */
 	.site-footer {
-		padding: 2rem 0;
-		border-top: 1px solid rgba(255, 255, 255, 0.1);
-		background-color: var(--dark-bg);
-	}
-
-	.footer-content {
+		display: grid;
+		gap: 0.6rem;
+		padding: 1.5rem;
 		text-align: center;
+		border-top: 1px solid rgba(255, 255, 255, 0.08);
+		background-color: #0c0d11;
 		font-size: 0.9rem;
 	}
 
-	p {
-		color: var(--text-muted);
-		margin: 0;
+	.footer-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem 0.75rem;
 	}
 
 	a {
-		color: #a1a1aa;
+		color: #b4b4c0;
+		font-weight: 600;
+		text-decoration: none;
 		transition: color 0.2s;
-		font-weight: bold;
 	}
 
 	a:hover {
-		color: var(--accent-light);
+		color: #a78bfa;
+	}
+
+	.separator {
+		color: #3b3b46;
+	}
+
+	.legal {
+		margin: 0;
+		color: #6f6f7b;
+		font-size: 0.8rem;
 	}
 </style>
