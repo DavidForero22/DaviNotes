@@ -1,6 +1,8 @@
 # Difficulty system
 
-[Back to README](../README.md) · [Español](difficulty-system.es.md)
+⬅️ [Back to README](../README.md)
+
+🌐 English · [Español](difficulty-system.es.md)
 
 Every technology (languages, tools and frameworks) has **two independent difficulties**:
 

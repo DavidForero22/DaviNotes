@@ -1,6 +1,6 @@
 # Asset credits
 
-[Back to README](README.md)
+⬅️ [Back to README](README.md)
 
 Attribution for the third-party assets whose license requires it. All logos are trademarks
 of their respective owners and are used only to identify the technology each guide is about.

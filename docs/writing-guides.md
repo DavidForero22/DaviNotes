@@ -1,6 +1,8 @@
 # How to write a guide
 
-[Back to README](../README.md) · [Español](writing-guides.es.md)
+⬅️ [Back to README](../README.md)
+
+🌐 English · [Español](writing-guides.es.md)
 
 Rules and advice for writing DaviNotes guides. To find out where each file goes and how to register it, see [adding-a-guide.md](adding-a-guide.md).
 

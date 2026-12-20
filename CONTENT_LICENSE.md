@@ -1,6 +1,8 @@
 # Content License
 
-[Back to README](README.md) · [Español](CONTENT_LICENSE.es.md)
+⬅️ [Back to README](README.md)
+
+🌐 English · [Español](CONTENT_LICENSE.es.md)
 
 All written content, documentation, guides, and educational material contained
 in this repository are licensed under the following license:

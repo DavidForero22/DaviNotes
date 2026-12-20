@@ -1,6 +1,8 @@
 # Adding or Updating a Language Guide
 
-[Back to README](../README.md) · [Español](adding-a-guide.es.md)
+⬅️ [Back to README](../README.md)
+
+🌐 English · [Español](adding-a-guide.es.md)
 
 This document explains how to add a new guide (topic/concept) to an existing technology, or update an existing one, in DaviNotes.
 
@@ -174,4 +176,4 @@ A framework does **not** get its own landing page (there is no `/technologies/<l
 
 ## Adding a new locale (optional)
 
-Adding a guide is per-locale, but adding an entirely new locale to the site is a separate, larger change. See the "Adding a new language" section of the [README](../README.md) for the full list of files to update (`src/i18n/ui.ts`, `astro.config.mjs`, `src/data/languages.ts`, and creating the new locale folder under `src/content/docs/`).
+Adding a guide is per-locale, but adding an entirely new locale to the site is a separate, larger change. See the "Translations" section of the [README](../README.md#translations) for the full list of files to update (`src/i18n/ui.ts`, `astro.config.mjs`, `src/data/languages.ts`, and creating the new locale folder under `src/content/docs/`).

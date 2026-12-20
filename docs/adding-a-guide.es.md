@@ -1,6 +1,8 @@
 # Añadir o actualizar una guía
 
-[Volver al README](../README.es.md) · [English](adding-a-guide.md)
+⬅️ [Volver al README](../README.es.md)
+
+🌐 [English](adding-a-guide.md) · Español
 
 Este documento explica cómo añadir una guía (tema o concepto) a una tecnología existente, o actualizar una que ya existe, en DaviNotes.
 
@@ -174,4 +176,4 @@ Un framework **no** tiene ficha propia (no existe la ruta `/technologies/<slug-d
 
 ## Añadir un idioma nuevo (opcional)
 
-Añadir una guía se hace idioma por idioma, pero incorporar un idioma nuevo al sitio es un cambio aparte y mayor. Consulta «Añadir un idioma» en la sección de traducciones del [README](../README.es.md#3-traducciones) para ver la lista de archivos que hay que actualizar (`src/i18n/ui.ts`, `astro.config.mjs`, `src/data/languages.ts` y la carpeta del idioma en `src/content/docs/`).
+Añadir una guía se hace idioma por idioma, pero incorporar un idioma nuevo al sitio es un cambio aparte y mayor. Consulta la sección «Traducciones» del [README](../README.es.md#traducciones) para ver la lista de archivos que hay que actualizar (`src/i18n/ui.ts`, `astro.config.mjs`, `src/data/languages.ts` y la carpeta del idioma en `src/content/docs/`).

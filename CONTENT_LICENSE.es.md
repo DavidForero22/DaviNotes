@@ -1,6 +1,8 @@
 # Licencia del contenido
 
-[Volver al README](README.es.md) · [English](CONTENT_LICENSE.md)
+⬅️ [Volver al README](README.es.md)
+
+🌐 [English](CONTENT_LICENSE.md) · Español
 
 > Traducción informativa. En caso de discrepancia, prevalece la
 > [versión en inglés](CONTENT_LICENSE.md).
