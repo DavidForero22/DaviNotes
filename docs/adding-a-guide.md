@@ -1,5 +1,7 @@
 # Adding or Updating a Language Guide
 
+[Back to README](../README.md) · [Español](adding-a-guide.es.md)
+
 This document explains how to add a new guide (topic/concept) to an existing technology, or update an existing one, in DaviNotes.
 
 > Looking to add a brand new technology (e.g. a new language on the technologies page) instead of a topic inside an existing one? The same files apply, but you will also need to add a new `LanguageItem` entry to `src/data/languages.ts` (see step 1) instead of just a new `Concept`. Looking to add a framework built on top of an existing language (e.g. Laravel for PHP) instead? See ["Adding a new framework"](#adding-a-new-framework-optional) — frameworks live in a separate file, `src/data/frameworks.ts`.
@@ -11,7 +13,7 @@ Each documentation page ("guide") is made of two things:
 1. **Metadata** in [`src/data/languages.ts`](../src/data/languages.ts) — the title, description and `slug` of the guide, nested under its technology.
 2. **Content** as a Markdown file in `src/content/docs/<locale>/<technology>/<slug>.md`, duplicated once per supported locale (`en`, `es`).
 
-The `slug` defined in `languages.ts` must match the Markdown file name exactly, since it is what the router (`src/pages/[...path].astro`) uses to resolve `/<technology>/<slug>` to its content file.
+The `slug` defined in `languages.ts` must match the Markdown file name exactly, since it is what the router (`src/pages/[...path].astro`) uses to resolve `/technologies/<technology>/<slug>` to its content file.
 
 ---
 
@@ -67,7 +69,7 @@ The `title` is validated by the `docs` collection schema in [`src/content.config
 
 **Page index:** don't write a table of contents inside the guide. The sidebar builds it from the headings: every `##` heading appears in it, and deeper headings only when they are numbered (`### 1.1. Constants`) or lettered (`### A) Arrays`).
 
-**Writing the content:** structure, tone, bold terms, notes, code blocks, wrong and correct examples, links and images are covered in [writing-guides.md](writing-guides.md) (in Spanish).
+**Writing the content:** structure, tone, bold terms, notes, code blocks, wrong and correct examples, links and images are covered in [writing-guides.md](writing-guides.md).
 
 > **If a translation isn't ready yet:** you can skip the `es` file for now. The site falls back to the English version and shows a notice to the reader. Avoid leaving the `en` file missing, since English is the default fallback for every locale.
 
@@ -129,6 +131,7 @@ Open [`src/data/frameworks.ts`](../src/data/frameworks.ts) and add a new entry t
         initiation: { prerequisites: 4, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 5 },
         mastery: { prerequisites: 4, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 5 },
     },
+    icon: "/images/logos/framework/laravel-logo.svg",
     slug: "laravel", // URL segment, nested under its language: /technologies/php/laravel
     concepts: [ /* same shape as a LanguageItem's concepts */ ],
 },
@@ -160,12 +163,12 @@ Each file follows the same convention as any other guide (a `title` in its front
 
 Run `npm run dev` and check that:
 
-- The technology's landing page (`/<language-slug>`) shows a "Frameworks" section with a row for the framework, showing its name, short description and both difficulty levels; opening it (only one row is open at a time) lists its concepts as a numbered path, linking to `/<language-slug>/<framework-slug>/<concept-slug>`.
-- Each framework guide renders at that nested URL, with a breadcrumb of `Home / <Language> / <Framework> / <Concept>`, and links to the next lesson of the framework's own path.
+- The technology's landing page (`/technologies/<language-slug>`) shows a "Frameworks" section with a row for the framework, showing its name, short description and both difficulty levels; opening it (only one row is open at a time) lists its concepts as a numbered path, linking to `/technologies/<language-slug>/<framework-slug>/<concept-slug>`.
+- Each framework guide renders at that nested URL, with a breadcrumb of `Home / Languages / <Language> / <Framework> / <Concept>`, and links to the next lesson of the framework's own path.
 - The language's very last guide (its last `concepts` entry) now shows a "discover frameworks" prompt instead of a "next lesson" link, pointing back to the `#frameworks` section of the landing page.
 - The framework and its content show up in the search of the header.
 
-A framework does **not** get its own landing page (there is no `/<language-slug>/<framework-slug>` route) — the collapsible row on its language's page is the only entry point to it, besides direct links to its guides.
+A framework does **not** get its own landing page (there is no `/technologies/<language-slug>/<framework-slug>` route) — the collapsible row on its language's page is the only entry point to it, besides direct links to its guides.
 
 ---
 

@@ -1,149 +1,151 @@
-# Sistema de dificultad
+# Difficulty system
 
-Cada tecnología (lenguajes, herramientas y frameworks) tiene **dos dificultades independientes**:
+[Back to README](../README.md) · [Español](difficulty-system.es.md)
 
-- **Iniciación** («Getting started» en inglés): lo difícil que resulta empezar a aprenderla desde cero o con los requisitos previos indicados.
-- **Dominio** («Mastery»): lo difícil que resulta conocerla a fondo y usarla con solvencia en escenarios complejos.
+Every technology (languages, tools and frameworks) has **two independent difficulties**:
 
-No hay un único nivel que intente representar las dos cosas.
+- **Getting started** ("Iniciación" in Spanish): how hard it is to start learning it from scratch or with the stated prerequisites.
+- **Mastery** ("Dominio"): how hard it is to know it in depth and use it confidently in complex scenarios.
 
-Toda la lógica vive en [`src/data/difficulty.ts`](../src/data/difficulty.ts), que es la única fuente de verdad. Los datos solo guardan las puntuaciones de los criterios, y el score y el nivel se calculan siempre con esa función. Ningún componente debe repetir la fórmula ni los umbrales.
+There is no single level that tries to represent both.
 
-## 1. Niveles
+All the logic lives in [`src/data/difficulty.ts`](../src/data/difficulty.ts), which is the only source of truth. The data only stores the criteria scores; the score and the level are always computed by that function. No component should repeat the formula or the thresholds.
 
-### 1.1. Iniciación
+## 1. Levels
 
-| Nivel interno  | Español      | Inglés       | Significado                                                                    |
-| -------------- | ------------ | ------------ | ------------------------------------------------------------------------------ |
-| `fundamental`  | Fundamental  | Fundamental  | Tecnología esencial dentro del itinerario formativo. No significa que sea fácil. |
-| `beginner`     | Principiante | Beginner     | Adecuada para un primer contacto; requiere poca experiencia previa.            |
-| `basic`        | Básico       | Basic        | Requiere algunas nociones previas o tiene una curva de entrada moderada.       |
-| `intermediate` | Intermedio   | Intermediate | Exige una base sólida y comprender varios conceptos relacionados.              |
-| `advanced`     | Avanzado     | Advanced     | La entrada es exigente y presupone conocimientos previos amplios.              |
+### 1.1. Getting started
 
-### 1.2. Dominio
+| Internal level | English      | Spanish      | Meaning                                                                     |
+| -------------- | ------------ | ------------ | --------------------------------------------------------------------------- |
+| `fundamental`  | Fundamental  | Fundamental  | Essential technology within the learning path. It does not mean it is easy. |
+| `beginner`     | Beginner     | Principiante | Suitable for a first contact; requires little previous experience.          |
+| `basic`        | Basic        | Básico       | Requires some previous notions or has a moderate entry curve.               |
+| `intermediate` | Intermediate | Intermedio   | Demands a solid base and understanding several related concepts.            |
+| `advanced`     | Advanced     | Avanzado     | Entry is demanding and assumes broad previous knowledge.                    |
 
-| Nivel interno  | Español    | Inglés       | Significado                                                                                     |
-| -------------- | ---------- | ------------ | ----------------------------------------------------------------------------------------------- |
-| `basic`        | Básico     | Basic        | Usar las funciones habituales y resolver tareas sencillas.                                      |
-| `intermediate` | Intermedio | Intermediate | Desarrollar soluciones completas y resolver problemas habituales con autonomía.                 |
-| `advanced`     | Avanzado   | Advanced     | Conocimiento profundo, resolver escenarios complejos y tomar decisiones técnicas fundamentadas. |
-| `expert`       | Experto    | Expert       | Dominio excepcional, incluidos sus mecanismos internos, límites, optimización y producción.     |
+### 1.2. Mastery
 
-«Nivel profesional» no equivale automáticamente a `expert`.
+| Internal level | English      | Spanish    | Meaning                                                                                |
+| -------------- | ------------ | ---------- | -------------------------------------------------------------------------------------- |
+| `basic`        | Basic        | Básico     | Using the common functions and solving simple tasks.                                   |
+| `intermediate` | Intermediate | Intermedio | Building complete solutions and solving common problems independently.                 |
+| `advanced`     | Advanced     | Avanzado   | Deep knowledge, solving complex scenarios and making well-founded technical decisions. |
+| `expert`       | Expert       | Experto    | Exceptional command, including internals, limits, optimization and production.         |
 
-## 2. Criterios y fórmula
+"Professional level" does not automatically mean `expert`.
 
-Las dos dimensiones y todas las categorías usan los mismos seis criterios con los mismos pesos. Lo que cambia es cómo se interpreta cada criterio según el tipo de tecnología, pero no hay pesos distintos por categoría.
+## 2. Criteria and formula
 
-| Criterio (en el código) | Peso | Qué evalúa                                                                  |
-| ----------------------- | ---: | --------------------------------------------------------------------------- |
-| `prerequisites`         | 15 % | Conocimientos previos necesarios para empezar o profundizar.                |
-| `conceptualComplexity`  | 20 % | Dificultad de los conceptos y modelos mentales que hay que comprender.      |
-| `syntaxApi`             | 10 % | Complejidad de la sintaxis, las APIs, las convenciones y las formas de uso. |
-| `debuggingTools`        | 15 % | Dificultad de depurar y de manejar las herramientas propias del entorno.    |
-| `architecturePractice`  | 25 % | Complejidad de aplicarla en proyectos reales y diseñar soluciones.          |
-| `ecosystem`             | 15 % | Amplitud y complejidad del ecosistema, herramientas e integraciones.        |
+Both dimensions and every category use the same six criteria with the same weights. What changes is how each criterion is read depending on the kind of technology; there are no different weights per category.
 
-Cada criterio es un **entero de 1 a 5**: 1 muy baja, 2 baja, 3 moderada, 4 alta y 5 muy alta.
+| Criterion (in code)    | Weight | What it assesses                                                     |
+| ---------------------- | -----: | -------------------------------------------------------------------- |
+| `prerequisites`        |   15 % | Previous knowledge needed to start or to go deeper.                  |
+| `conceptualComplexity` |   20 % | Difficulty of the concepts and mental models to understand.          |
+| `syntaxApi`            |   10 % | Complexity of the syntax, APIs, conventions and ways of use.         |
+| `debuggingTools`       |   15 % | Difficulty of debugging and of handling the environment's own tools. |
+| `architecturePractice` |   25 % | Complexity of applying it in real projects and designing solutions.  |
+| `ecosystem`            |   15 % | Breadth and complexity of the ecosystem, tools and integrations.     |
+
+Each criterion is an **integer from 1 to 5**: 1 very low, 2 low, 3 moderate, 4 high and 5 very high.
 
 ```
-score = Σ(puntuación del criterio × peso) / 100
+score = Σ(criterion score × weight) / 100
 ```
 
-La suma se hace con enteros, así que el resultado es exacto. Se redondea a dos decimales y siempre es múltiplo de 0,05.
+The sum is done with integers, so the result is exact. It is rounded to two decimals and is always a multiple of 0.05.
 
-## 3. Umbrales
+## 3. Thresholds
 
-Cada límite superior pertenece a su nivel: 2,60 es Principiante y 2,61 ya es Básico.
+Each upper bound belongs to its level: 2.60 is Beginner and 2.61 is already Basic.
 
-| Iniciación  | Nivel por puntuación |
-| ----------- | -------------------- |
-| 1,00 – 1,80 | Principiante \*      |
-| 1,81 – 2,60 | Principiante         |
-| 2,61 – 3,40 | Básico               |
-| 3,41 – 4,20 | Intermedio           |
-| 4,21 – 5,00 | Avanzado             |
+| Getting started | Level by score |
+| --------------- | -------------- |
+| 1.00 – 1.80     | Beginner \*    |
+| 1.81 – 2.60     | Beginner       |
+| 2.61 – 3.40     | Basic          |
+| 3.41 – 4.20     | Intermediate   |
+| 4.21 – 5.00     | Advanced       |
 
-\* La franja de 1,00 a 1,80 corresponde a las tecnologías Fundamentales, pero **la puntuación nunca asigna Fundamental por sí sola**. Si una tecnología cae en esa franja y no está marcada como esencial, se muestra como Principiante.
+\* The 1.00 to 1.80 band is the one of Fundamental technologies, but **the score never assigns Fundamental by itself**. If a technology falls in that band and is not marked as essential, it is shown as Beginner.
 
-| Dominio     | Nivel      |
-| ----------- | ---------- |
-| 1,00 – 1,80 | Básico     |
-| 1,81 – 2,60 | Intermedio |
-| 2,61 – 3,60 | Avanzado   |
-| 3,61 – 5,00 | Experto    |
+| Mastery     | Level        |
+| ----------- | ------------ |
+| 1.00 – 1.80 | Basic        |
+| 1.81 – 2.60 | Intermediate |
+| 2.61 – 3.60 | Advanced     |
+| 3.61 – 5.00 | Expert       |
 
-El dominio tiene un nivel menos, así que sus franjas no son iguales que las de iniciación. Es intencionado.
+Mastery has one level fewer, so its bands differ from those of getting started. This is intentional.
 
-## 4. La regla Fundamental
+## 4. The Fundamental rule
 
-`Fundamental` representa **importancia curricular, no una puntuación**:
+`Fundamental` represents **curricular importance, not a score**:
 
-- Solo se asigna con `isFundamental: true` en los datos, y solo cuando la tecnología es esencial para el itinerario formativo. Nunca porque sea sencilla.
-- Su score de iniciación se calcula igual que el de las demás y se conserva. En la ficha de la tecnología aparece junto al badge, por ejemplo «Por puntuación: Principiante · 2,40 / 5».
-- No afecta al dominio.
-- En la interfaz lleva un icono de estrella y un doble contorno, para no confundirlo con el nivel más bajo.
+- It is only assigned with `isFundamental: true` in the data, and only when the technology is essential for the learning path. Never because it is simple.
+- Its getting started score is computed like any other and kept. On the technology page it appears next to the badge, for example "By score: Beginner · 2.40 / 5".
+- It does not affect mastery.
+- In the interface it has a star icon and a double outline, so that it is not confused with the lowest level.
 
-Ahora mismo solo **HTML** y **Git** son Fundamentales.
+Right now only **HTML** and **Git** are Fundamental.
 
-## 5. Cómo se guarda en los datos
+## 5. How it is stored in the data
 
-`LanguageItem` (en [`languages.ts`](../src/data/languages.ts)) y `Framework` (en [`frameworks.ts`](../src/data/frameworks.ts)) tienen un campo `difficulty` de tipo `DifficultyRating`:
+`LanguageItem` (in [`languages.ts`](../src/data/languages.ts)) and `Framework` (in [`frameworks.ts`](../src/data/frameworks.ts)) have a `difficulty` field of type `DifficultyRating`:
 
 ```typescript
 difficulty: {
     initiation: { prerequisites: 1, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 3, ecosystem: 1 },
     mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 4 },
-    isFundamental: true, // Solo en tecnologías esenciales; si no lo es, se omite
+    isFundamental: true, // Only for essential technologies; otherwise omit it
 },
 ```
 
-El score y el nivel **no se guardan**. Se obtienen con `resolveDifficulty(rating, name)`, que además valida los datos y lanza un error si algo no cuadra. Como los componentes la llaman al renderizar, `npm run build` falla con un dato inválido.
+The score and the level are **not stored**. They are obtained with `resolveDifficulty(rating, name)`, which also validates the data and throws if something is off. Since components call it while rendering, `npm run build` fails with invalid data.
 
-La validación comprueba:
+The validation checks:
 
-- Que estén las dos dimensiones.
-- Que estén los seis criterios, sin criterios desconocidos, y que cada uno sea un entero de 1 a 5.
-- Que los pesos sean enteros positivos y sumen 100.
-- Que el score quede entre 1 y 5.
-- Que `isFundamental`, si aparece, sea booleano.
+- That both dimensions are present.
+- That all six criteria are present, with no unknown ones, and that each is an integer from 1 to 5.
+- That the weights are positive integers and add up to 100.
+- That the score is between 1 and 5.
+- That `isFundamental`, if present, is a boolean.
 
-## 6. Valorar una tecnología nueva
+## 6. Rating a new technology
 
-1. Puntúa los seis criterios de **iniciación** pensando en alguien que empieza con los requisitos previos indicados.
-2. Puntúa los seis criterios de **dominio** pensando en usarla con solvencia en proyectos reales complejos.
-3. Añade `isFundamental: true` solo si es esencial en el itinerario. Nunca por ser fácil.
-4. Añade la tecnología, con el score y el nivel que esperas, a la tabla `expected` de [`tests/data-difficulty.test.ts`](../tests/data-difficulty.test.ts).
-5. Ejecuta `npm test` y `npm run build`.
+1. Score the six **getting started** criteria thinking of someone who starts with the stated prerequisites.
+2. Score the six **mastery** criteria thinking of using it confidently in complex real projects.
+3. Add `isFundamental: true` only if it is essential in the learning path. Never because it is easy.
+4. Add the technology, with the score and level you expect, to the `expected` table of [`tests/data-difficulty.test.ts`](../tests/data-difficulty.test.ts).
+5. Run `npm test` and `npm run build`.
 
-No hace falta tocar componentes ni traducciones: los niveles y sus textos ya existen.
+There is no need to touch components or translations: the levels and their texts already exist.
 
-## 7. Valoraciones actuales
+## 7. Current ratings
 
-Los criterios aparecen en orden: prerequisites, conceptualComplexity, syntaxApi, debuggingTools, architecturePractice y ecosystem.
+The criteria appear in this order: prerequisites, conceptualComplexity, syntaxApi, debuggingTools, architecturePractice and ecosystem.
 
-| Tecnología | Criterios de iniciación | Iniciación               | Criterios de dominio | Dominio           |
-| ---------- | ----------------------- | ------------------------ | -------------------- | ----------------- |
-| Java       | 2 3 3 3 3 3             | 2,85 Básico              | 3 5 4 4 5 4          | 4,30 Experto      |
-| Python     | 1 2 2 2 2 2             | 1,85 Principiante        | 2 4 3 3 4 3          | 3,30 Avanzado     |
-| PHP        | 2 2 3 2 2 3             | 2,25 Principiante        | 2 4 3 4 4 3          | 3,45 Avanzado     |
-| Astro      | 3 2 2 2 3 3             | 2,55 Principiante        | 3 4 3 3 4 4          | 3,60 Avanzado     |
-| React      | 3 3 3 3 4 4             | 3,40 Básico              | 3 5 4 4 5 5          | 4,45 Experto      |
-| HTML       | 1 1 1 2 2 1             | 1,40 **Fundamental**     | 1 3 2 3 3 3          | 2,60 Intermedio   |
-| Git        | 1 3 3 3 3 1             | 2,40 **Fundamental**     | 2 4 3 4 4 4          | 3,60 Avanzado     |
-| Node.js    | 3 3 2 3 4 4             | 3,30 Básico              | 3 5 4 4 5 5          | 4,45 Experto      |
-| MySQL      | 2 3 3 3 4 3             | 3,10 Básico              | 3 5 4 4 5 4          | 4,30 Experto      |
-| MongoDB    | 2 4 2 3 3 4             | 3,10 Básico              | 3 4 4 4 5 4          | 4,10 Experto      |
-| Laravel    | 4 4 3 4 4 5             | 4,05 Intermedio          | 4 5 4 4 5 5          | 4,60 Experto      |
+| Technology | Getting started criteria | Getting started      | Mastery criteria | Mastery           |
+| ---------- | ------------------------ | -------------------- | ---------------- | ----------------- |
+| Java       | 2 3 3 3 3 3              | 2.85 Basic           | 3 5 4 4 5 4      | 4.30 Expert       |
+| Python     | 1 2 2 2 2 2              | 1.85 Beginner        | 2 4 3 3 4 3      | 3.30 Advanced     |
+| PHP        | 2 2 3 2 2 3              | 2.25 Beginner        | 2 4 3 4 4 3      | 3.45 Advanced     |
+| Astro      | 3 2 2 2 3 3              | 2.55 Beginner        | 3 4 3 3 4 4      | 3.60 Advanced     |
+| React      | 3 3 3 3 4 4              | 3.40 Basic           | 3 5 4 4 5 5      | 4.45 Expert       |
+| HTML       | 1 1 1 2 2 1              | 1.40 **Fundamental** | 1 3 2 3 3 3      | 2.60 Intermediate |
+| Git        | 1 3 3 3 3 1              | 2.40 **Fundamental** | 2 4 3 4 4 4      | 3.60 Advanced     |
+| Node.js    | 3 3 2 3 4 4              | 3.30 Basic           | 3 5 4 4 5 5      | 4.45 Expert       |
+| MySQL      | 2 3 3 3 4 3              | 3.10 Basic           | 3 5 4 4 5 4      | 4.30 Expert       |
+| MongoDB    | 2 4 2 3 3 4              | 3.10 Basic           | 3 4 4 4 5 4      | 4.10 Expert       |
+| Laravel    | 4 4 3 4 4 5              | 4.05 Intermediate    | 4 5 4 4 5 5      | 4.60 Expert       |
 
-Los scores calculados coinciden con las estimaciones iniciales del análisis previo, sin discrepancias.
+The computed scores match the initial estimates of the previous analysis, with no discrepancies.
 
-## 8. Dónde se muestra
+## 8. Where it is shown
 
-- **Listado de tecnologías y filas de frameworks:** los dos niveles, cada uno junto al nombre de su dimensión ([`DifficultySummary.astro`](../src/components/difficulty/DifficultySummary.astro)).
-- **Ficha de cada tecnología:** los dos niveles con su score sobre 5 ([`InfoBox.astro`](../src/components/languages/InfoBox.astro)).
-- **Leyendas** de la página de tecnologías y de la ayuda: qué significa cada nivel de cada dimensión ([`DifficultyLegend.astro`](../src/components/difficulty/DifficultyLegend.astro)).
-- **Badge** de un nivel ([`DifficultyBadge.astro`](../src/components/difficulty/DifficultyBadge.astro)): el nivel siempre aparece como texto y el color solo lo refuerza.
+- **Technology list and framework rows:** both levels, each next to the name of its dimension ([`DifficultySummary.astro`](../src/components/difficulty/DifficultySummary.astro)).
+- **Page of each technology:** both levels with their score out of 5 ([`InfoBox.astro`](../src/components/languages/InfoBox.astro)).
+- **Legends** of the technologies page and of the help: what each level of each dimension means ([`DifficultyLegend.astro`](../src/components/difficulty/DifficultyLegend.astro)).
+- **Badge** of a level ([`DifficultyBadge.astro`](../src/components/difficulty/DifficultyBadge.astro)): the level always appears as text and the color only reinforces it.
 
-Los textos están en `src/i18n/ui.ts`, con las claves `difficulty.*` e `info.*`, en inglés y español. Por ahora no hay filtros ni ordenaciones por dificultad.
+The texts are in `src/i18n/ui.ts`, under the `difficulty.*` and `info.*` keys, in English and Spanish. For now there are no filters or sorting by difficulty.

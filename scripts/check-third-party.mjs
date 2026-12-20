@@ -53,6 +53,6 @@ if (findings.size === 0) {
 } else {
 	console.error("✗ Third-party resources found:");
 	for (const [key, files] of findings) console.error(`  ${key}  (${files.size} file${files.size > 1 ? "s" : ""})`);
-	console.error("Review them against docs/legal-pending.md (PRIV-08) before releasing.");
+	console.error("Review them before releasing (PRIV-08).");
 	process.exit(1);
 }

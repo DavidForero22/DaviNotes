@@ -1,218 +1,220 @@
-# Cómo escribir una guía
+# How to write a guide
 
-Reglas y consejos para redactar las guías de DaviNotes. Para saber dónde va cada archivo y cómo registrarlo, consulta [adding-a-guide.md](adding-a-guide.md).
+[Back to README](../README.md) · [Español](writing-guides.es.md)
 
-## Para quién escribes
+Rules and advice for writing DaviNotes guides. To find out where each file goes and how to register it, see [adding-a-guide.md](adding-a-guide.md).
 
-Para alguien que está empezando y llega a la guía sin saber las palabras del oficio.
+## Who you are writing for
 
-- Habla de **tú**, con frases cortas y una idea por párrafo.
-- Explica primero **para qué sirve** algo y después cómo se escribe.
-- No des nada por sabido: si usas un concepto de otra guía, dilo.
-- Cuando ayude, usa una comparación con algo cotidiano: «una variable es una caja con nombre».
-- Escribe con tus propias palabras. No copies la documentación oficial; enlázala.
+Someone who is just starting and reaches the guide without knowing the vocabulary of the trade.
 
-## Estructura
+- Address the reader as **you**, with short sentences and one idea per paragraph.
+- Explain **what something is for** first, and how to write it afterwards.
+- Take nothing for granted: if you use a concept from another guide, say so.
+- When it helps, compare with something from everyday life: "a variable is a box with a name".
+- Write in your own words. Don't copy the official documentation; link to it.
+
+## Structure
 
 ```markdown
 ---
-title: "Fundamentos de PHP"
+title: "PHP Fundamentals"
 ---
 
-# Fundamentos de PHP
+# PHP Fundamentals
 
-Qué vas a aprender y qué es la tecnología, en uno o dos párrafos.
-
----
-
-## 1. Sintaxis básica
-
-Explicación, ejemplo y, si lo hay, el error habitual.
-
-### 1.1. Insertar PHP en HTML
+What you are going to learn and what the technology is, in one or two paragraphs.
 
 ---
 
-## 2. Variables y constantes
+## 1. Basic syntax
+
+Explanation, example and, if there is one, the common mistake.
+
+### 1.1. Embedding PHP in HTML
+
+---
+
+## 2. Variables and constants
 ```
 
-- Un solo título `#` por guía.
-- El **primer párrafo** se usa como descripción de la página en los buscadores: que se entienda por sí solo.
-- Apartados numerados: `## 1.`, `### 1.1.` y, si hace falta un tercer nivel, `#### A)`.
-- Separa los apartados `##` con una línea `---`.
-- No escribas un índice: se genera solo. En él aparecen todos los `##` y, de los niveles inferiores, solo los numerados (`1.1.`) o con letra (`A)`).
-- La numeración empieza en 1 en cada guía. Para remitir a otro apartado: «la sección 3» (misma guía) o «la sección 3 de la lección 2» (otra guía; las lecciones llevan el número del menú lateral).
-- Titula con lo que se va a encontrar dentro («Variables y constantes», no «Más cosas»): el buscador enlaza a esos apartados.
+- Only one `#` title per guide.
+- The **first paragraph** is used as the page description in search engines: it must make sense on its own.
+- Numbered sections: `## 1.`, `### 1.1.` and, if a third level is needed, `#### A)`.
+- Separate the `##` sections with a `---` line.
+- Don't write a table of contents: it is generated. It lists every `##` and, from the lower levels, only the numbered (`1.1.`) or lettered (`A)`) ones.
+- Numbering starts at 1 in every guide. To refer to another section: "section 3" (same guide) or "section 3 of lesson 2" (another guide; lessons carry the number of the side menu).
+- Title each section with what will be found inside ("Variables and constants", not "More things"): the search links to those sections.
 
-Las guías de instalación van igual, y terminan comprobando que todo funciona (una orden que muestra la versión, un primer programa).
+Installation guides work the same way, and end by checking that everything runs (a command that prints the version, a first program).
 
-## Texto
+## Text
 
-- La primera vez que aparece un término, ponlo en **negrita** (se ve subrayado) y explícalo en la misma frase. Si es una aclaración corta, entre paréntesis: «*compilar* (traducir a un programa que el ordenador pueda ejecutar)».
-- Los nombres de órdenes, archivos, funciones y valores van como `código`.
-- Para enumerar cosas con nombre, una lista con el nombre en negrita. Para comparar varias características, una tabla.
-- En las guías en español, marca los textos de interfaz que están en inglés: `<span lang="en">Add to PATH</span>`. Así los lectores de pantalla los pronuncian bien.
-- **No uses emojis.** Cambian según el sistema operativo. Las dos excepciones son las marcas `❌` y `✅` dentro de los bloques de código, que la web sustituye al compilar.
+- The first time a term appears, write it in **bold** (it looks highlighted) and explain it in the same sentence. If it is a short clarification, use parentheses: "*compile* (translate into a program the computer can run)".
+- Command, file, function and value names go as `code`.
+- To enumerate things that have a name, use a list with the name in bold. To compare several features, use a table.
+- In the Spanish guides, mark interface texts that are in English: `<span lang="en">Add to PATH</span>`. That way screen readers pronounce them correctly.
+- **Don't use emojis.** They change with the operating system. The only two exceptions are the `❌` and `✅` marks inside code blocks, which the site replaces at build time.
 
-## El subrayador: las negritas
+## The highlighter: bold text
 
-En las guías, todo lo que escribes en **negrita** aparece marcado como con un rotulador morado. Es parte de la personalidad del sitio, y solo funciona si se usa con medida:
+In the guides, everything you write in **bold** appears as if marked with a violet highlighter. It is part of the personality of the site, and it only works if used sparingly:
 
-- Marca el **término que se está explicando**, o la idea que el lector no puede pasar por alto.
-- Pocas palabras: un término o una expresión, no una frase entera.
-- Como orientación, una o dos marcas por párrafo. Si todo está subrayado, nada destaca.
-- Para nombres de archivos, órdenes o código usa `código`, no negrita.
-- Dentro de un «Error habitual» las negritas no se subrayan: ese aviso ya tiene su propio color.
+- Mark the **term being explained**, or the idea the reader must not miss.
+- Few words: a term or an expression, not a whole sentence.
+- As a rule of thumb, one or two marks per paragraph. If everything is highlighted, nothing stands out.
+- For file names, commands or code use `code`, not bold.
+- Inside a "Common mistake" note, bold text is not highlighted: the note already has its own color.
 
-## Avisos con rótulo
+## Notes with a label
 
-Un párrafo que empieza por una de estas palabras en negrita, seguida de dos puntos, se convierte en un aviso con su propio rótulo y su icono:
+A paragraph that starts with one of these words in bold, followed by a colon, becomes a note with its own label and icon:
 
-| Escribe (español) | Escribe (inglés) | Para qué | Aspecto |
+| Write (English) | Write (Spanish) | Purpose | Look |
 | :--- | :--- | :--- | :--- |
-| `**Error habitual:**` | `**Common mistake:**` | Un fallo que se comete de verdad al empezar | Rojizo, con `!` |
-| `**Nota:**` | `**Note:**` | Un dato que completa la explicación | Morado, con `i` |
-| `**Consejo:**` / `**Recuerda:**` | `**Tip:**` / `**Remember:**` | Una buena práctica | Morado, con `+` |
-| `**Importante:**` | `**Important:**` | Algo que, si se salta, hace que no funcione | Morado, con `!` |
+| `**Common mistake:**` | `**Error habitual:**` | A mistake beginners really make | Reddish, with `!` |
+| `**Note:**` | `**Nota:**` | A fact that completes the explanation | Violet, with `i` |
+| `**Tip:**` / `**Remember:**` | `**Consejo:**` / `**Recuerda:**` | A good practice | Violet, with `+` |
+| `**Important:**` | `**Importante:**` | Something that breaks things if skipped | Violet, with `!` |
 
 ```markdown
-**Consejo:** escribe siempre `type="button"` en los botones que no envían el formulario.
+**Tip:** always write `type="button"` on buttons that don't submit the form.
 ```
 
-- El aviso es **ese párrafo**: escribe todo en él. Lo que venga después ya es texto normal.
-- No hace falta empezar en mayúscula: la web la pone, porque el texto pasa a su propia línea.
-- Úsalos poco. Dos avisos seguidos suelen ser uno.
-- Otras negritas con dos puntos («**Sintaxis:**», «**Regla práctica:**») no son avisos: se ven subrayadas.
+- The note is **that paragraph**: write everything in it. Whatever comes after is normal text again.
+- There is no need to start with a capital letter: the site adds it, since the text moves to its own line.
+- Use them sparingly. Two notes in a row are usually one.
+- Other bold text with a colon ("**Syntax:**", "**Rule of thumb:**") is not a note: it just looks highlighted.
 
-Dentro de una lista escrita en HTML (los pasos de las guías de instalación) el Markdown no se interpreta, así que el aviso se escribe a mano:
+Inside a list written in HTML (the steps of the installation guides) Markdown is not interpreted, so the note is written by hand:
 
 ```html
 <li>
   <div class="note note-important">
-    <span class="note-label">Importante</span>
-    Antes de pulsar «<span lang="en">Install Now</span>», marca la casilla de abajo.
+    <span class="note-label">Important</span>
+    Before clicking "Install Now", tick the box below.
   </div>
 </li>
 ```
 
-Las clases son `note-error`, `note-note`, `note-tip` y `note-important`.
+The classes are `note-error`, `note-note`, `note-tip` and `note-important`.
 
-## Bloques de código
+## Code blocks
 
-Indica siempre el lenguaje (`php`, `js`, `jsx`, `java`, `python`, `html`, `sql`, `bash`, `astro`, `json`, `plaintext`...) y deja este formato: una línea en blanco al abrir, el código sangrado con cuatro espacios y dos líneas en blanco antes de cerrar. Ese espacio es el margen que se ve en la página.
+Always state the language (`php`, `js`, `jsx`, `java`, `python`, `html`, `sql`, `bash`, `astro`, `json`, `plaintext`...) and keep this format: one blank line at the start, the code indented four spaces and two blank lines before closing. That space is the margin seen on the page.
 
 ````markdown
 ```php
 
     <?php
-    echo "¡Hola, mundo!"; // Muestra: ¡Hola, mundo!
+    echo "Hello, world!"; // Output: Hello, world!
     ?>
 
 
 ```
 ````
 
-- Ejemplos pequeños que enseñen una sola cosa. Si pasa de unas 30 líneas, divídelo.
-- Que se puedan copiar y funcionen. Si omites una parte, escribe `...` donde falta.
-- Intenta que las líneas no pasen de unos 70 caracteres: en móvil, los bloques sin ejemplos correctos o incorrectos se desplazan de lado.
-- Muestra el resultado en un comentario: `// Muestra: 15.5`, `# Resultado: 15.5` (`Output:` en inglés).
-- Usa nombres en inglés para variables y funciones (`$age`, `addTax`) y traduce los comentarios y los textos que ve el usuario.
+- Small examples that teach a single thing. If it goes over about 30 lines, split it.
+- They must be copyable and work. If you leave a part out, write `...` where it is missing.
+- Try to keep lines under about 70 characters: on mobile, blocks without correct or wrong examples scroll sideways.
+- Show the result in a comment: `// Output: 15.5`, `# Output: 15.5` (`Muestra:` or `Resultado:` in Spanish).
+- Use English names for variables and functions (`$age`, `addTax`) and translate the comments and the texts the user sees.
 
-## Ejemplos correctos e incorrectos
+## Correct and wrong examples
 
-Sirven para enseñar un fallo que se comete de verdad al empezar, junto a su arreglo. Van en dos partes:
+They show a mistake beginners really make, next to its fix. They have two parts:
 
-1. Un [aviso](#avisos-con-rótulo) **Error habitual:** que dice qué se hace mal, qué ocurre y cómo se arregla.
-2. Un bloque de código con el caso incorrecto y, después, el correcto.
+1. A **Common mistake:** [note](#notes-with-a-label) that says what is done wrong, what happens and how to fix it.
+2. A code block with the wrong case and then the correct one.
 
 ````markdown
-**Error habitual:** comparar textos con `==`. Compara si son el mismo objeto, no si contienen el mismo texto. Usa `.equals()`.
+**Common mistake:** comparing strings with `==`. It checks whether they are the same object, not whether they contain the same text. Use `.equals()`.
 
 ```java
 
-    String password = new String("secreto");
+    String password = new String("secret");
 
-    // ❌ INCORRECTO: compara posiciones de memoria
-    if (password == "secreto") { ... }
+    // ❌ WRONG: compares memory positions
+    if (password == "secret") { ... }
 
-    // ✅ CORRECTO: compara los caracteres
-    if (password.equals("secreto")) { ... }
+    // ✅ CORRECT: compares the characters
+    if (password.equals("secret")) { ... }
 
 
 ```
 ````
 
-En la web, el caso incorrecto aparece sobre fondo rojizo con un aspa en el margen y el correcto sobre fondo verdoso con una marca. Las líneas largas se parten, así que en móvil no se corta nada. El código anterior a la primera marca queda sin teñir.
+On the site, the wrong case appears on a reddish background with a cross in the margin, and the correct one on a greenish background with a tick. Long lines wrap, so nothing is cut off on mobile. The code before the first mark is not tinted.
 
-### Cómo se escribe la marca
+### How to write the mark
 
-- Al **principio de un comentario**, en su propia línea, con el comentario propio del lenguaje: `//`, `#`, `--`, `<!-- -->` o `{/* */}`. En `plaintext`, al principio de la línea.
-- Después de la marca, una palabra en mayúsculas, dos puntos y la explicación. La web muestra la palabra con solo la inicial en mayúscula.
-- El comentario, con **la misma sangría** que el código al que se refiere.
-- Primero `❌`, después `✅`. Puede haber más de dos casos.
+- At the **start of a comment**, on its own line, with the comment syntax of the language: `//`, `#`, `--`, `<!-- -->` or `{/* */}`. In `plaintext`, at the start of the line.
+- After the mark, a word in capitals, a colon and the explanation. The site shows the word with only its first letter capitalized.
+- The comment has **the same indentation** as the code it refers to.
+- `❌` first, then `✅`. There can be more than two cases.
 
-| Cuándo | Español | Inglés |
+| When | English | Spanish |
 | :--- | :--- | :--- |
-| Lo normal | `INCORRECTO` / `CORRECTO` | `WRONG` / `CORRECT` |
-| Hay un riesgo de seguridad o de perder datos | `PELIGROSO` / `SEGURO` | `DANGEROUS` / `SAFE` |
-| Se compara el efecto de usar algo | `SIN` / `CON` | `WITHOUT` / `WITH` |
+| The usual | `WRONG` / `CORRECT` | `INCORRECTO` / `CORRECTO` |
+| There is a security or data loss risk | `DANGEROUS` / `SAFE` | `PELIGROSO` / `SEGURO` |
+| Comparing the effect of using something | `WITHOUT` / `WITH` | `SIN` / `CON` |
 
-Si hace falta precisar, ponlo entre paréntesis: `❌ INCORRECTO (si quieres el valor): ...`. Si el error produce un mensaje, cítalo: `(Parse error: ...)`. Así quien lo vea en su pantalla lo reconoce.
+If you need to be more precise, use parentheses: `❌ WRONG (if you want the value): ...`. If the mistake produces a message, quote it: `(Parse error: ...)`. That way whoever sees it on their screen recognizes it.
 
-### Dónde termina un caso
+### Where a case ends
 
-Un caso ocupa desde su marca hasta lo primero que ocurra:
+A case runs from its mark until the first of these:
 
-- la siguiente marca;
-- una línea con menos sangría que el comentario de la marca (el cierre de una clase o de una etiqueta);
-- el `?>` de PHP, o el `---` que cierra el bloque de Astro en el que está la marca;
-- **dos líneas en blanco seguidas**.
+- the next mark;
+- a line indented less than the mark's comment (the end of a class or a tag);
+- the PHP `?>`, or the `---` that closes the Astro block the mark is in;
+- **two blank lines in a row**.
 
-Las dos líneas en blanco sirven cuando después viene código que no es de ningún caso y tiene la misma sangría:
+The two blank lines are useful when the code that follows belongs to no case and has the same indentation:
 
 ```jsx
-    // ✅ CON useCallback: React conserva la misma función
+    // ✅ WITH useCallback: React keeps the same function
     const handleClick = useCallback(() => {}, []);
 
 
     return <ChildButton onClick={handleClick} />;
 ```
 
-### Lo que no hay que hacer
+### What not to do
 
-- No uses `❌` ni `✅` para otra cosa dentro de un bloque de código (por ejemplo, en un texto que imprime el programa): se tomarían como una marca y desaparecerían.
-- No pongas la marca al final de una línea de código.
-- No las uses fuera de un bloque de código: en el texto normal o en una tabla se verían como emojis.
-- No marques como incorrecto algo que solo es otra forma válida de hacerlo.
+- Don't use `❌` or `✅` for anything else inside a code block (for instance, in a text the program prints): they would be taken as a mark and disappear.
+- Don't put the mark at the end of a line of code.
+- Don't use them outside a code block: in normal text or in a table they would look like emojis.
+- Don't mark as wrong something that is just another valid way of doing it.
 
-## Enlaces e imágenes
+## Links and images
 
-Los enlaces externos se escriben en HTML, para que se abran en otra pestaña y lleven la flecha ↗:
+External links are written in HTML, so that they open in a new tab and carry the ↗ arrow:
 
 ```html
-<a href="https://laravel.com/docs" class="doc-link" target="_blank" rel="noopener noreferrer" title="Documentación oficial de Laravel">documentación oficial de Laravel</a>
+<a href="https://laravel.com/docs" class="doc-link" target="_blank" rel="noopener noreferrer" title="Official Laravel documentation">official Laravel documentation</a>
 ```
 
-- Enlaza a la fuente oficial, con un texto que diga adónde lleva (no «aquí»).
-- Las imágenes van en `public/images/`, dentro de `<figure class="doc-img">`, con un texto alternativo que las describa y un `<figcaption>`. Deja una línea en blanco alrededor de la imagen para que se interprete el Markdown.
-- Si un diagrama contiene información, repítela en texto debajo.
-- Usa imágenes propias o con una licencia que lo permita, y anótalas en [ASSETS.md](../ASSETS.md).
+- Link to the official source, with a text that says where it leads (not "here").
+- Images go in `public/images/`, inside `<figure class="doc-img">`, with an alternative text that describes them and a `<figcaption>`. Leave a blank line around the image so that Markdown is interpreted.
+- If a diagram carries information, repeat it in text below.
+- Use your own images or ones whose license allows it.
 
-## Los dos idiomas
+## The two languages
 
-- Cada guía existe en `en` y en `es`, con el mismo nombre de archivo, los mismos apartados y los mismos ejemplos.
-- Si cambias una, cambia la otra.
-- Los avisos usan en cada idioma sus propias palabras (la tabla de [avisos](#avisos-con-rótulo)).
+- Every guide exists in `en` and `es`, with the same file name, the same sections and the same examples.
+- If you change one, change the other.
+- Notes use their own words in each language (see the table in [notes](#notes-with-a-label)).
 
-## Antes de publicar
+## Before publishing
 
-- [ ] El primer párrafo explica de qué va la guía.
-- [ ] El índice del menú lateral muestra los apartados que esperas.
-- [ ] El subrayado señala pocas cosas y las importantes.
-- [ ] Los avisos se ven con su rótulo.
-- [ ] Cada bloque de código tiene su lenguaje.
-- [ ] En los ejemplos correctos e incorrectos, lo teñido es justo lo que corresponde a cada caso.
-- [ ] La has mirado en una pantalla estrecha (móvil).
-- [ ] Los enlaces funcionan.
-- [ ] Las versiones en inglés y en español dicen lo mismo.
-- [ ] `npm run build` termina sin errores.
+- [ ] The first paragraph explains what the guide is about.
+- [ ] The side menu index shows the sections you expect.
+- [ ] The highlighting points at few things, and the important ones.
+- [ ] Notes show their label.
+- [ ] Every code block has its language.
+- [ ] In the correct and wrong examples, exactly what belongs to each case is tinted.
+- [ ] You have looked at it on a narrow screen (mobile).
+- [ ] Links work.
+- [ ] The English and Spanish versions say the same.
+- [ ] `npm run build` finishes without errors.

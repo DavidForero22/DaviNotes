@@ -9,7 +9,6 @@
  *   og-image.svg    -> og-image.png (1200x630)
  *
  * To change the design, edit the SVG masters and run: npm run generate:icons
- * See docs/favicon-guide.md for the full list of files and their purpose.
  */
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import sharp from "sharp";

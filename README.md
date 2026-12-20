@@ -1,6 +1,10 @@
 <h1 align="center">DaviNotes</h1>
 
 <p align="center">
+English · <a href="README.es.md">Español</a>
+</p>
+
+<p align="center">
 <em>A friendly space to explore, learn, and understand programming through visual notes.</em>
 </p>
 
@@ -14,11 +18,13 @@
 ---
 
 ## Table of Contents
-- [Description](#description "Learn more about the game's concept and purpose")
+- [Description](#description "Learn more about the project's concept and purpose")
 - [Installation](#installation "Instructions to install and run the project locally")
 - [How to Use](#how-to-use "Step-by-step guide on how to use the website")
-- [Architecture](#architecture "Understand the structure and logic behind the proyect")
+- [Architecture](#architecture "Understand the structure and logic behind the project")
 - [Technologies](#technologies "See which technologies were used to build the project")
+- [License](#license "Licenses of the code and the content")
+- [Documentation](#documentation "Every documentation file of the repository")
 
 ---
 
@@ -33,13 +39,13 @@ The main objective is to guide the user through different technologies in a basi
 
 ## Installation
 
-To run this project locally, you will need **Node.js** installed. This project uses the standard Astro setup.
+To run this project locally, you will need **Node.js** installed (version 22.18 or later, so that `npm test` can run the TypeScript tests). This project uses the standard Astro setup.
 
 1. **Clone the repository:**
 
 ```bash
     git clone https://github.com/DavidForero22/DaviNotes.git
-    cd davinotes
+    cd DaviNotes
 ```
 
 2. **Install dependencies:**
@@ -71,8 +77,9 @@ Navigating through DaviNotes is intuitive and designed for quick access to infor
 - **Home Page:** A single question, "What do you want to learn?", answered by a big search that checks whether a language or tool has notes. Below it, three short statements explain how the notes work, and a link leads to the page that lists everything.
 
 - **All languages and tools:** The page `/technologies`, with every language and tool grouped by category, each with its level, a filter by category and the explanation of each level.
+- **About:** The page `/about`, with what the project is and its version history.
 
-![Home page swhocase](/public/images/docs/home-showcase.png)
+![Home page showcase](/public/images/docs/home-showcase.png)
 
 - **Technology Overview:** Clicking on a technology takes you to its specific DocIndexLayout. Here you will find:
 
@@ -96,39 +103,73 @@ Navigating through DaviNotes is intuitive and designed for quick access to infor
 
 ## Architecture
 
-### 1. Proyect Structure
+### 1. Project Structure
 The project is built with **Astro**. The guides are Markdown files stored in a **content collection**, and a single dynamic route generates every page of the site in every supported language (English and Spanish).
+
+```mermaid
+flowchart LR
+    data["languages.ts<br>frameworks.ts"]
+    guides["Markdown guides<br>content/docs/en, content/docs/es"]
+    ui["Interface texts<br>i18n/ui.ts"]
+    router["[...path].astro"]
+    search["search/[lang].json.ts"]
+    pages["Static pages<br>/ and /es/"]
+    index["Search index<br>one per language"]
+
+    data --> router
+    guides --> router
+    ui --> router
+    data --> search
+    guides --> search
+    ui --> search
+    router --> pages
+    search --> index
+```
+
+The data files, the guides and the interface texts feed two build routes: `[...path].astro` generates the pages of both languages, and `search/[lang].json.ts` generates one search index per language.
 
 **File Structure Overview:**
 
 ```plaintext
     src
-    ├───components          # UI components (Breadcrumbs, Sidebar, InfoBox, LanguagePicker, etc.)
+    ├───components          # UI components
+    │   ├───difficulty      # Level badges, summary and legend
+    │   ├───head            # SEO tags and font preload
+    │   ├───languages       # InfoBox, LanguagePicker, LanguageRow
+    │   ├───layout          # SideBar, Breadcrumbs, Footer, ScrollToTop...
+    │   ├───lessons         # Numbered lesson path and previous/next links
+    │   ├───pages           # Home, technologies, about and "not found" screens
+    │   └───ui              # Search and help modal
     ├───content
     │   └───docs            # Guides, one folder per language
     │       ├───en
     │       │   ├───astro
+    │       │   ├───git
     │       │   ├───html
     │       │   ├───java
+    │       │   ├───mongodb
+    │       │   ├───mysql
+    │       │   ├───node
     │       │   ├───php
     │       │   │   └───laravel   # Framework guides, nested under their parent language
     │       │   ├───python
     │       │   └───react
-    │       ├───es          # Same structure as en
-    ├───data                # Static data sources (languages.ts, frameworks.ts) and the difficulty system (difficulty.ts)
+    │       └───es          # Same structure as en
+    ├───data                # languages.ts, frameworks.ts, difficulty.ts and changelog.ts
     ├───i18n                # Interface translations (ui.ts) and language helpers (utils.ts)
     ├───layouts             # Page wrappers (HomeLayout, DocInfoLayout, DocIndexLayout)
     ├───pages
-    │   ├───[...path].astro # Generates home, the technologies page, language/framework landing pages and guides for every language
-    │   └───404.astro
+    │   ├───[...path].astro # Generates home, about, technologies, language landing pages and guides for every language
+    │   ├───404.astro
+    │   └───search          # Search index of each language, generated at build time
     ├───styles              # Global and layout-specific CSS
-    ├───utils               # Utility functions (colors, sorting, localized links)
+    ├───utils               # Helpers (links, breadcrumbs, search, code examples, notes)
     └───content.config.ts   # Content collection definition
 ```
 
 **Key Components:**
 
-- `[...path].astro:` The only route of the site. It reads `languages.ts` and the `docs` collection and generates `/`, `/technologies/java`, `/technologies/java/oop`... for English, and the same pages under `/es/`.
+- `[...path].astro:` The only route of the site. It reads `languages.ts` and the `docs` collection and generates `/`, `/about`, `/technologies`, `/technologies/java`, `/technologies/java/oop`... for English, and the same pages under `/es/`.
 
 - `DocIndexLayout.astro:` The "Landing Page" of a specific language. It receives the language item from `languages.ts` and uses its color for the text highlights.
 
@@ -140,7 +181,7 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `SiteSearch.astro:` The only search of the site: in the header, and as the big, bare field of the home page and of the 404. It lists the matching languages and tools first, then lessons, then matches in the text of the guides. The index of each locale is a static file generated at build time (`pages/search/[lang].json.ts`, built by `utils/search.ts`) and downloaded the first time the field is used. Text matches link to their section and, in browsers that support text fragments, highlight the searched word.
 
-- `DiscoverFrameworks.astro:` Shown instead of the "next lesson" button at the bottom of a language's very last guide, when that language has at least one framework. Links back to the "Frameworks" section of the language's landing page.
+- `LessonNav.astro:` The previous and next lesson links at the bottom of a guide. In a language's very last guide, when that language has at least one framework, the next link is replaced by a prompt that leads to the "Frameworks" section of the language's landing page.
 
 - `HelpModal.astro:` A native HTML `<dialog>` component that acts as a quick-reference guide for beginners. It features custom entry/exit animations, backdrop click-to-close behavior, and full multi-language support.
 
@@ -148,11 +189,11 @@ The project is built with **Astro**. The guides are Markdown files stored in a *
 
 - `PageChange.astro:` Keeps the header and the menu still between pages: the default cross-fade of the whole screen is off and only the new content fades in.
 
-- `utils/code-examples.mjs:` A build step for the code blocks of the guides: comments marked with ❌ or ✅ become tinted wrong and correct cases whose long lines wrap. See the [writing rules](docs/writing-guides.md).
+- `utils/code-examples.mjs:` A build step for the code blocks of the guides: comments marked with `❌` or `✅` become tinted wrong and correct cases whose long lines wrap. See the [writing rules](docs/writing-guides.md).
 
 - `utils/notes.mjs:` Another build step: paragraphs starting with a label such as "Common mistake:" or "Tip:" become notes with their own heading and icon. Bold terms of the guides look highlighted with a marker (`styles/doc-layout.css`).
 
-- `styles/fonts.css:` The typefaces of the site, served by the site itself: Recursive for text and code, Figtree for titles. `FontPreload.astro` asks for the first two along with each page. License in [ASSETS.md](ASSETS.md).
+- `styles/fonts.css:` The typefaces of the site, served by the site itself: Recursive for text and code, Figtree for titles. `FontPreload.astro` asks for the first two along with each page. Their licenses are in `public/licenses/`.
 
 - `TechnologiesPage.astro:` The page that lists every language and tool, grouped by category, with both difficulty levels of each one. The filter by category is added by the browser; without it the whole list is simply there. Each row is a `LanguageRow.astro`.
 
@@ -200,7 +241,7 @@ The heart of the application is located at `data/languages.ts`. This file acts a
 
 By modifying this single file, you can add new categories, languages, or topics without altering the UI components.
 
-**Frameworks:** Libraries built on top of a language (e.g. Laravel for PHP) are modeled separately, in [`data/frameworks.ts`](src/data/frameworks.ts), so they never grow `languages.ts`. A `Framework` links back to its parent language by slug, and reuses the same `Concept` shape languages use for its own 3 key concepts:
+**Frameworks:** Libraries built on top of a language (e.g. Laravel for PHP) are modeled separately, in [`data/frameworks.ts`](src/data/frameworks.ts), so they never grow `languages.ts`. A `Framework` links back to its parent language by slug, and reuses the same `Concept` shape languages use for its own key concepts:
 
 ```typescript
 
@@ -210,6 +251,7 @@ By modifying this single file, you can add new categories, languages, or topics 
         desc: Localized;     // Short description shown on the collapsed row
         difficulty: DifficultyRating; // Criteria of both difficulty dimensions, see docs/difficulty-system.md
         slug: string;        // e.g., "laravel" -> /technologies/php/laravel
+        icon: string;        // Framework logo
         concepts: Concept[]; // Same shape as a language's own concepts
     }
 ```
@@ -255,16 +297,23 @@ This project is built with modern web standards, focusing on performance and typ
 | ![View Transitions](https://img.shields.io/badge/View%20Transitions-SPA-6E5494?logo=astro&logoColor=white) | Provides a SPA-like feel (smooth fading between pages) while maintaining the benefits of a multi-page application using Astro ClientRouter. |
 | ![Markdown](https://img.shields.io/badge/Markdown-Content-000000?logo=markdown&logoColor=white) | Used for the actual documentation content, making it easy to write and format technical notes. |
 
-Want to contribute a guide? See [Adding or Updating a Language Guide](docs/adding-a-guide.md) for the step-by-step process, and the [writing rules](docs/writing-guides.md) (in Spanish) for how to write the content.
+Want to contribute a guide? See [Adding or Updating a Language Guide](docs/adding-a-guide.md) for the step-by-step process, and the [writing rules](docs/writing-guides.md) for how to write the content.
 
 ---
 
-<div align="center">
-<sub>
+## License
 
-Source code is licensed under the MIT License.
+- Source code is licensed under the [MIT License](LICENSE).
+- Written content is licensed under [Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0)](CONTENT_LICENSE.md). Logos and other third-party material are excluded.
 
-Documentation is licensed under Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0).
+---
 
-</sub>
-</div>
+## Documentation
+
+| Document | Contents | Español |
+|---|---|---|
+| [README](README.md) | Project overview | [README](README.es.md) |
+| [Adding or updating a guide](docs/adding-a-guide.md) | How to add guides, technologies, frameworks and locales | [Versión en español](docs/adding-a-guide.es.md) |
+| [Writing rules](docs/writing-guides.md) | How to write the content of a guide | [Versión en español](docs/writing-guides.es.md) |
+| [Difficulty system](docs/difficulty-system.md) | Levels, criteria, formula and current ratings | [Versión en español](docs/difficulty-system.es.md) |
+| [Content license](CONTENT_LICENSE.md) | License of the written content | [Versión en español](CONTENT_LICENSE.es.md) |
