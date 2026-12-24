@@ -324,6 +324,15 @@ export const languages: Category[] = [
                         slug: "functions-objects",
                         advanced: true,
                     },
+                    {
+                        title: { en: "Advanced Asynchrony", es: "Asincronía avanzada" },
+                        desc: {
+                            en: "The event loop, promises in parallel, canceling and retrying.",
+                            es: "El bucle de eventos, promesas en paralelo, cancelar y reintentar.",
+                        },
+                        slug: "advanced-async",
+                        advanced: true,
+                    },
                 ],
             },
             {
