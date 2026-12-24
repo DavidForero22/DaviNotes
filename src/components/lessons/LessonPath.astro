@@ -2,32 +2,47 @@
 /**
  * Lessons as a path: a line joins the numbered steps, in the order they are read.
  * Used for the lessons of a language (starting at 0 with the installation guide) and,
- * smaller, for the lessons of each framework.
+ * smaller, for the lessons of each framework. With advanced lessons, it is shown in two blocks.
  */
+import type { Lang } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+import { splitByLevel } from "../../utils/course";
+
 interface Props {
-	steps: { href: string; title: string; desc: string }[];
+	steps: { href: string; title: string; desc: string; advanced?: boolean }[];
+	lang: Lang;
 	/** Number of the first step. */
 	start?: 0 | 1;
 	/** Smaller nodes and text, for a path that sits inside another section. */
 	compact?: boolean;
 }
 
-const { steps, start = 1, compact = false } = Astro.props;
+const { steps, lang, start = 1, compact = false } = Astro.props;
+const t = useTranslations(lang);
 ---
 
-<ol class:list={["lesson-path", { compact }]}>
-	{
-		steps.map((step, index) => (
-			<li>
-				<a href={step.href}>
-					<span class="step">{index + start}</span>
-					<span class="step-title">{step.title}</span>
-					<span class="step-desc">{step.desc}</span>
-				</a>
-			</li>
-		))
-	}
-</ol>
+{
+	splitByLevel(steps).map((block) => {
+		const label = block.level && t(`lessons.${block.level}`);
+
+		return (
+			<>
+				{label && <p class="block-label">{label}</p>}
+				<ol class:list={["lesson-path", { compact }]} aria-label={label}>
+					{block.lessons.map((step, index) => (
+						<li>
+							<a href={step.href}>
+								<span class="step">{start + block.start + index}</span>
+								<span class="step-title">{step.title}</span>
+								<span class="step-desc">{step.desc}</span>
+							</a>
+						</li>
+					))}
+				</ol>
+			</>
+		);
+	})
+}
 
 <style>
 	.lesson-path {
@@ -39,6 +54,19 @@ const { steps, start = 1, compact = false } = Astro.props;
 
 	.lesson-path.compact {
 		--node: 32px;
+	}
+
+	.block-label {
+		margin: 0 0 1rem;
+		color: #c4b5fd;
+		font-size: 0.8rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+
+	.lesson-path + .block-label {
+		margin-top: 2rem;
 	}
 
 	.lesson-path li {

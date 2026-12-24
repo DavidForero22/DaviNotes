@@ -11,7 +11,27 @@ export interface Course {
 	icon: string;
 	/** 0 when the path starts with the installation guide, 1 otherwise. */
 	firstNumber: 0 | 1;
-	lessons: { href: string; title: string; current: boolean }[];
+	lessons: { href: string; title: string; current: boolean; advanced?: boolean }[];
+}
+
+/** A run of consecutive lessons of the same level. */
+export interface LessonBlock<Lesson> {
+	/** Unset when the path has no advanced lessons, so there is nothing to tell apart. */
+	level?: "base" | "advanced";
+	/** Position of its first lesson in the whole path, so the numbers carry on. */
+	start: number;
+	lessons: Lesson[];
+}
+
+/** Splits a path where its first advanced lesson is. */
+export function splitByLevel<Lesson extends { advanced?: boolean }>(lessons: Lesson[]): LessonBlock<Lesson>[] {
+	const split = lessons.findIndex((lesson) => lesson.advanced);
+	if (split <= 0) return [{ start: 0, lessons }];
+
+	return [
+		{ level: "base", start: 0, lessons: lessons.slice(0, split) },
+		{ level: "advanced", start: split, lessons: lessons.slice(split) },
+	];
 }
 
 /**

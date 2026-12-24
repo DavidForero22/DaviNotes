@@ -41,6 +41,7 @@ const steps = [
 		href: languageHref(item, lang, concept.slug),
 		title: pick(concept.title, lang),
 		desc: pick(concept.desc, lang),
+		advanced: concept.advanced,
 	})),
 ];
 
@@ -63,7 +64,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 
 		<section>
 			<h2>{t("index.keyConcepts")}</h2>
-			<LessonPath steps={steps} start={0} />
+			<LessonPath steps={steps} lang={lang} start={0} />
 		</section>
 
 		{
@@ -108,10 +109,12 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 										<p class="framework-concepts-label">{t("index.frameworkConcepts")}</p>
 										<LessonPath
 											compact
+											lang={lang}
 											steps={framework.concepts.map((concept) => ({
 												href: languageHref(item, lang, `${framework.slug}/${concept.slug}`),
 												title: pick(concept.title, lang),
 												desc: pick(concept.desc, lang),
+												advanced: concept.advanced,
 											}))}
 										/>
 									</div>

@@ -43,6 +43,8 @@ export interface Concept {
     title: Localized;
     desc: Localized;
     slug: string;
+    /** Lessons that go beyond the basics. They go last: the path is then split into two blocks. */
+    advanced?: boolean;
 }
 
 /**

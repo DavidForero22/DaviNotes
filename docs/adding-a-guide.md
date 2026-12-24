@@ -38,6 +38,7 @@ Open [`src/data/languages.ts`](../src/data/languages.ts) and find the `LanguageI
 
 - `title` and `desc` must be filled in **both locales** (`en`, `es`) — these strings power the sidebar and the language landing page directly, they are not translated automatically.
 - `slug` should be a short, kebab-case identifier. It will become part of the URL (`/technologies/<technology>/<slug>`) and must match the Markdown file name in the next step.
+- `advanced: true` (optional) marks a lesson that goes beyond the basics. With one or more, the sidebar and the landing page split the path into **Basics** and **Advanced**. Advanced lessons always go last in the list.
 
 ### 2. Create the Markdown file for each locale
 

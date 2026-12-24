@@ -118,8 +118,13 @@ export async function getStaticPaths() {
 				firstNumber: 0,
 				lessons: [
 					{ slug: INSTALLATION_GUIDE_SLUG, title: t("index.installGuide") },
-					...item.concepts.map((concept) => ({ slug: concept.slug, title: pick(concept.title, lang) })),
-				].map(({ slug, title }) => ({
+					...item.concepts.map((concept) => ({
+						slug: concept.slug,
+						title: pick(concept.title, lang),
+						advanced: concept.advanced,
+					})),
+				].map(({ slug, title, ...level }) => ({
+					...level,
 					href: languageHref(item, lang, slug),
 					title,
 					current: slug === currentSlug,
@@ -188,6 +193,7 @@ export async function getStaticPaths() {
 									href: languageHref(item, lang, `${framework.slug}/${lesson.slug}`),
 									title: pick(lesson.title, lang),
 									current: lesson.slug === concept.slug,
+									advanced: lesson.advanced,
 								})),
 							},
 							previous: getFrameworkLesson(concept.slug, -1),

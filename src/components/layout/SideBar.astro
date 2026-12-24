@@ -2,7 +2,7 @@
 import type { MarkdownHeading } from "astro";
 import type { Lang } from "../../i18n/ui";
 import { useTranslations } from "../../i18n/utils";
-import type { Course } from "../../utils/course";
+import { splitByLevel, type Course } from "../../utils/course";
 
 /**
  * Menu of a guide. It only shows the learning path the guide belongs to: its lessons in order
@@ -51,34 +51,43 @@ const t = useTranslations(lang);
 			{course.title}
 		</a>
 
-		<ol class="nav-list lessons">
-			{
-				course.lessons.map((lesson, index) => (
-					<li>
-						<a
-							href={lesson.href}
-							class:list={["lesson", { active: lesson.current }]}
-							aria-current={lesson.current ? "page" : undefined}
-						>
-							<span class="number">{index + course.firstNumber}</span>
-							<span>{lesson.title}</span>
-						</a>
+		{
+			splitByLevel(course.lessons).map((block) => {
+				const label = block.level && t(`lessons.${block.level}`);
 
-						{lesson.current && sections.length > 0 && (
-							<ul class="toc" aria-label={t("nav.onThisPage")}>
-								{sections.map((section) => (
-									<li>
-										<a href={`#${section.slug}`} class:list={{ subsection: section.depth > 2 }} lang={sectionsLang}>
-											{section.text}
-										</a>
-									</li>
-								))}
-							</ul>
-						)}
-					</li>
-				))
-			}
-		</ol>
+				return (
+					<>
+						{label && <p class="block-label">{label}</p>}
+						<ol class="nav-list lessons" aria-label={label}>
+							{block.lessons.map((lesson, index) => (
+								<li>
+									<a
+										href={lesson.href}
+										class:list={["lesson", { active: lesson.current }]}
+										aria-current={lesson.current ? "page" : undefined}
+									>
+										<span class="number">{course.firstNumber + block.start + index}</span>
+										<span>{lesson.title}</span>
+									</a>
+
+									{lesson.current && sections.length > 0 && (
+										<ul class="toc" aria-label={t("nav.onThisPage")}>
+											{sections.map((section) => (
+												<li>
+													<a href={`#${section.slug}`} class:list={{ subsection: section.depth > 2 }} lang={sectionsLang}>
+														{section.text}
+													</a>
+												</li>
+											))}
+										</ul>
+									)}
+								</li>
+							))}
+						</ol>
+					</>
+				);
+			})
+		}
 	</nav>
 </aside>
 
@@ -215,6 +224,20 @@ const t = useTranslations(lang);
 		list-style: none;
 		padding: 0;
 		margin: 0;
+	}
+
+	.block-label {
+		margin: 0 0 0.25rem;
+		padding-inline: 0.5rem;
+		color: #c4b5fd;
+		font-size: 0.7rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+	}
+
+	.lessons + .block-label {
+		margin-top: 0.75rem;
 	}
 
 	/* The lessons are a path, like in the index of the language: numbered steps joined by a line */

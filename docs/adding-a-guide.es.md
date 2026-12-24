@@ -38,6 +38,7 @@ Abre [`src/data/languages.ts`](../src/data/languages.ts) y busca el `LanguageIte
 
 - `title` y `desc` deben rellenarse en **los dos idiomas** (`en`, `es`): estos textos alimentan directamente el menú lateral y la ficha del lenguaje; no se traducen solos.
 - `slug` debe ser un identificador corto en kebab-case. Forma parte de la URL (`/technologies/<tecnología>/<slug>`) y debe coincidir con el nombre del archivo del paso siguiente.
+- `advanced: true` (opcional) marca una lección que va más allá de la base. Con una o más, el índice lateral y la ficha separan el recorrido en **Base** y **Avanzado**. Las avanzadas van siempre al final de la lista.
 
 ### 2. Crear el archivo Markdown de cada idioma
 
