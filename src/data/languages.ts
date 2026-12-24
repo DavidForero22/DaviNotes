@@ -315,6 +315,15 @@ export const languages: Category[] = [
                         },
                         slug: "dom-events-async",
                     },
+                    {
+                        title: { en: "Functions & Objects in Depth", es: "Funciones y objetos a fondo" },
+                        desc: {
+                            en: "Closures, the value of this, prototypes and classes with private fields.",
+                            es: "Closures, el valor de this, prototipos y clases con campos privados.",
+                        },
+                        slug: "functions-objects",
+                        advanced: true,
+                    },
                 ],
             },
             {
