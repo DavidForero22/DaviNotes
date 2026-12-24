@@ -4,7 +4,7 @@ title: "PHP Installation Guide"
 
 # PHP Installation Guide
 
-To run PHP code you need the **PHP interpreter**: the program that reads your `.php` files and executes them. We recommend installing a recent stable version (PHP 8.3 or newer).
+To run PHP code you need the **PHP interpreter**: the program that reads your `.php` files and executes them. We recommend installing a recent stable version (PHP 8.4 or newer).
 
 Several steps below use the **terminal** (also called *command line*, *Command Prompt* or *PowerShell* on Windows): a window where you type commands instead of clicking buttons.
 
@@ -21,7 +21,7 @@ Several steps below use the **terminal** (also called *command line*, *Command P
        class="doc-link" 
        target="_blank" 
        rel="noopener noreferrer"
-       title="Download XAMPP from Apache Friends">Apache Friends website</a>. XAMPP is a free package that installs PHP together with a web server (Apache) and a database (MariaDB).
+       title="Download XAMPP from Apache Friends">Apache Friends website</a> and choose the download with PHP 8.4 or newer. XAMPP is a free package that installs PHP together with a web server (Apache) and a database (MariaDB).
   </li>
   <li>
     Run the downloaded <code>.exe</code> file. During installation you can untick components you do not need, such as "FileZilla" or "Tomcat", to keep it light.
@@ -74,9 +74,9 @@ You should see something similar to this (the numbers depend on your version):
 
 ```bash
 
-    PHP 8.3.14 (cli) (built: Nov 19 2024 15:14:02) (NTS)
+    PHP 8.5.3 (cli) (built: Feb 10 2026 18:43:53) (NTS Visual C++ 2022 x64)
     Copyright (c) The PHP Group
-    Zend Engine v4.3.14, Copyright (c) Zend Technologies
+    Zend Engine v4.5.3, Copyright (c) Zend Technologies
 
 
 ```

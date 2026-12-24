@@ -12,7 +12,7 @@ Antes de construir nada con Node.js, conviene entender qué es realmente, cómo 
 
 **Node.js** no es un lenguaje ni un framework: es un **entorno de ejecución** que te permite ejecutar código JavaScript fuera de un navegador web. Antes de que existiera Node.js (2009), JavaScript solo podía ejecutarse dentro de navegadores, lo que significaba que no se podía usar para construir servidores, herramientas de línea de comandos o scripts que accedieran al sistema de archivos.
 
-Node.js está construido sobre **V8**, el mismo motor de JavaScript que usa Google Chrome para ejecutar el JavaScript de cada página web. V8 compila JavaScript directamente a código máquina nativo en lugar de interpretarlo línea a línea, lo que es una de las razones por las que las aplicaciones de Node.js pueden ser muy rápidas. Node.js envuelve a V8 con APIs adicionales (para archivos, redes, procesos, etc.) que tienen sentido en un servidor, pero que no lo tendrían —o serían un riesgo de seguridad— dentro de un navegador.
+Node.js está construido sobre **V8**, el mismo motor de JavaScript que usa Google Chrome para ejecutar el JavaScript de cada página web. V8 no se limita a interpretar el código: mientras el programa se ejecuta, convierte a código máquina las partes que más se repiten (compilación **JIT**, «justo a tiempo»), lo que es una de las razones por las que las aplicaciones de Node.js pueden ser muy rápidas. Node.js envuelve a V8 con APIs adicionales (para archivos, redes, procesos, etc.) que tienen sentido en un servidor, pero que no lo tendrían —o serían un riesgo de seguridad— dentro de un navegador.
 
 | | JavaScript en el navegador | Node.js |
 | :--- | :--- | :--- |
@@ -101,6 +101,8 @@ Como el código basado en callbacks puede volverse difícil de leer rápidamente
         console.log(data);
     }
 
+    leerDatos();
+
 
 ```
 
@@ -170,10 +172,10 @@ Las librerías instaladas se descargan en una carpeta `node_modules`, y la versi
         "dev": "node --watch index.js"
       },
       "dependencies": {
-        "express": "^4.19.2"
+        "express": "^5.3.0"
       },
       "devDependencies": {
-        "jest": "^29.7.0"
+        "jest": "^30.5.2"
       }
     }
 

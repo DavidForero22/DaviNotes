@@ -89,7 +89,8 @@ Un **remoto** es una versión de tu repositorio alojada en otro sitio (como GitH
     git remote add origin <url>  # Enlazar un remoto llamado "origin" a este repositorio
     git fetch                     # Descargar los commits nuevos del remoto, sin fusionarlos
     git pull                      # Descargar Y fusionar los commits nuevos en tu rama actual
-    git push                      # Subir tus commits locales al remoto
+    git push -u origin main       # La primera vez: subir la rama y enlazarla con el remoto
+    git push                      # Después: subir tus commits locales al remoto
 
 
 ```
@@ -98,4 +99,4 @@ Un **remoto** es una versión de tu repositorio alojada en otro sitio (como GitH
 
 **GUI:** botones directos de **Fetch**, **Pull** y **Push**, normalmente acompañados de indicadores que muestran cuántos commits vas por delante o por detrás del remoto.
 
-**Error habitual:** ejecutar `git pull` en una rama con cambios locales sin preparar, lo que provoca conflictos evitables; primero haz commit o guarda tu trabajo con `stash` (ver la sección 1 de la lección 3). Evita también forzar el push (`git push --force`) a una rama en la que trabaja más gente, ya que puede sobrescribir sus commits.
+**Error habitual:** ejecutar `git pull` con cambios sin confirmar. Si tocan los mismos archivos que llegan del remoto, Git se niega a fusionar; primero haz commit o guarda tu trabajo con `stash` (ver la sección 1 de la lección 3). Evita también forzar el push (`git push --force`) a una rama en la que trabaja más gente, ya que puede sobrescribir sus commits.

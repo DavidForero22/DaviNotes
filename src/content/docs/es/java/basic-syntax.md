@@ -8,6 +8,8 @@ Java es un lenguaje **fuertemente tipado**: cada dato tiene un *tipo* fijo (núm
 
 Java se organiza en **clases**. Una clase es un bloque de código con nombre que agrupa datos y acciones relacionados. Todo el código que escribas debe estar dentro de una clase; no puede haber instrucciones «sueltas» fuera de ellas.
 
+**Nota:** desde Java 25, un programa pequeño puede escribirse sin declarar la clase, con solo un método `void main()`. Aquí usamos la forma clásica, que funciona en todas las versiones y es la que verás en la mayoría de proyectos.
+
 ---
 
 ## 1. Estructura

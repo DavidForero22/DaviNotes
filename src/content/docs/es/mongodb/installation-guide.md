@@ -6,7 +6,7 @@ title: "Guía de instalación de MongoDB"
 
 **MongoDB** es un **servidor de bases de datos**, igual que MySQL: un programa que se ejecuta en segundo plano y se encarga de almacenar y recuperar tus datos de forma fiable. La diferencia está en *cómo* almacena esos datos: en lugar de filas y columnas, MongoDB guarda registros flexibles, parecidos a JSON, llamados **documentos**, que se explican en detalle en la siguiente guía.
 
-Instalar MongoDB te da el propio servidor de base de datos (`mongod`) más **mongosh**, el cliente de línea de comandos que usas para comunicarte con él.
+Para trabajar necesitas dos cosas: el servidor de base de datos (`mongod`) y **mongosh**, el cliente de línea de comandos que usas para comunicarte con él. En Windows se descargan por separado.
 
 ---
 
@@ -26,7 +26,10 @@ Instalar MongoDB te da el propio servidor de base de datos (`mongod`) más **mon
     Ejecuta el instalador y elige la instalación <strong>"Complete"</strong>. Mantén activada la opción de instalar MongoDB como <strong>Servicio de Windows</strong>, así el servidor de base de datos se inicia automáticamente en segundo plano cada vez que enciendes el ordenador.
   </li>
   <li>
-    Cuando se te indique, instala también <strong>MongoDB Compass</strong>, la herramienta gráfica oficial (se explica en la sección 4).
+    Cuando se te indique, instala también <strong>MongoDB Compass</strong>, la herramienta gráfica oficial (se explica en la sección 5).
+  </li>
+  <li>
+    El instalador no incluye <strong>mongosh</strong>: descárgalo aparte desde la <a href="https://www.mongodb.com/try/download/shell" class="doc-link" target="_blank" rel="noopener noreferrer" title="Descarga de MongoDB Shell">página de MongoDB Shell</a> e instálalo.
   </li>
 </ol>
 
@@ -41,7 +44,7 @@ Abre una **nueva** ventana de Símbolo del sistema o PowerShell y escribe:
 
 ```
 
-Deberías ver un número de versión, por ejemplo `db version v7.0.5`.
+Deberías ver un número de versión, por ejemplo `db version v9.0.4`. Si la terminal no reconoce `mongod`, añade al PATH su carpeta, normalmente `C:\Program Files\MongoDB\Server\9.0\bin`.
 
 ---
 
@@ -56,8 +59,9 @@ Deberías ver un número de versión, por ejemplo `db version v7.0.5`.
 ```bash
 
     brew tap mongodb/brew
-    brew install mongodb-community
-    brew services start mongodb-community   # Inicia el servidor de base de datos y lo mantiene en marcha
+    brew trust mongodb/brew                     # Homebrew pide confiar en repositorios externos
+    brew install mongodb-community@9.0
+    brew services start mongodb-community@9.0   # Inicia el servidor y lo mantiene en marcha
 
 
 ```
@@ -79,9 +83,9 @@ Instalar MongoDB en Linux requiere primero añadir el repositorio oficial de paq
 
 ```bash
 
-    # Importa la clave GPG pública de MongoDB y añade su repositorio de paquetes (los comandos varían un poco según la versión; consulta la documentación oficial)
-    curl -fsSL https://pgp.mongodb.com/server-7.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
-    echo "deb [ signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+    # Ejemplo para MongoDB 9.0 en Ubuntu 24.04 (noble); para otra versión, consulta la documentación oficial
+    curl -fsSL https://pgp.mongodb.com/server-9.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-9.gpg --dearmor
+    echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-9.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/9.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-9.0.list
 
     sudo apt update
     sudo apt install mongodb-org

@@ -43,7 +43,7 @@ A **subquery** is a query nested inside another one, useful when a filter depend
 
 ```sql
 
-    -- Finds customers whose total spending is above the average
+    -- Customers whose total spending is higher than the amount of an average order
     SELECT name FROM customers
     WHERE id IN (
         SELECT customer_id FROM orders
@@ -82,7 +82,8 @@ A **subquery** is a query nested inside another one, useful when a filter depend
 
 ```sql
 
-    -- WHERE: only consider orders placed this year, before grouping
+    -- Assuming orders also has an order_date column
+    -- WHERE: only consider orders placed in 2024, before grouping
     -- HAVING: after grouping, only keep customers who spent over $500 in total
     SELECT customer_id, SUM(total) AS total_spent
     FROM orders
@@ -135,19 +136,20 @@ Without help, MySQL has to scan every single row of a table to find the ones mat
 
 ```sql
 
+    -- Assuming customers also has the email, last_name and first_name columns
     CREATE INDEX idx_customer_email ON customers(email);
 
-    -- A UNIQUE index also enforces that no two rows share the same value
+    -- Or, instead, a UNIQUE index, which also prevents repeated values
     CREATE UNIQUE INDEX idx_customer_email_unique ON customers(email);
 
 
 ```
 
-By default, MySQL (via InnoDB) builds indexes using a **B-Tree**, a structure organized so that finding any value takes roughly the same, small number of steps regardless of how large the table grows. A **composite index** covers more than one column at once, and speeds up queries that filter or sort by that exact combination of columns together.
+By default, MySQL (via InnoDB) builds indexes using a **B-Tree**, a structure organized so that finding any value takes roughly the same, small number of steps regardless of how large the table grows. A **composite index** covers more than one column at once, and speeds up queries that filter or sort by those columns, always starting with the first one.
 
 ```sql
 
-    -- Speeds up queries that filter by BOTH last_name and first_name together
+    -- Helps filtering by last_name, or by last_name and first_name (not by first_name alone)
     CREATE INDEX idx_full_name ON customers(last_name, first_name);
 
 
@@ -169,7 +171,7 @@ A **view** is a saved query that behaves like a virtual table: it does not store
     SELECT customers.name, COUNT(orders.id) AS order_count
     FROM customers
     LEFT JOIN orders ON orders.customer_id = customers.id
-    GROUP BY customers.name;
+    GROUP BY customers.id, customers.name;   -- With the id, namesakes do not get mixed
 
     -- From now on, this reads just like a regular table
     SELECT * FROM customer_orders_summary;

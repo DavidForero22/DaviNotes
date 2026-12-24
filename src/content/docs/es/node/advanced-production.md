@@ -65,7 +65,10 @@ Los **Worker Threads** permiten ejecutar JavaScript en paralelo, en hilos separa
     const { Worker } = require("worker_threads");
 
     const worker = new Worker("./heavy-task.js");
-    worker.on("message", (result) => console.log("Resultado:", result));
+    worker.on("message", (result) => {
+        console.log("Resultado:", result);
+        worker.terminate(); // Cierra el hilo para que el programa pueda terminar
+    });
     worker.postMessage(42);
 
     // heavy-task.js
@@ -203,13 +206,13 @@ La configuración que cambia entre entornos (URLs de base de datos, claves de AP
 
 **Docker** empaqueta una aplicación junto con su entorno de ejecución exacto (versión de Node.js, dependencias del sistema) en una única **imagen** portable, para que se ejecute igual en cualquier máquina, resolviendo el clásico problema de "en mi máquina funciona".
 
-```bash
+```dockerfile
 
     # Dockerfile
-    FROM node:20-alpine
+    FROM node:26-alpine
     WORKDIR /app
     COPY package*.json ./
-    RUN npm install --production
+    RUN npm ci --omit=dev
     COPY . .
     CMD ["node", "index.js"]
 
@@ -223,7 +226,8 @@ Una vez desplegada, un gestor de procesos como **PM2** mantiene la aplicación e
     npm install -g pm2
     pm2 start index.js --name mi-app    # Inicia la app y la mantiene viva
     pm2 logs mi-app                      # Muestra los logs de la aplicación en directo
-    pm2 restart mi-app                   # Reinicia sin tiempo de inactividad
+    pm2 restart mi-app                   # Detiene la app y la vuelve a arrancar
+    pm2 reload mi-app                    # Sin cortes, si se arrancó en modo cluster (con -i)
 
 
 ```

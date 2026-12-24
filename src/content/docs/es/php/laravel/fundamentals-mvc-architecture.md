@@ -38,7 +38,7 @@ La configuración que cambia entre entornos (credenciales de base de datos, clav
 | Directorio | Propósito |
 | :--- | :--- |
 | `app/` | Código de la aplicación: Modelos, Controladores, Providers... |
-| `routes/` | Definición de rutas (`web.php`, `api.php`) |
+| `routes/` | Definición de rutas (`web.php`; `api.php` se añade con `php artisan install:api`) |
 | `resources/views/` | Plantillas Blade |
 | `database/migrations/` | Control de versiones del esquema de base de datos |
 | `.env` | Configuración específica del entorno (nunca se sube al repositorio) |
@@ -69,6 +69,8 @@ Para cualquier cosa más allá de una respuesta de una sola línea, la ruta apun
 
     // app/Http/Controllers/BookController.php
     namespace App\Http\Controllers;
+
+    use App\Models\Book;
 
     class BookController extends Controller
     {
@@ -184,7 +186,7 @@ La **inyección de dependencias** significa que una clase recibe desde fuera los
 
 ```
 
-Un **Service Provider** es el lugar donde la aplicación le indica al contenedor de Laravel *cómo* construir una clase, normalmente cuando esa clase necesita una configuración específica en lugar de un simple `new SomeClass()`. Toda aplicación Laravel ya viene con varios providers por defecto, registrados en `bootstrap/providers.php`.
+Un **Service Provider** es el lugar donde la aplicación le indica al contenedor de Laravel *cómo* construir una clase, normalmente cuando esa clase necesita una configuración específica en lugar de un simple `new SomeClass()`. Toda aplicación Laravel ya viene con uno, `AppServiceProvider`, y los providers se registran en `bootstrap/providers.php`.
 
 ```php
 

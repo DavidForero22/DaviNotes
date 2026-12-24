@@ -107,8 +107,9 @@ Collections are defined in a file called `src/content.config.ts`. For each colle
 ```ts
 
     // src/content.config.ts
-    import { defineCollection, z } from 'astro:content';
+    import { defineCollection } from 'astro:content';
     import { glob } from 'astro/loaders';
+    import { z } from 'astro/zod';
     
     const blog = defineCollection({
       // Load every .md file inside src/content/blog
@@ -158,7 +159,7 @@ To read the entries of a collection, use the `getCollection()` function. It is u
 
 `post.data` contains the frontmatter values, already checked by the schema, and `<Content />` displays the body of the Markdown file.
 
-**Common mistake:** following old tutorials. Before Astro 5, the configuration file was `src/content/config.ts`, entries used `post.slug` and the content was rendered with `post.render()`. In current versions, use `src/content.config.ts`, `post.id` and `render(post)`.
+**Common mistake:** following old tutorials. Before Astro 5, the configuration file was `src/content/config.ts`, entries used `post.slug` and the content was rendered with `post.render()`. In current versions, use `src/content.config.ts`, `post.id` and `render(post)`, and import `z` from `astro/zod` (importing it from `astro:content` is deprecated).
 
 ```astro
 

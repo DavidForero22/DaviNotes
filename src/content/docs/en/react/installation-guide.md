@@ -14,7 +14,7 @@ Several steps use the **terminal** (also called *command line*, *Command Prompt*
 
 React projects are created and run with **Node.js**, a program that runs JavaScript outside the browser. Installing Node.js also installs **npm** (Node Package Manager), the tool that downloads the libraries your project needs, React included.
 
-- Download and install the **LTS** version (the recommended one) from the <a href="https://nodejs.org/" class="doc-link" target="_blank" rel="noopener noreferrer" title="Official Node.js website">official Node.js website</a>. Version 20 or newer is required.
+- Download and install the **LTS** version (the recommended one) from the <a href="https://nodejs.org/" class="doc-link" target="_blank" rel="noopener noreferrer" title="Official Node.js website">official Node.js website</a>. Vite needs version 20.19, 22.12 or newer; the current LTS version meets that.
 
 Then open a **new** terminal and check that both are installed:
 
@@ -26,7 +26,7 @@ Then open a **new** terminal and check that both are installed:
 
 ```
 
-Each command should print a version number (for example, `v22.12.0` and `10.9.0`).
+Each command should print a version number (for example, `v26.15.1` and `11.12.0`).
 
 ---
 
@@ -41,7 +41,7 @@ The recommended way to start a React project is with **Vite**, a tool that prepa
 
 ```
 
-This creates a folder called `my-app` with everything needed to start. You can replace `my-app` with any name you like (lowercase and without spaces is safest). If the tool asks you any questions, you can accept the default answers.
+This creates a folder called `my-app` with everything needed to start. You can replace `my-app` with any name you like (lowercase and without spaces is safest). At the end, the tool asks whether you want to install the dependencies and start the project right away (*Install with npm and start now?*). If you answer yes, the next two steps are already done; if you answer no, carry on with them.
 
 *Note: many older tutorials use `npx create-react-app`. That tool was officially deprecated in 2025 and is no longer recommended for new projects.*
 

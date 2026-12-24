@@ -131,7 +131,7 @@ A plain field like `{ genre: "sci-fi" }` only matches an exact value. **Query op
 
 ```
 
-**Common mistake:** calling `updateOne({ title: "Dune" }, { price: 17.99 })` **without** `$set`. Without an update operator, MongoDB treats the second argument as the document's **entire new content** and replaces everything else in it — every other field the document had is silently deleted.
+**Common mistake:** calling `updateOne({ title: "Dune" }, { price: 17.99 })` **without** `$set`. `updateOne` needs an update operator, so it rejects the command with an error (*Update document requires atomic operators*). The method that replaces the whole document is `replaceOne`, and with it you lose every field you do not include.
 
 ---
 

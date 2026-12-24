@@ -4,7 +4,7 @@ title: "Guía de instalación de PHP"
 
 # Guía de instalación de PHP
 
-Para ejecutar código PHP necesitas el **intérprete de PHP**: el programa que lee tus archivos `.php` y los ejecuta. Te recomendamos instalar una versión estable reciente (PHP 8.3 o posterior).
+Para ejecutar código PHP necesitas el **intérprete de PHP**: el programa que lee tus archivos `.php` y los ejecuta. Te recomendamos instalar una versión estable reciente (PHP 8.4 o posterior).
 
 Varios pasos usan la **terminal** (también llamada *línea de comandos*, *Símbolo del sistema* o *PowerShell* en Windows): una ventana en la que escribes órdenes en lugar de hacer clic en botones.
 
@@ -21,7 +21,7 @@ Varios pasos usan la **terminal** (también llamada *línea de comandos*, *Símb
        class="doc-link" 
        target="_blank" 
        rel="noopener noreferrer"
-       title="Descargar XAMPP desde Apache Friends">web de Apache Friends</a>. XAMPP es un paquete gratuito que instala PHP junto con un servidor web (Apache) y una base de datos (MariaDB).
+       title="Descargar XAMPP desde Apache Friends">web de Apache Friends</a> y elige la descarga con PHP 8.4 o posterior. XAMPP es un paquete gratuito que instala PHP junto con un servidor web (Apache) y una base de datos (MariaDB).
   </li>
   <li>
     Ejecuta el archivo <code>.exe</code> descargado. Durante la instalación puedes desmarcar los componentes que no necesites, como «FileZilla» o «Tomcat», para que ocupe menos.
@@ -74,9 +74,9 @@ Deberías ver algo parecido a esto (los números dependen de tu versión):
 
 ```bash
 
-    PHP 8.3.14 (cli) (built: Nov 19 2024 15:14:02) (NTS)
+    PHP 8.5.3 (cli) (built: Feb 10 2026 18:43:53) (NTS Visual C++ 2022 x64)
     Copyright (c) The PHP Group
-    Zend Engine v4.3.14, Copyright (c) Zend Technologies
+    Zend Engine v4.5.3, Copyright (c) Zend Technologies
 
 
 ```

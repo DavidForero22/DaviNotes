@@ -15,18 +15,18 @@ A diferencia de una aplicación normal que abres haciendo clic en un icono, un s
 <ol>
   <li>
     Ve a la
-    <a href="https://dev.mysql.com/downloads/installer/"
+    <a href="https://dev.mysql.com/downloads/mysql/"
        class="doc-link"
        target="_blank"
        rel="noopener noreferrer"
-       title="Instalador oficial de MySQL">página oficial del instalador de MySQL</a>
-    y descarga <strong>MySQL Installer for Windows</strong> (elige la versión "web", más pequeña, salvo que vayas a estar sin conexión durante la instalación).
+       title="Descargas oficiales de MySQL Community">página oficial de descargas de MySQL</a>
+    y descarga el instalador <code>.msi</code> de una versión <strong>LTS</strong> (soporte a largo plazo).
   </li>
   <li>
-    Ejecuta el instalador y elige el tipo de instalación <strong>"Developer Default"</strong>, que instala el servidor de base de datos junto con algunas herramientas útiles.
+    Ejecuta el instalador. Al terminar, abre <strong>MySQL Configurator</strong>, el asistente que deja el servidor listo para usar.
   </li>
   <li>
-    Cuando se te pida, define una <strong>contraseña de root</strong>. La cuenta "root" es la cuenta de administrador de la base de datos: anota esta contraseña en un lugar seguro, la necesitarás cada vez que te conectes.
+    En ese asistente, define una <strong>contraseña de root</strong>. La cuenta "root" es la cuenta de administrador de la base de datos: anota esta contraseña en un lugar seguro, la necesitarás cada vez que te conectes.
   </li>
   <li>
     Mantén activada la opción de ejecutar MySQL como <strong>Servicio de Windows</strong>, así el servidor de base de datos se inicia automáticamente cada vez que enciendes el ordenador.
@@ -44,7 +44,7 @@ Abre una **nueva** ventana de Símbolo del sistema o PowerShell y escribe:
 
 ```
 
-Deberías ver un número de versión, por ejemplo `mysql  Ver 8.0.36`.
+Deberías ver un número de versión, por ejemplo `mysql  Ver 8.4.13`. Si la terminal no reconoce `mysql`, añade al PATH la carpeta `bin` de la instalación (algo como `C:\Program Files\MySQL\MySQL Server 8.4\bin`).
 
 ---
 
@@ -63,6 +63,7 @@ Deberías ver un número de versión, por ejemplo `mysql  Ver 8.0.36`.
 
     brew install mysql
     brew services start mysql   # Inicia el servidor de base de datos y lo mantiene en marcha
+    mysql_secure_installation   # Define la contraseña de root (Homebrew la deja vacía)
 
 
 ```
@@ -84,7 +85,7 @@ Deberías ver un número de versión, por ejemplo `mysql  Ver 8.0.36`.
 
     sudo apt update
     sudo apt install mysql-server
-    sudo mysql_secure_installation   # Asistente guiado para definir la contraseña de root y quitar configuraciones inseguras por defecto
+    sudo mysql_secure_installation   # Asistente guiado que quita configuraciones inseguras por defecto
 
 
 ```
@@ -113,7 +114,9 @@ Una vez instalado, conéctate al servidor a través del cliente de línea de com
 
 ```
 
-Después de escribir tu contraseña, el prompt cambia a `mysql>`, lo que significa que ya estás "dentro" de MySQL y puedes escribir comandos directamente. Escribe `exit` para salir.
+**Nota:** en Ubuntu y Debian, el usuario root de MySQL no entra con contraseña, sino con tu usuario de administrador del sistema. Usa `sudo mysql` en lugar del comando anterior.
+
+Una vez dentro, el prompt cambia a `mysql>`, lo que significa que ya estás "dentro" de MySQL y puedes escribir comandos directamente. Escribe `exit` para salir.
 
 ```bash
 
@@ -129,6 +132,6 @@ Después de escribir tu contraseña, el prompt cambia a `mysql>`, lo que signifi
 
 ## 5. Opcional: Clientes gráficos
 
-Escribir cada comando no es la única forma de trabajar con MySQL. **MySQL Workbench** (incluido en el instalador de Windows, o descargable aparte para macOS/Linux) ofrece una interfaz visual para explorar tablas, construir consultas haciendo clic y diseñar diagramas de bases de datos. Otras opciones populares son <a href="https://tableplus.com/" class="doc-link" target="_blank" rel="noopener noreferrer" title="TablePlus">TablePlus</a> y <a href="https://dbeaver.io/" class="doc-link" target="_blank" rel="noopener noreferrer" title="DBeaver">DBeaver</a>. Ninguna de estas herramientas sustituye al servidor de MySQL en sí: son solo formas más amigables de comunicarse con él.
+Escribir cada comando no es la única forma de trabajar con MySQL. **MySQL Workbench** (se descarga aparte, para Windows, macOS y Linux) ofrece una interfaz visual para explorar tablas, construir consultas haciendo clic y diseñar diagramas de bases de datos. Otras opciones populares son <a href="https://tableplus.com/" class="doc-link" target="_blank" rel="noopener noreferrer" title="TablePlus">TablePlus</a> y <a href="https://dbeaver.io/" class="doc-link" target="_blank" rel="noopener noreferrer" title="DBeaver">DBeaver</a>. Ninguna de estas herramientas sustituye al servidor de MySQL en sí: son solo formas más amigables de comunicarse con él.
 
 *La sección 1 de la siguiente guía explica qué hace exactamente un servidor de base de datos y cómo está organizado internamente.*

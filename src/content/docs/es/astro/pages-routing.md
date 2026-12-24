@@ -6,7 +6,7 @@ title: "Páginas y rutas en Astro"
 
 El **enrutado** (*routing*) es la forma en que una web decide qué página mostrar para cada dirección (URL). Astro usa **rutas basadas en archivos**: los archivos de la carpeta `src/pages/` se convierten automáticamente en las páginas de tu sitio, y su ubicación dentro de esa carpeta determina su URL.
 
-Otras herramientas suelen necesitar un archivo de configuración aparte con la lista de todas las rutas. En Astro no hay nada que configurar: creas un archivo y la página existe. Las páginas pueden escribirse como archivos `.astro`, `.md` (Markdown), `.mdx` o `.html`, y los archivos `.js`/`.ts` pueden crear *endpoints* que devuelven datos en lugar de páginas.
+Otras herramientas suelen necesitar un archivo de configuración aparte con la lista de todas las rutas. En Astro no hay nada que configurar: creas un archivo y la página existe. Las páginas pueden escribirse como archivos `.astro`, `.md` (Markdown), `.html` o `.mdx` (añadiendo su integración), y los archivos `.js`/`.ts` pueden crear *endpoints* que devuelven datos en lugar de páginas.
 
 ---
 

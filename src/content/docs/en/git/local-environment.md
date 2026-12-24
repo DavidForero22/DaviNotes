@@ -26,7 +26,7 @@ Every file in a Git project moves through three areas. Understanding this flow i
 
 | State | Description |
 | :--- | :--- |
-| **Working Directory** | The actual files on disk, where you edit code. Changes here are not tracked by Git yet. |
+| **Working Directory** | The actual files on disk, where you edit code. Changes here are not saved in the history yet. |
 | **Staging Area (Index)** | A "waiting room" for changes you have marked with `git add`, ready to be included in the next commit. |
 | **Repository (HEAD)** | The permanent history: once you run `git commit`, the staged changes are saved here as a new snapshot. |
 

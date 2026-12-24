@@ -51,12 +51,12 @@ Some elements have no content inside, so they do not need a closing tag. These a
 
 ```html
 
-    <!-- ❌ WRONG: the paragraph is never closed -->
-    <p>First paragraph
-    <p>Second paragraph
+    <!-- ❌ WRONG: <strong> is never closed and the second paragraph turns bold -->
+    <p>This is <strong>important</p>
+    <p>Second paragraph</p>
 
     <!-- ✅ CORRECT: every opening tag has its closing tag -->
-    <p>First paragraph</p>
+    <p>This is <strong>important</strong></p>
     <p>Second paragraph</p>
 
 

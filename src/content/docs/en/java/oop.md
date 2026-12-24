@@ -120,7 +120,7 @@ A **class** is a blueprint or template: it describes what data and behavior a ty
 
 ```
 
-The words `public`, `protected` and `private` are **access modifiers**: they control who can see an attribute or method. `public` means everyone, `protected` means the class and its children, and `private` means only the class itself.
+The words `public`, `protected` and `private` are **access modifiers**: they control who can see an attribute or method. `public` means everyone, `protected` means the class, its children and the other classes in the same package (the folder it lives in), and `private` means only the class itself.
 
 **Common mistake:** trying to inherit from two classes at once. In Java, a class can only have one parent (use interfaces, section 4, to combine several behaviors).
 

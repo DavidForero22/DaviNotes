@@ -131,7 +131,7 @@ Los **operadores de actualización**, usados dentro de `updateOne`/`updateMany`,
 
 ```
 
-**Error habitual:** llamar a `updateOne({ title: "Dune" }, { price: 17.99 })` **sin** `$set`. Sin un operador de actualización, MongoDB trata el segundo argumento como el **contenido nuevo y completo** del documento y reemplaza todo lo demás que tenía: cualquier otro campo del documento se elimina en silencio.
+**Error habitual:** llamar a `updateOne({ title: "Dune" }, { price: 17.99 })` **sin** `$set`. `updateOne` necesita un operador de actualización, así que rechaza la orden con un error (*Update document requires atomic operators*). El método que sustituye el documento entero es `replaceOne`, y con él se pierden todos los campos que no incluyas.
 
 ---
 

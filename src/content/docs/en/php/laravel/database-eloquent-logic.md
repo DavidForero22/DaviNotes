@@ -55,6 +55,7 @@ A **seeder** fills the database with data, typically for local development or te
 ```php
 
     // database/seeders/BookSeeder.php
+    // Uses database/factories/BookFactory.php (php artisan make:factory BookFactory)
     public function run(): void
     {
         Book::factory()->count(50)->create();
@@ -74,9 +75,16 @@ A **seeder** fills the database with data, typically for local development or te
 ```php
 
     // app/Models/Book.php
+    use Illuminate\Database\Eloquent\Factories\HasFactory;
+    use Illuminate\Database\Eloquent\Model;
+
     class Book extends Model
     {
+        use HasFactory; // Allows using Book::factory()
+
         // By convention, this maps to the "books" table automatically
+        // Columns that can be filled in one go with create()
+        protected $fillable = ['title', 'price'];
     }
 
 
@@ -186,6 +194,11 @@ Trusting data straight from a request is unsafe: **Form Requests** are dedicated
 ```php
 
     // app/Http/Requests/StoreBookRequest.php
+    public function authorize(): bool
+    {
+        return true; // The generated file has false, which answers 403 to every request
+    }
+
     public function rules(): array
     {
         return [
@@ -225,6 +238,7 @@ For errors that happen deeper in the application, Laravel's central **exception 
     // app/Http/Middleware/EnsureSubscribed.php
     public function handle(Request $request, Closure $next)
     {
+        // subscribed() is a method you would write in your User model
         if (! $request->user()->subscribed()) {
             return redirect('/subscribe');
         }
@@ -236,6 +250,20 @@ For errors that happen deeper in the application, Laravel's central **exception 
 ```
 
 Middleware is attached to routes individually or grouped, and Laravel ships with several built-in ones — `auth` (requires a logged-in user) being one of the most common:
+
+A middleware of your own needs a short name (an *alias*) to be used like this in routes:
+
+```php
+
+    // bootstrap/app.php (chained after Application::configure)
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'subscribed' => \App\Http\Middleware\EnsureSubscribed::class,
+        ]);
+    })
+
+
+```
 
 ```php
 
@@ -249,4 +277,4 @@ Middleware is attached to routes individually or grouped, and Laravel ships with
 
 ```
 
-**Common mistake:** forgetting to call `$next($request)` inside a custom middleware. Request handling silently stops at that point — the route's controller never runs, and no response is ever sent back.
+**Common mistake:** forgetting to call `$next($request)` inside a custom middleware. Request handling silently stops at that point — the route's controller never runs and the browser receives an empty response, with no error to explain it.

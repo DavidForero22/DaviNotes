@@ -14,7 +14,7 @@ Varios pasos usan la **terminal** (también llamada *línea de comandos*, *Símb
 
 Astro necesita **Node.js**, un programa que ejecuta JavaScript fuera del navegador. Al instalarlo también se instala **npm** (Node Package Manager, «gestor de paquetes de Node»), la herramienta que descarga las librerías que necesita un proyecto.
 
-- Descarga e instala la versión **LTS** (la recomendada) desde la <a href="https://nodejs.org/" class="doc-link" target="_blank" rel="noopener noreferrer" title="Web oficial de Node.js">web oficial de Node.js</a>.
+- Descarga e instala la versión **LTS** (la recomendada) desde la <a href="https://nodejs.org/" class="doc-link" target="_blank" rel="noopener noreferrer" title="Web oficial de Node.js">web oficial de Node.js</a>. Astro 7 necesita Node.js 22.23.4 o posterior; la versión LTS actual lo cumple.
 
 Después abre una terminal **nueva** y comprueba que funciona:
 
@@ -25,7 +25,7 @@ Después abre una terminal **nueva** y comprueba que funciona:
 
 ```
 
-Debería mostrar un número de versión, como `v22.12.0`.
+Debería mostrar un número de versión, como `v26.15.1`.
 
 ---
 

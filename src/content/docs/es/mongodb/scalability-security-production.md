@@ -12,6 +12,8 @@ Llevar MongoDB de un proyecto en tu propio ordenador a una base de datos de la q
 
 Como MongoDB se usa a menudo con documentos embebidos (sección 5 de la lección 1), un único `updateOne` sobre un documento ya es **atómico** por defecto: o tiene éxito por completo, o falla por completo, sin estados intermedios, incluso sin hacer nada extra. Pero algunas operaciones todavía necesitan cambiar **varios documentos separados** juntos como una unidad de todo-o-nada, de la misma forma que una transferencia bancaria necesita que dos cuentas se actualicen juntas (ver la sección 3 de la lección 2 de MySQL para la misma idea en SQL).
 
+**Importante:** las transacciones necesitan un replica set (sección 2) o un clúster. En un servidor suelto, como el que acabas de instalar, MongoDB responde con un error. Atlas (sección 4) ya funciona como replica set.
+
 ```js
 
     const session = client.startSession();
@@ -25,8 +27,9 @@ Como MongoDB se usa a menudo con documentos embebidos (sección 5 de la lección
         await session.commitTransaction(); // Hace ambos cambios permanentes a la vez
     } catch (error) {
         await session.abortTransaction();  // Deshace ambos cambios si algo salió mal
+        console.error(error);
     } finally {
-        session.endSession();
+        await session.endSession();
     }
 
 
@@ -40,7 +43,7 @@ Como MongoDB se usa a menudo con documentos embebidos (sección 5 de la lección
 
 Un **replica set** es un grupo de servidores MongoDB que contienen todos los mismos datos: un nodo **primario** recibe todas las escrituras, y uno o más nodos **secundarios** copian continuamente esos cambios, listos para tomar el relevo automáticamente si el primario falla; este ascenso automático se llama **failover**, y normalmente tarda solo unos segundos.
 
-```js
+```plaintext
 
     // Al conectar una aplicación a un replica set se listan todos los miembros, así el driver
     // puede encontrar cuál es el primario actual y reconectar automáticamente tras un failover
@@ -94,7 +97,7 @@ El **cifrado** protege los datos en dos situaciones distintas: el **cifrado en t
 
 ## 4. Despliegue en la nube con MongoDB Atlas
 
-**MongoDB Atlas** es la versión oficial de MongoDB gestionada en la nube: en lugar de instalar y mantener tú mismo `mongod` en un servidor, Atlas lo ejecuta por ti, y además automatiza los replica sets, las copias de seguridad, el monitoreo y los parches de seguridad.
+**MongoDB Atlas** es la versión oficial de MongoDB gestionada en la nube: en lugar de instalar y mantener tú mismo `mongod` en un servidor, Atlas lo ejecuta por ti, y además automatiza los replica sets, el monitoreo, los parches de seguridad y, según el plan, las copias de seguridad.
 
 <ol>
   <li>
@@ -117,7 +120,7 @@ El **cifrado** protege los datos en dos situaciones distintas: el **cifrado en t
   </li>
 </ol>
 
-Atlas hace copias de seguridad automáticas y continuas (llamadas **continuous cloud backups**) y permite restaurar un clúster a casi cualquier punto específico en el tiempo, lo que elimina la necesidad de ejecutar `mongodump` (el equivalente de MongoDB a `mysqldump` de MySQL) a mano según un calendario.
+En los clústeres de pago, Atlas puede hacer copias de seguridad automáticas (**cloud backups**) e incluso restaurar a un momento concreto. El nivel gratuito no las incluye por defecto: ahí conviene guardar copias con `mongodump` (el equivalente en MongoDB a `mysqldump` de MySQL).
 
 **Error habitual:** dejar Network Access abierto a cualquier dirección IP (`0.0.0.0/0`) en un despliegue de producción real. Este ajuste está pensado únicamente para el desarrollo local rápido y siempre debería restringirse a direcciones IP concretas y conocidas (o a una conexión de red privada) antes de que entren en juego datos reales y valiosos.
 
@@ -133,10 +136,15 @@ Una aplicación de Node.js puede comunicarse con MongoDB de dos formas principal
     const { MongoClient } = require("mongodb");
 
     const client = new MongoClient("mongodb://localhost:27017");
-    await client.connect();
 
-    const books = client.db("libreria").collection("books");
-    const results = await books.find({ genre: "sci-fi" }).toArray();
+    async function main() {
+        await client.connect();
+
+        const books = client.db("libreria").collection("books");
+        const results = await books.find({ genre: "sci-fi" }).toArray();
+    }
+
+    main();
 
 
 ```
@@ -145,15 +153,18 @@ Una aplicación de Node.js puede comunicarse con MongoDB de dos formas principal
 
     // Usando Mongoose: define un esquema una vez, y luego se trabaja con él como con una clase normal
     const mongoose = require("mongoose");
-    await mongoose.connect("mongodb://localhost:27017/libreria");
-
     const bookSchema = new mongoose.Schema({
         title: String,
         price: { type: Number, min: 0 },
     });
     const Book = mongoose.model("Book", bookSchema);
 
-    const results = await Book.find({ genre: "sci-fi" });
+    async function main() {
+        await mongoose.connect("mongodb://localhost:27017/libreria");
+        const results = await Book.find({ genre: "sci-fi" });
+    }
+
+    main();
 
 
 ```

@@ -120,7 +120,7 @@ La **herencia** permite que una clase nueva reciba los atributos y métodos de u
 
 ```
 
-Las palabras `public`, `protected` y `private` son **modificadores de acceso**: controlan quién puede ver un atributo o un método. `public` significa todo el mundo, `protected` la clase y sus hijas, y `private` solo la propia clase.
+Las palabras `public`, `protected` y `private` son **modificadores de acceso**: controlan quién puede ver un atributo o un método. `public` significa todo el mundo, `protected` la clase, sus hijas y las demás clases de su mismo paquete (la carpeta donde está), y `private` solo la propia clase.
 
 **Error habitual:** intentar heredar de dos clases a la vez. En Java, una clase solo puede tener un padre (usa interfaces, sección 4, para combinar varios comportamientos).
 

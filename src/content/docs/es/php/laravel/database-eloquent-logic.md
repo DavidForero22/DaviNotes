@@ -55,6 +55,7 @@ Un **seeder** rellena la base de datos con datos, normalmente para desarrollo lo
 ```php
 
     // database/seeders/BookSeeder.php
+    // Usa database/factories/BookFactory.php (php artisan make:factory BookFactory)
     public function run(): void
     {
         Book::factory()->count(50)->create();
@@ -74,9 +75,16 @@ Un **seeder** rellena la base de datos con datos, normalmente para desarrollo lo
 ```php
 
     // app/Models/Book.php
+    use Illuminate\Database\Eloquent\Factories\HasFactory;
+    use Illuminate\Database\Eloquent\Model;
+
     class Book extends Model
     {
+        use HasFactory; // Permite usar Book::factory()
+
         // Por convención, esto se asocia automáticamente a la tabla "books"
+        // Columnas que se pueden rellenar de golpe con create()
+        protected $fillable = ['title', 'price'];
     }
 
 
@@ -186,6 +194,11 @@ Confiar en los datos tal y como llegan en una petición no es seguro: los **Form
 ```php
 
     // app/Http/Requests/StoreBookRequest.php
+    public function authorize(): bool
+    {
+        return true; // El archivo generado trae false, que responde 403 a toda petición
+    }
+
     public function rules(): array
     {
         return [
@@ -225,6 +238,7 @@ Los **middlewares** son clases que se ejecutan *antes* (o después) de que una p
     // app/Http/Middleware/EnsureSubscribed.php
     public function handle(Request $request, Closure $next)
     {
+        // subscribed() es un método que escribirías en tu modelo User
         if (! $request->user()->subscribed()) {
             return redirect('/subscribe');
         }
@@ -236,6 +250,20 @@ Los **middlewares** son clases que se ejecutan *antes* (o después) de que una p
 ```
 
 Los middlewares se asignan a las rutas individualmente o en grupo, y Laravel incluye varios de fábrica —`auth` (exige un usuario con sesión iniciada) es uno de los más comunes—:
+
+Un middleware propio necesita un nombre corto (un *alias*) para poder usarlo así en las rutas:
+
+```php
+
+    // bootstrap/app.php (va encadenado tras Application::configure)
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'subscribed' => \App\Http\Middleware\EnsureSubscribed::class,
+        ]);
+    })
+
+
+```
 
 ```php
 
@@ -249,4 +277,4 @@ Los middlewares se asignan a las rutas individualmente o en grupo, y Laravel inc
 
 ```
 
-**Error habitual:** olvidar llamar a `$next($request)` dentro de un middleware personalizado. El manejo de la petición se detiene en silencio en ese punto: el controlador de la ruta nunca se ejecuta, y no se envía ninguna respuesta.
+**Error habitual:** olvidar llamar a `$next($request)` dentro de un middleware personalizado. El manejo de la petición se detiene en silencio en ese punto: el controlador de la ruta nunca se ejecuta y el navegador recibe una respuesta vacía, sin ningún error que lo explique.

@@ -14,9 +14,10 @@ A veces quieres descartar cambios que aún no has confirmado, o apartarlos sin l
 
 ```bash
 
-    git restore <archivo>  # Descartar cambios sin confirmar en un archivo, volviendo al último commit
+    git restore <archivo>  # Descartar los cambios sin preparar de un archivo
 
-    git stash                # Guardar temporalmente todos los cambios sin confirmar y limpiar el directorio de trabajo
+    git stash                # Guardar temporalmente los cambios sin confirmar y limpiar el directorio
+    git stash -u             # Lo mismo, incluyendo los archivos nuevos que Git todavía no sigue
     git stash pop             # Recuperar los últimos cambios guardados con stash
 
 
@@ -34,7 +35,7 @@ A veces quieres descartar cambios que aún no has confirmado, o apartarlos sin l
 | :--- | :--- | :--- |
 | `git commit --amend` | Sustituye el último commit por uno nuevo (nuevo mensaje y/o nuevos cambios preparados). | Solo si nadie más lo ha descargado todavía. |
 | `git reset --soft <commit>` | Mueve la rama hacia atrás hasta `<commit>`, dejando todos los cambios en el Staging Area. | No: reescribe el historial. |
-| `git reset --hard <commit>` | Mueve la rama hacia atrás hasta `<commit>` y **descarta** todos los cambios posteriores. | No: reescribe el historial y pierdes trabajo. |
+| `git reset --hard <commit>` | Mueve la rama hacia atrás hasta `<commit>` y **descarta** todos los cambios posteriores, también los que no habías confirmado. | No: reescribe el historial y pierdes trabajo. |
 | `git revert <commit>` | Crea un commit **nuevo** que deshace `<commit>`, manteniendo el original en el historial. | Sí: seguro para ramas compartidas. |
 
 ```bash

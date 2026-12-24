@@ -51,12 +51,12 @@ Algunos elementos no tienen contenido dentro, así que no necesitan etiqueta de 
 
 ```html
 
-    <!-- ❌ INCORRECTO: el párrafo nunca se cierra -->
-    <p>Primer párrafo
-    <p>Segundo párrafo
+    <!-- ❌ INCORRECTO: <strong> no se cierra y el segundo párrafo sale en negrita -->
+    <p>Esto es <strong>importante</p>
+    <p>Segundo párrafo</p>
 
     <!-- ✅ CORRECTO: cada etiqueta de apertura tiene su cierre -->
-    <p>Primer párrafo</p>
+    <p>Esto es <strong>importante</strong></p>
     <p>Segundo párrafo</p>
 
 

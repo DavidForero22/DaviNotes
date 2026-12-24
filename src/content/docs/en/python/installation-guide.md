@@ -14,7 +14,7 @@ Several steps use the **terminal** (called *Command Prompt* or *PowerShell* on W
 
 ## 1. Windows
 
-The easiest way to install Python on Windows is with the official installer.
+The recommended way to install Python on Windows is with the **Python install manager**, the official tool that downloads and updates Python.
 
 <ol>
   <li>
@@ -26,23 +26,19 @@ The easiest way to install Python on Windows is with the official installer.
        title="Official Python Website">official Python website</a>.
   </li>
   <li>
-    Click the <strong>Download Python 3.x.x</strong> button (the latest version).
+    Click the <strong>Download Python install manager</strong> button.
   </li>
   <li>
-    Open the downloaded file.
+    Open the downloaded file and click <strong>Install</strong>.
+  </li>
+  <li>
+    Open a terminal and type <code>python</code>. The first time, the latest version of Python is downloaded and installed on its own.
   </li>
   <li>
     <div class="note note-important">
       <span class="note-label">Important</span>
-      Before clicking "Install Now", tick the box that says:
-    <blockquote>
-      <strong>Add python.exe to PATH</strong>
-    </blockquote>
-    <em>The PATH is the list of folders where Windows looks for programs. If you skip this step, the terminal will not find Python.</em>
+      It may ask whether you want to add a folder to the <strong>PATH</strong>, the list of folders where Windows looks for programs. It is optional: the <code>py</code> command works anyway.
     </div>
-  </li>
-  <li>
-    Click <strong>Install Now</strong> and wait for the process to finish.
   </li>
 </ol>
 
@@ -57,7 +53,7 @@ Open a **new** Command Prompt or PowerShell window and type:
 
 ```
 
-You should see the installed version, for example `Python 3.13.1`.
+You should see the installed version, for example `Python 3.15.3`.
 
 ---
 

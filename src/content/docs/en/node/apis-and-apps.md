@@ -100,7 +100,8 @@ A **route** matches an HTTP method and a URL pattern to a handler function. **Mi
 
     // Route-specific validation middleware
     function validateUser(req, res, next) {
-        const { name, email } = req.body;
+        // req.body is undefined if the request does not carry JSON
+        const { name, email } = req.body ?? {};
         if (!name || !email) {
             return res.status(400).json({ error: "name and email are required" });
         }
@@ -136,7 +137,6 @@ Example using **Mongoose** (a popular ODM for MongoDB) to define and query data:
 ```js
 
     const mongoose = require("mongoose");
-    await mongoose.connect("mongodb://localhost:27017/myapp");
 
     const userSchema = new mongoose.Schema({
         name: String,
@@ -145,11 +145,18 @@ Example using **Mongoose** (a popular ODM for MongoDB) to define and query data:
 
     const User = mongoose.model("User", userSchema);
 
-    // Create
-    const user = await User.create({ name: "Alex", email: "alex@example.com" });
+    // With require(), await cannot be used outside an async function
+    async function main() {
+        await mongoose.connect("mongodb://localhost:27017/myapp");
 
-    // Read
-    const found = await User.findOne({ email: "alex@example.com" });
+        // Create
+        const user = await User.create({ name: "Alex", email: "alex@example.com" });
+
+        // Read
+        const found = await User.findOne({ email: "alex@example.com" });
+    }
+
+    main();
 
 
 ```
@@ -187,6 +194,8 @@ Without a plan for errors, a single unexpected exception can crash the entire No
 
 
 ```
+
+**Note:** since Express 5, if an `async` handler throws an error, Express sends it to the error middleware on its own, so that `try`/`catch` is no longer essential. In Express 4 it is.
 
 For anything beyond `console.log`, a dedicated **logging library** (such as `pino` or `winston`) adds structured, leveled logs (`info`, `warn`, `error`) that are easy to filter and forward to a monitoring service — essential once an application runs unattended in production.
 

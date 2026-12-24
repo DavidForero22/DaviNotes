@@ -45,7 +45,7 @@ Dentro de una base de datos, una **tabla** se crea listando sus **columnas** (lo
 | `INT` | Números enteros | `42` |
 | `DECIMAL(10,2)` | Números decimales precisos (p. ej. dinero) | `19.99` |
 | `VARCHAR(n)` | Texto corto, hasta `n` caracteres | `"Alex"` |
-| `TEXT` | Texto largo, de longitud prácticamente ilimitada | La descripción completa de un libro |
+| `TEXT` | Texto largo, hasta 65 535 bytes | La descripción completa de un libro |
 | `DATE` | Una fecha del calendario | `2024-05-20` |
 | `BOOLEAN` | Verdadero o falso | `TRUE` |
 

@@ -14,9 +14,14 @@ Las rutas pensadas para una API (en lugar de un navegador que renderiza HTML) vi
 
 ```php
 
-    // routes/api.php
-    Route::get('/books', [Api\BookController::class, 'index']);
-    Route::apiResource('books', Api\BookController::class); // Genera de golpe las rutas index/store/show/update/destroy
+    // routes/api.php (se crea con: php artisan install:api)
+    use App\Http\Controllers\Api;
+
+    // Una ruta suelta...
+    Route::get('/books/latest', [Api\BookController::class, 'latest']);
+
+    // ...o las cinco habituales de golpe: index, store, show, update y destroy
+    Route::apiResource('books', Api\BookController::class);
 
 
 ```
@@ -61,6 +66,9 @@ Devolver un modelo Eloquent directamente desde un controlador lo convierte a JSO
 El login tradicional basado en sesiones (usado por el middleware `auth` de la guía anterior) asume un navegador que guarda cookies: no encaja con una app móvil ni con un frontend separado que llama a la API desde otro dominio. <a href="https://laravel.com/docs/sanctum" class="doc-link" target="_blank" rel="noopener noreferrer" title="Documentación de Laravel Sanctum">**Laravel Sanctum**</a> es un paquete oficial y ligero que resuelve ambos casos: emite tokens de API sencillos (ideales para apps móviles) y, por separado, autentica **SPAs** (Single Page Applications construidas con React, Vue, etc.) de forma segura mediante cookies, sin la complejidad de montar un OAuth2 completo.
 
 ```php
+
+    // Sanctum se instala con php artisan install:api, y el modelo User
+    // debe usar el trait Laravel\Sanctum\HasApiTokens
 
     // Emitir un token para un cliente móvil
     $token = $user->createToken('mobile-app')->plainTextToken;
@@ -114,7 +122,7 @@ Un **evento** representa algo que ha ocurrido en la aplicación (se hizo un pedi
 
 ```
 
-Algunos eventos necesitan llegar al navegador al instante, sin esperar a que el usuario recargue la página: notificaciones en vivo, un mensaje de chat que aparece para el otro participante. Esto requiere una conexión **WebSocket**, mantenida abierta entre el navegador y el servidor. <a href="https://laravel.com/docs/reverb" class="doc-link" target="_blank" rel="noopener noreferrer" title="Documentación de Laravel Reverb">**Laravel Reverb**</a> es el propio servidor de WebSockets oficial de Laravel: rápido, integrado de forma nativa con su sistema de eventos, y una alternativa gratuita y autoalojada a servicios de pago de terceros como Pusher.
+Algunos eventos necesitan llegar al navegador al instante, sin esperar a que el usuario recargue la página: notificaciones en vivo, un mensaje de chat que aparece para el otro participante. Esto requiere una conexión **WebSocket**, mantenida abierta entre el navegador y el servidor. <a href="https://laravel.com/docs/reverb" class="doc-link" target="_blank" rel="noopener noreferrer" title="Documentación de Laravel Reverb">**Laravel Reverb**</a> es el propio servidor de WebSockets oficial de Laravel: rápido, integrado de forma nativa con su sistema de eventos, y una alternativa gratuita y autoalojada a servicios de pago de terceros como Pusher. Se instala con `php artisan install:broadcasting`, y cada canal privado necesita en `routes/channels.php` una regla que diga quién puede escucharlo.
 
 ```php
 
@@ -193,7 +201,7 @@ El **planificador (scheduler)** sustituye la configuración manual de tareas cro
 
 ## 5. Despliegue y optimización de caché
 
-Laravel lee la configuración, las rutas y las vistas de cero en cada petición por defecto, lo cual es cómodo durante el desarrollo pero desperdicia tiempo en producción, donde ninguna de esas cosas cambia entre peticiones. Varios comandos de Artisan los cachean de antemano:
+Por defecto, Laravel lee la configuración y las rutas de cero en cada petición, y compila cada vista la primera vez que se usa. Es cómodo durante el desarrollo, pero desperdicia tiempo en producción, donde nada de eso cambia. Varios comandos de Artisan lo dejan preparado de antemano:
 
 ```bash
 

@@ -47,7 +47,7 @@ Cada conexión a MySQL se hace a través de una **cuenta de usuario**, y cada cu
     -- Retira un permiso concedido previamente
     REVOKE UPDATE ON libreria.* FROM 'usuario_app'@'localhost';
 
-    FLUSH PRIVILEGES;   -- Asegura que los cambios surtan efecto de inmediato
+    SHOW GRANTS FOR 'usuario_app'@'localhost';   -- Comprueba los permisos que quedan
 
 
 ```
@@ -62,6 +62,8 @@ Un **rol** es un conjunto de permisos con nombre y reutilizable que se puede con
     GRANT SELECT ON libreria.* TO 'solo_lectura';
 
     GRANT 'solo_lectura' TO 'usuario_app'@'localhost';
+    -- Sin esto, el rol no se activa al conectarse
+    SET DEFAULT ROLE 'solo_lectura' TO 'usuario_app'@'localhost';
 
 
 ```
@@ -100,13 +102,15 @@ Un **backup** (copia de seguridad) es una copia guardada de una base de datos qu
 
 La **replicación** mantiene una o más copias de una base de datos (llamadas **réplicas**, históricamente "esclavos") sincronizadas automática y continuamente con una copia principal (el **origen**, históricamente el "maestro"). Cada cambio hecho en el origen se transmite a cada réplica y se aplica también allí, con un pequeño retraso.
 
-```bash
+```sql
 
     -- Se ejecuta en un servidor réplica, apuntándolo hacia el origen
     CHANGE REPLICATION SOURCE TO
         SOURCE_HOST='ip_servidor_origen',
         SOURCE_USER='usuario_replicacion',
-        SOURCE_PASSWORD='una-contraseña-fuerte';
+        SOURCE_PASSWORD='una-contraseña-fuerte',
+        SOURCE_SSL=1,              -- Conexión cifrada
+        SOURCE_AUTO_POSITION=1;    -- Requiere GTID activado en los dos servidores
 
     START REPLICA;
 
@@ -143,7 +147,8 @@ Una aplicación de Node.js se conecta a MySQL a través de un **driver**: una li
             database: "libreria",
         });
 
-        const [rows] = await connection.query("SELECT * FROM libros WHERE precio < ?", [40]);
+        const [rows] = await connection.execute("SELECT * FROM libros WHERE precio < ?", [40]);
+        await connection.end(); // Cierra la conexión
         return rows;
     }
 
@@ -159,7 +164,7 @@ Fíjate en el marcador `?` en lugar de escribir el precio directamente en el tex
     connection.query(`SELECT * FROM libros WHERE precio < ${precio}`);
 
     // ✅ SEGURO: el valor se pasa por separado y MySQL lo trata como datos puros, nunca como SQL
-    connection.query("SELECT * FROM libros WHERE precio < ?", [precio]);
+    connection.execute("SELECT * FROM libros WHERE precio < ?", [precio]);
 
 
 ```

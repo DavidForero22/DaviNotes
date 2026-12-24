@@ -26,7 +26,7 @@ Cada archivo de un proyecto Git pasa por tres áreas. Entender este flujo es la 
 
 | Estado | Descripción |
 | :--- | :--- |
-| **Working Directory** (Directorio de trabajo) | Los archivos reales en el disco, donde editas el código. Los cambios aquí todavía no los rastrea Git. |
+| **Working Directory** (Directorio de trabajo) | Los archivos reales en el disco, donde editas el código. Los cambios de aquí todavía no están guardados en el historial. |
 | **Staging Area (Index)** (Área de preparación) | Una "sala de espera" para los cambios que has marcado con `git add`, listos para incluirse en el próximo commit. |
 | **Repository (HEAD)** (Repositorio) | El historial permanente: al ejecutar `git commit`, los cambios preparados quedan guardados aquí como una nueva instantánea. |
 

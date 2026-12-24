@@ -183,11 +183,11 @@ This example combines HTML and PHP in a single file that shows the form and also
 
     // Only process the data when the form has been submitted
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        if (empty($_POST["name"])) {
+        // Remove extra spaces before checking the value
+        $name = trim($_POST["name"] ?? "");
+
+        if ($name === "") {
             $nameErr = "Name is required";
-        } else {
-            // Sanitize the input before storing or displaying it
-            $name = htmlspecialchars(trim($_POST["name"]));
         }
     }
     ?>
@@ -196,7 +196,7 @@ This example combines HTML and PHP in a single file that shows the form and also
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
         <label for="name">Name:</label>
         <!-- value keeps what the user typed if the page reloads -->
-        <input type="text" id="name" name="name" value="<?php echo $name; ?>">
+        <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($name); ?>">
         
         <span class="error">* <?php echo $nameErr; ?></span>
         
@@ -204,9 +204,10 @@ This example combines HTML and PHP in a single file that shows the form and also
     </form>
 
     <?php
-    if ($name) {
+    if ($name !== "") {
         echo "<h2>Your Input:</h2>";
-        echo "Welcome back, " . $name;
+        // htmlspecialchars() right when showing the value
+        echo "Welcome back, " . htmlspecialchars($name);
     }
     ?>
 

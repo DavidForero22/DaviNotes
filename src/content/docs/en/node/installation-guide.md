@@ -23,7 +23,7 @@ Instead of installing Node.js directly, most developers use a **version manager*
     and download the <strong>LTS</strong> (Long-Term Support) installer, the recommended version for most projects.
   </li>
   <li>
-    Run the downloaded <code>.msi</code> file. The default options work well for beginners; make sure the checkbox to install the <strong>necessary tools</strong> for native modules stays checked.
+    Run the downloaded <code>.msi</code> file. The default options work well for beginners; the checkbox to install the <strong>tools for native modules</strong> can stay unticked, you do not need it to get started.
   </li>
   <li>
     Restart any open terminal window after the installation finishes, so it picks up the new commands.
@@ -40,7 +40,7 @@ Instead of installing Node.js directly, most developers use a **version manager*
 
 ```
 
-You should see two version numbers, for example `v20.11.1` and `10.2.4`. `npm` is installed automatically together with Node.js.
+You should see two version numbers, for example `v26.15.1` and `11.12.0`. `npm` is installed automatically together with Node.js.
 
 ---
 
@@ -105,18 +105,19 @@ The version shipped by `apt` can lag several major versions behind the latest re
 ```bash
 
     # macOS/Linux: download and run the install script
-    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 
     # Restart your terminal, then install the latest LTS version
     nvm install --lts
 
-    # Switch to a specific major version
-    nvm use 20
+    # Install another major version and switch to it
+    nvm install 24
+    nvm use 24
 
 
 ```
 
-On Windows, the official `nvm` does not work; use the separate <a href="https://github.com/coreybutler/nvm-windows" class="doc-link" target="_blank" rel="noopener noreferrer" title="nvm-windows">nvm-windows</a> tool instead, which provides equivalent `nvm install` and `nvm use` commands.
+On Windows, the official `nvm` does not work; use the separate <a href="https://github.com/nvm-windows/nvm" class="doc-link" target="_blank" rel="noopener noreferrer" title="nvm-windows">nvm-windows</a> tool instead, which provides equivalent `nvm install` and `nvm use` commands.
 
 **Common mistake:** installing Node.js both through the official installer and through nvm, then wondering why a version change through `nvm use` does not seem to have any effect. Run `which node` (macOS/Linux) or `where node` (Windows) to check exactly which installation your terminal is actually using.
 

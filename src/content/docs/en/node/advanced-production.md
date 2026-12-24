@@ -65,7 +65,10 @@ JavaScript in Node.js runs on a **single thread**, which is enough for I/O-heavy
     const { Worker } = require("worker_threads");
 
     const worker = new Worker("./heavy-task.js");
-    worker.on("message", (result) => console.log("Result:", result));
+    worker.on("message", (result) => {
+        console.log("Result:", result);
+        worker.terminate(); // Closes the thread so the program can finish
+    });
     worker.postMessage(42);
 
     // heavy-task.js
@@ -203,13 +206,13 @@ Configuration that changes between environments (database URLs, API keys, the po
 
 **Docker** packages an application together with its exact runtime environment (Node.js version, system dependencies) into a single, portable **image**, so it runs identically on any machine — solving the classic "it works on my machine" problem.
 
-```bash
+```dockerfile
 
     # Dockerfile
-    FROM node:20-alpine
+    FROM node:26-alpine
     WORKDIR /app
     COPY package*.json ./
-    RUN npm install --production
+    RUN npm ci --omit=dev
     COPY . .
     CMD ["node", "index.js"]
 
@@ -223,7 +226,8 @@ Once deployed, a process manager like **PM2** keeps the application running: it 
     npm install -g pm2
     pm2 start index.js --name my-app   # Starts and keeps the app alive
     pm2 logs my-app                     # Streams the application's logs
-    pm2 restart my-app                  # Restarts without downtime
+    pm2 restart my-app                  # Stops the app and starts it again
+    pm2 reload my-app                   # No downtime, if started in cluster mode (with -i)
 
 
 ```

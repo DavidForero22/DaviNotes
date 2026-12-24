@@ -183,11 +183,11 @@ Este ejemplo combina HTML y PHP en un solo archivo que muestra el formulario y t
 
     // Procesar los datos solo cuando se ha enviado el formulario
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        if (empty($_POST["name"])) {
+        // Quitar los espacios sobrantes antes de comprobar el dato
+        $name = trim($_POST["name"] ?? "");
+
+        if ($name === "") {
             $nameErr = "El nombre es obligatorio";
-        } else {
-            // Sanitizar el dato antes de guardarlo o mostrarlo
-            $name = htmlspecialchars(trim($_POST["name"]));
         }
     }
     ?>
@@ -196,7 +196,7 @@ Este ejemplo combina HTML y PHP en un solo archivo que muestra el formulario y t
     <form method="post" action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>">
         <label for="name">Nombre:</label>
         <!-- value conserva lo que escribió el usuario si la página se recarga -->
-        <input type="text" id="name" name="name" value="<?php echo $name; ?>">
+        <input type="text" id="name" name="name" value="<?php echo htmlspecialchars($name); ?>">
         
         <span class="error">* <?php echo $nameErr; ?></span>
         
@@ -204,9 +204,10 @@ Este ejemplo combina HTML y PHP en un solo archivo que muestra el formulario y t
     </form>
 
     <?php
-    if ($name) {
+    if ($name !== "") {
         echo "<h2>Tus datos:</h2>";
-        echo "Bienvenido de nuevo, " . $name;
+        // htmlspecialchars() justo al mostrar el dato
+        echo "Bienvenido de nuevo, " . htmlspecialchars($name);
     }
     ?>
 

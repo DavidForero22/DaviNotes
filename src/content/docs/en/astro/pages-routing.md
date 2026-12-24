@@ -6,7 +6,7 @@ title: "Pages & Routing in Astro"
 
 **Routing** is how a website decides which page to show for each address (URL). Astro uses **file-based routing**: the files inside the `src/pages/` folder automatically become the pages of your site, and their location in that folder determines their URL.
 
-Other tools often require a separate configuration file listing every route. In Astro there is nothing to configure: create a file and the page exists. Pages can be written as `.astro`, `.md` (Markdown), `.mdx` or `.html` files, and `.js`/`.ts` files can create *endpoints* that return data instead of pages.
+Other tools often require a separate configuration file listing every route. In Astro there is nothing to configure: create a file and the page exists. Pages can be written as `.astro`, `.md` (Markdown), `.html` or `.mdx` (after adding its integration) files, and `.js`/`.ts` files can create *endpoints* that return data instead of pages.
 
 ---
 

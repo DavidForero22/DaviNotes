@@ -43,7 +43,7 @@ Una **subconsulta** es una consulta anidada dentro de otra, útil cuando un filt
 
 ```sql
 
-    -- Encuentra clientes cuyo gasto total está por encima de la media
+    -- Clientes cuyo gasto total supera el importe de un pedido medio
     SELECT nombre FROM clientes
     WHERE id IN (
         SELECT cliente_id FROM pedidos
@@ -82,7 +82,8 @@ Las **funciones de agregación** colapsan muchas filas en un único valor resume
 
 ```sql
 
-    -- WHERE: solo considera pedidos de este año, antes de agrupar
+    -- Suponiendo que pedidos tiene además una columna fecha_pedido
+    -- WHERE: solo considera pedidos de 2024, antes de agrupar
     -- HAVING: después de agrupar, conserva solo los clientes que gastaron más de 500€ en total
     SELECT cliente_id, SUM(total) AS total_gastado
     FROM pedidos
@@ -135,19 +136,20 @@ Sin ayuda, MySQL tiene que recorrer cada fila de una tabla para encontrar las qu
 
 ```sql
 
+    -- Suponiendo que clientes tiene además las columnas email y apellido
     CREATE INDEX idx_email_cliente ON clientes(email);
 
-    -- Un índice UNIQUE también obliga a que ninguna fila comparta el mismo valor
+    -- O, en su lugar, un índice UNIQUE, que además impide valores repetidos
     CREATE UNIQUE INDEX idx_email_cliente_unico ON clientes(email);
 
 
 ```
 
-Por defecto, MySQL (mediante InnoDB) construye los índices usando un **B-Tree**, una estructura organizada de forma que encontrar cualquier valor requiere aproximadamente el mismo número, pequeño, de pasos, sin importar cuánto crezca la tabla. Un **índice compuesto** cubre más de una columna a la vez, y acelera las consultas que filtran u ordenan por esa combinación exacta de columnas juntas.
+Por defecto, MySQL (mediante InnoDB) construye los índices usando un **B-Tree**, una estructura organizada de forma que encontrar cualquier valor requiere aproximadamente el mismo número, pequeño, de pasos, sin importar cuánto crezca la tabla. Un **índice compuesto** cubre más de una columna a la vez, y acelera las consultas que filtran u ordenan por esas columnas, siempre empezando por la primera.
 
 ```sql
 
-    -- Acelera consultas que filtran por apellido Y nombre A LA VEZ
+    -- Sirve para filtrar por apellido, o por apellido y nombre (no solo por nombre)
     CREATE INDEX idx_nombre_completo ON clientes(apellido, nombre);
 
 
@@ -169,7 +171,7 @@ Una **vista (view)** es una consulta guardada que se comporta como una tabla vir
     SELECT clientes.nombre, COUNT(pedidos.id) AS num_pedidos
     FROM clientes
     LEFT JOIN pedidos ON pedidos.cliente_id = clientes.id
-    GROUP BY clientes.nombre;
+    GROUP BY clientes.id, clientes.nombre;   -- Con el id, dos homónimos no se mezclan
 
     -- A partir de ahora, esto se lee igual que una tabla normal
     SELECT * FROM resumen_pedidos_cliente;

@@ -47,7 +47,7 @@ Every connection to MySQL happens through a **user account**, and every account 
     -- Removes a previously granted permission
     REVOKE UPDATE ON bookstore.* FROM 'app_user'@'localhost';
 
-    FLUSH PRIVILEGES;   -- Ensures the changes take effect immediately
+    SHOW GRANTS FOR 'app_user'@'localhost';   -- Checks the permissions that remain
 
 
 ```
@@ -62,6 +62,8 @@ A **role** is a named, reusable bundle of permissions that can be granted to sev
     GRANT SELECT ON bookstore.* TO 'read_only';
 
     GRANT 'read_only' TO 'app_user'@'localhost';
+    -- Without this, the role is not active after connecting
+    SET DEFAULT ROLE 'read_only' TO 'app_user'@'localhost';
 
 
 ```
@@ -100,13 +102,15 @@ A **backup** is a saved copy of a database that can be used to restore it if dat
 
 **Replication** keeps one or more copies of a database (called **replicas**, historically "slaves") automatically and continuously synchronized with a main copy (the **source**, historically the "master"). Every change made on the source is streamed to each replica and applied there too, within a small delay.
 
-```bash
+```sql
 
     -- Run on a replica server, pointing it at the source
     CHANGE REPLICATION SOURCE TO
         SOURCE_HOST='source_server_ip',
         SOURCE_USER='replication_user',
-        SOURCE_PASSWORD='a-strong-password';
+        SOURCE_PASSWORD='a-strong-password',
+        SOURCE_SSL=1,              -- Encrypted connection
+        SOURCE_AUTO_POSITION=1;    -- Requires GTID enabled on both servers
 
     START REPLICA;
 
@@ -143,7 +147,8 @@ A Node.js application connects to MySQL through a **driver**: a library that kno
             database: "bookstore",
         });
 
-        const [rows] = await connection.query("SELECT * FROM books WHERE price < ?", [40]);
+        const [rows] = await connection.execute("SELECT * FROM books WHERE price < ?", [40]);
+        await connection.end(); // Closes the connection
         return rows;
     }
 
@@ -159,7 +164,7 @@ Notice the `?` placeholder instead of writing the price directly into the query 
     connection.query(`SELECT * FROM books WHERE price < ${price}`);
 
     // ✅ SAFE: the value is passed separately and MySQL treats it as pure data, never as SQL
-    connection.query("SELECT * FROM books WHERE price < ?", [price]);
+    connection.execute("SELECT * FROM books WHERE price < ?", [price]);
 
 
 ```

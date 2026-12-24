@@ -14,9 +14,10 @@ Sometimes you want to throw away changes you have not committed yet, or set them
 
 ```bash
 
-    git restore <file>   # Discard uncommitted changes in a file, back to the last commit
+    git restore <file>   # Discard the unstaged changes of a file
 
-    git stash             # Temporarily save all uncommitted changes and clean the working directory
+    git stash             # Temporarily save uncommitted changes and clean the working directory
+    git stash -u          # The same, including new files that Git does not track yet
     git stash pop          # Restore the most recently stashed changes
 
 
@@ -34,7 +35,7 @@ Sometimes you want to throw away changes you have not committed yet, or set them
 | :--- | :--- | :--- |
 | `git commit --amend` | Replaces the last commit with a new one (new message and/or new staged changes). | Only if nobody else has pulled it yet. |
 | `git reset --soft <commit>` | Moves the branch back to `<commit>`, keeping all changes staged. | No — rewrites history. |
-| `git reset --hard <commit>` | Moves the branch back to `<commit>` and **discards** every change since then. | No — rewrites history and loses work. |
+| `git reset --hard <commit>` | Moves the branch back to `<commit>` and **discards** every change since then, including the ones you had not committed. | No — rewrites history and loses work. |
 | `git revert <commit>` | Creates a **new** commit that undoes `<commit>`, keeping the original in history. | Yes — safe for shared branches. |
 
 ```bash

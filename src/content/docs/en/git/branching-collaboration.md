@@ -89,7 +89,8 @@ A **remote** is a version of your repository hosted elsewhere (like GitHub). Con
     git remote add origin <url>  # Link a remote named "origin" to this repository
     git fetch                     # Download new commits from the remote, without merging them
     git pull                      # Download AND merge new commits into your current branch
-    git push                      # Upload your local commits to the remote
+    git push -u origin main       # First time: upload the branch and link it to the remote
+    git push                      # Afterwards: upload your local commits to the remote
 
 
 ```
@@ -98,4 +99,4 @@ A **remote** is a version of your repository hosted elsewhere (like GitHub). Con
 
 **GUI:** direct **Fetch**, **Pull** and **Push** buttons, usually paired with indicators showing how many commits you are ahead or behind the remote.
 
-**Common mistake:** running `git pull` on a branch with unstaged local changes, causing avoidable conflicts — commit or `stash` your work first (see section 1 of lesson 3). Also, avoid force-pushing (`git push --force`) to a branch other people are working on, since it can overwrite their commits.
+**Common mistake:** running `git pull` with uncommitted changes. If they touch the same files that are coming from the remote, Git refuses to merge; commit or `stash` your work first (see section 1 of lesson 3). Also, avoid force-pushing (`git push --force`) to a branch other people are working on, since it can overwrite their commits.

@@ -14,9 +14,14 @@ Routes meant for an API (rather than a browser rendering HTML) live in `routes/a
 
 ```php
 
-    // routes/api.php
-    Route::get('/books', [Api\BookController::class, 'index']);
-    Route::apiResource('books', Api\BookController::class); // Generates index/store/show/update/destroy routes at once
+    // routes/api.php (created with: php artisan install:api)
+    use App\Http\Controllers\Api;
+
+    // A single route...
+    Route::get('/books/latest', [Api\BookController::class, 'latest']);
+
+    // ...or the five usual ones at once: index, store, show, update and destroy
+    Route::apiResource('books', Api\BookController::class);
 
 
 ```
@@ -61,6 +66,9 @@ Returning an Eloquent model directly from a controller converts it to JSON autom
 Traditional session-based login (used by the `auth` middleware from the previous guide) assumes a browser holding cookies — it does not fit a mobile app or a separate frontend calling the API from a different domain. <a href="https://laravel.com/docs/sanctum" class="doc-link" target="_blank" rel="noopener noreferrer" title="Laravel Sanctum Documentation">**Laravel Sanctum**</a> is an official, lightweight package that solves both cases: it issues simple API tokens (ideal for mobile apps) and, separately, authenticates **SPAs** (Single Page Applications built with React, Vue, etc.) securely through cookies, without the complexity of a full OAuth2 setup.
 
 ```php
+
+    // Sanctum is installed with php artisan install:api, and the User model
+    // must use the Laravel\Sanctum\HasApiTokens trait
 
     // Issuing a token for a mobile client
     $token = $user->createToken('mobile-app')->plainTextToken;
@@ -114,7 +122,7 @@ An **event** represents something that happened in the application (an order was
 
 ```
 
-Some events need to reach the browser instantly, without waiting for the user to reload the page — live notifications, a chat message appearing for the other participant. This requires a **WebSocket** connection, kept open between the browser and the server. <a href="https://laravel.com/docs/reverb" class="doc-link" target="_blank" rel="noopener noreferrer" title="Laravel Reverb Documentation">**Laravel Reverb**</a> is Laravel's own, first-party WebSocket server: fast, natively integrated with Laravel's event system, and a free, self-hosted alternative to third-party paid services like Pusher.
+Some events need to reach the browser instantly, without waiting for the user to reload the page — live notifications, a chat message appearing for the other participant. This requires a **WebSocket** connection, kept open between the browser and the server. <a href="https://laravel.com/docs/reverb" class="doc-link" target="_blank" rel="noopener noreferrer" title="Laravel Reverb Documentation">**Laravel Reverb**</a> is Laravel's own, first-party WebSocket server: fast, natively integrated with Laravel's event system, and a free, self-hosted alternative to third-party paid services like Pusher. It is installed with `php artisan install:broadcasting`, and every private channel needs a rule in `routes/channels.php` saying who may listen to it.
 
 ```php
 
@@ -193,7 +201,7 @@ The **scheduler** replaces manually configuring cron jobs on a server with plain
 
 ## 5. Deployment & Cache Optimization
 
-Laravel reads configuration, routes, and views fresh on every request by default, which is convenient during development but wastes time in production, where none of those things change between requests. Several Artisan commands cache them ahead of time:
+By default, Laravel reads configuration and routes fresh on every request, and compiles each view the first time it is used. That is convenient during development but wastes time in production, where none of it changes. Several Artisan commands prepare it ahead of time:
 
 ```bash
 

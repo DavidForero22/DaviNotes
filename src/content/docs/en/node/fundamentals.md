@@ -12,7 +12,7 @@ Before building anything with Node.js, it helps to understand what it actually i
 
 **Node.js** is not a language and not a framework: it is a **runtime environment** that lets you execute JavaScript code outside a web browser. Before Node.js existed (2009), JavaScript could only run inside browsers, which meant it could not be used to build servers, command-line tools, or scripts that touch the file system.
 
-Node.js is built on top of **V8**, the same JavaScript engine Google Chrome uses to run the JavaScript on every web page. V8 compiles JavaScript directly to native machine code instead of interpreting it line by line, which is one of the reasons Node.js applications can be very fast. Node.js wraps V8 with extra APIs (for files, networking, processes, etc.) that make sense on a server but would not make sense — or would be a security risk — inside a browser.
+Node.js is built on top of **V8**, the same JavaScript engine Google Chrome uses to run the JavaScript on every web page. V8 does not just interpret the code: while the program runs, it turns the parts that repeat most into machine code (**JIT**, "just in time" compilation), which is one of the reasons Node.js applications can be very fast. Node.js wraps V8 with extra APIs (for files, networking, processes, etc.) that make sense on a server but would not make sense — or would be a security risk — inside a browser.
 
 | | Browser JavaScript | Node.js |
 | :--- | :--- | :--- |
@@ -101,6 +101,8 @@ Because callback-based code can quickly become hard to read when nested (informa
         console.log(data);
     }
 
+    readData();
+
 
 ```
 
@@ -170,10 +172,10 @@ Installed libraries are downloaded into a `node_modules` folder, and the exact v
         "dev": "node --watch index.js"
       },
       "dependencies": {
-        "express": "^4.19.2"
+        "express": "^5.3.0"
       },
       "devDependencies": {
-        "jest": "^29.7.0"
+        "jest": "^30.5.2"
       }
     }
 

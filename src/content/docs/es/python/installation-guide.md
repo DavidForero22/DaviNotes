@@ -14,7 +14,7 @@ Varios pasos usan la **terminal** (llamada *Símbolo del sistema* o *PowerShell*
 
 ## 1. Windows
 
-La forma más sencilla de instalar Python en Windows es con el instalador oficial.
+La forma recomendada de instalar Python en Windows es con el **gestor de instalación de Python** (*Python install manager*), la herramienta oficial que descarga y actualiza Python.
 
 <ol>
   <li>
@@ -26,23 +26,19 @@ La forma más sencilla de instalar Python en Windows es con el instalador oficia
        title="Web oficial de Python">web oficial de Python</a>.
   </li>
   <li>
-    Haz clic en el botón <strong>Download Python 3.x.x</strong> (la última versión).
+    Haz clic en el botón <strong>Download Python install manager</strong>.
   </li>
   <li>
-    Abre el archivo descargado.
+    Abre el archivo descargado y pulsa <strong>Install</strong> («instalar»).
+  </li>
+  <li>
+    Abre una terminal y escribe <code>python</code>. La primera vez se descarga e instala sola la última versión de Python.
   </li>
   <li>
     <div class="note note-important">
       <span class="note-label">Importante</span>
-      Antes de pulsar «<span lang="en">Install Now</span>», marca la casilla que dice:
-    <blockquote>
-      <strong><span lang="en">Add python.exe to PATH</span></strong>
-    </blockquote>
-    <em>El PATH es la lista de carpetas en las que Windows busca programas. Si te saltas este paso, la terminal no encontrará Python.</em>
+      Puede que te pregunte si quieres añadir una carpeta al <strong>PATH</strong>, la lista de carpetas en las que Windows busca programas. Es opcional: la orden <code>py</code> funciona igualmente.
     </div>
-  </li>
-  <li>
-    Pulsa <strong>Install Now</strong> y espera a que termine el proceso.
   </li>
 </ol>
 
@@ -57,7 +53,7 @@ Abre una ventana **nueva** del Símbolo del sistema o de PowerShell y escribe:
 
 ```
 
-Deberías ver la versión instalada, por ejemplo `Python 3.13.1`.
+Deberías ver la versión instalada, por ejemplo `Python 3.15.3`.
 
 ---
 

@@ -100,7 +100,8 @@ Una **ruta** hace corresponder un método HTTP y un patrón de URL con una funci
 
     // Middleware de validación específico de la ruta
     function validateUser(req, res, next) {
-        const { name, email } = req.body;
+        // req.body queda sin definir si la petición no trae JSON
+        const { name, email } = req.body ?? {};
         if (!name || !email) {
             return res.status(400).json({ error: "name y email son obligatorios" });
         }
@@ -136,7 +137,6 @@ Ejemplo usando **Mongoose** (un ODM popular para MongoDB) para definir y consult
 ```js
 
     const mongoose = require("mongoose");
-    await mongoose.connect("mongodb://localhost:27017/myapp");
 
     const userSchema = new mongoose.Schema({
         name: String,
@@ -145,11 +145,18 @@ Ejemplo usando **Mongoose** (un ODM popular para MongoDB) para definir y consult
 
     const User = mongoose.model("User", userSchema);
 
-    // Crear
-    const user = await User.create({ name: "Alex", email: "alex@example.com" });
+    // Con require() no se puede usar await fuera de una función async
+    async function main() {
+        await mongoose.connect("mongodb://localhost:27017/myapp");
 
-    // Leer
-    const found = await User.findOne({ email: "alex@example.com" });
+        // Crear
+        const user = await User.create({ name: "Alex", email: "alex@example.com" });
+
+        // Leer
+        const found = await User.findOne({ email: "alex@example.com" });
+    }
+
+    main();
 
 
 ```
@@ -187,6 +194,8 @@ Sin un plan para los errores, una única excepción inesperada puede tumbar todo
 
 
 ```
+
+**Nota:** desde Express 5, si un manejador `async` lanza un error, Express lo envía él solo al middleware de errores, así que ese `try`/`catch` ya no es imprescindible. En Express 4 sí lo es.
 
 Más allá de `console.log`, una librería de **logging** dedicada (como `pino` o `winston`) añade registros estructurados y con niveles (`info`, `warn`, `error`) fáciles de filtrar y enviar a un servicio de monitoreo, algo esencial una vez que una aplicación corre sin supervisión en producción.
 

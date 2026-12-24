@@ -8,6 +8,8 @@ Java is a **strongly typed** language: every piece of data has a fixed *type* (n
 
 Java is built around **classes**. A class is a named block of code that groups related data and actions. All the code you write must live inside a class; there are no "free-floating" instructions outside of one.
 
+**Note:** since Java 25, a small program can be written without declaring the class, with just a `void main()` method. Here we use the classic form, which works in every version and is the one you will see in most projects.
+
 ---
 
 ## 1. Structure

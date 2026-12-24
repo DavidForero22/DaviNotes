@@ -38,7 +38,7 @@ Configuration that changes between environments (database credentials, API keys,
 | Directory | Purpose |
 | :--- | :--- |
 | `app/` | Application code: Models, Controllers, Providers... |
-| `routes/` | Route definitions (`web.php`, `api.php`) |
+| `routes/` | Route definitions (`web.php`; `api.php` is added with `php artisan install:api`) |
 | `resources/views/` | Blade templates |
 | `database/migrations/` | Database schema version control |
 | `.env` | Environment-specific configuration (never committed) |
@@ -69,6 +69,8 @@ For anything beyond a one-line response, the route points to a method on a **Con
 
     // app/Http/Controllers/BookController.php
     namespace App\Http\Controllers;
+
+    use App\Models\Book;
 
     class BookController extends Controller
     {
@@ -184,7 +186,7 @@ A controller does not need to manually build a full HTTP response object for com
 
 ```
 
-A **service provider** is where the application tells Laravel's container *how* to build a class, typically when that class needs specific configuration rather than a plain `new SomeClass()`. Every Laravel application already ships with a handful of default providers, registered in `bootstrap/providers.php`.
+A **service provider** is where the application tells Laravel's container *how* to build a class, typically when that class needs specific configuration rather than a plain `new SomeClass()`. Every Laravel application already ships with one, `AppServiceProvider`, and providers are registered in `bootstrap/providers.php`.
 
 ```php
 

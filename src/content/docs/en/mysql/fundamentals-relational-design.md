@@ -45,7 +45,7 @@ Inside a database, a **table** is created by listing its **columns** (the pieces
 | `INT` | Whole numbers | `42` |
 | `DECIMAL(10,2)` | Precise decimal numbers (e.g. money) | `19.99` |
 | `VARCHAR(n)` | Short text, up to `n` characters | `"Alex"` |
-| `TEXT` | Long, unlimited-length text | A book's full description |
+| `TEXT` | Long text, up to 65,535 bytes | A book's full description |
 | `DATE` | A calendar date | `2024-05-20` |
 | `BOOLEAN` | True or false | `TRUE` |
 
