@@ -27,6 +27,8 @@ const t = useTranslations(Astro.props.lang);
 </div>
 
 <script>
+	import { inlineSiteImages } from "../../utils/site-images";
+
 	type Labels = Record<"result" | "run" | "stop" | "idle" | "frame" | "sent" | "link", string>;
 
 	const escapeScript = (code: string) => code.replace(/<\/script/gi, "<\\/script");
@@ -168,6 +170,28 @@ const t = useTranslations(Astro.props.lang);
 		return bootstrapHead;
 	}
 
+	const images = new Map<string, Promise<string>>();
+
+	/** An image of this site as a `data:` address, downloaded once; its own path if that fails. */
+	function loadImage(path: string): Promise<string> {
+		let image = images.get(path);
+		if (!image) {
+			image = fetch(path)
+				.then(async (response) => {
+					if (!response.ok) return path;
+					const blob = await response.blob();
+					return new Promise<string>((resolve) => {
+						const reader = new FileReader();
+						reader.onload = () => resolve(String(reader.result));
+						reader.readAsDataURL(blob);
+					});
+				})
+				.catch(() => path);
+			images.set(path, image);
+		}
+		return image;
+	}
+
 	/** `library` is the CSS generated for a Tailwind example, or the head of a Bootstrap one. */
 	function previewDocument(mode: string, code: string, labels: Labels, library = ""): string {
 		let style = `<style>${BASE_STYLE}</style>`;
@@ -259,8 +283,9 @@ const t = useTranslations(Astro.props.lang);
 				addScene(panel, code, title, labels);
 			} else {
 				// the frame is created with its content: filled in later, it may never be laid out
-				const show = (library?: string) => {
-					const source = previewDocument(mode, code, labels, library);
+				const show = async (library?: string) => {
+					const content = await inlineSiteImages(code, loadImage);
+					const source = previewDocument(mode, content, labels, library);
 					const frame = createFrame(title, "allow-scripts allow-forms allow-modals", source);
 					frame.loading = "lazy";
 					panel.append(frame);

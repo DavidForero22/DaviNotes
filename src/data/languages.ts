@@ -442,6 +442,15 @@ export const languages: Category[] = [
                         },
                         slug: "forms",
                     },
+                    {
+                        title: { en: "Images & Media", es: "Imágenes y multimedia" },
+                        desc: {
+                            en: "Responsive images, modern formats, SVG, video, audio and captions.",
+                            es: "Imágenes adaptables, formatos modernos, SVG, vídeo, audio y subtítulos.",
+                        },
+                        slug: "images-media",
+                        advanced: true,
+                    },
                 ],
             },
             {
