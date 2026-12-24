@@ -515,6 +515,15 @@ export const languages: Category[] = [
                         slug: "css-at-scale",
                         advanced: true,
                     },
+                    {
+                        title: { en: "Modern Design", es: "Diseño moderno" },
+                        desc: {
+                            en: "Subgrid, container queries, oklch colors, light-dark() and view transitions.",
+                            es: "Subgrid, container queries, colores oklch, light-dark() y transiciones de vista.",
+                        },
+                        slug: "modern-design",
+                        advanced: true,
+                    },
                 ],
             },
             {
