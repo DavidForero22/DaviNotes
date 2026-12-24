@@ -628,6 +628,15 @@ export const languages: Category[] = [
                         slug: "production",
                         advanced: true,
                     },
+                    {
+                        title: { en: "Publishing Images", es: "Publicar imágenes" },
+                        desc: {
+                            en: "Registries, version tags, several architectures and automatic publishing.",
+                            es: "Registros, etiquetas de versión, varias arquitecturas y publicación automática.",
+                        },
+                        slug: "publishing",
+                        advanced: true,
+                    },
                 ],
             },
             {
