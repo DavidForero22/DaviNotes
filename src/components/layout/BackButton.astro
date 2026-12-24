@@ -100,6 +100,13 @@ const label = t("nav.backTo", { name });
 		}
 	}
 
+	/* Ultrawide screens: the sidebar moves next to the text, and the button with it */
+	@media (min-width: 137.5em) {
+		.back-btn.beside {
+			left: calc((100% - var(--column)) / 2);
+		}
+	}
+
 	/* Small screens: smaller, and less of it shows at rest so it never covers the text (20px of margin) */
 	@media (max-width: 600px) {
 		.back-btn {

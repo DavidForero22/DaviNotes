@@ -255,6 +255,29 @@ a:hover .brand-mark {
 		}
 	}
 
+	/* Ultrawide screens: the sidebar is not on the edge (see doc-layout.css), so it fades instead of sliding */
+	@media (min-width: 137.5em) {
+		::view-transition-new(sidebar):only-child {
+			animation-name: sidebar-fade-in;
+		}
+
+		::view-transition-old(sidebar):only-child {
+			animation-name: sidebar-fade-out;
+		}
+	}
+
+	@keyframes sidebar-fade-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes sidebar-fade-out {
+		to {
+			opacity: 0;
+		}
+	}
+
 	@keyframes sidebar-in {
 		from {
 			transform: translateX(-100%);

@@ -1,9 +1,12 @@
 /* =========================================
    Layout & Structural Containers
    ========================================= */
-.layout-container {
+:root {
     /* Width of the content column; the header is aligned to it */
     --column: 76rem;
+}
+
+.layout-container {
     display: grid;
     /* minmax(0, …) lets wide code blocks scroll instead of stretching the column */
     grid-template-columns: 250px minmax(0, 1fr);
@@ -28,6 +31,27 @@
 /* Landing pages: no sidebar */
 .no-sidebar {
     grid-template-columns: minmax(0, 1fr);
+}
+
+/*
+ * Ultrawide screens: with the index on the left edge, it ends up far from the text. The guide is centered
+ * like the other pages and the index sits next to it, in the left margin. Header and footer keep the full
+ * width, so the index is transparent over them. In `em` to follow the font size chosen by the reader.
+ */
+@media (min-width: 137.5em) {
+    .layout-container:not(.no-sidebar) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .layout-container:not(.no-sidebar) > :is(.sidebar, .content-area) {
+        grid-area: 1 / 1;
+    }
+
+    .layout-container:not(.no-sidebar) > .sidebar {
+        width: 250px;
+        margin-left: calc((100% - var(--column)) / 2 - 250px);
+        background: transparent;
+    }
 }
 
 /* Guides: text lines stay below 100 characters, while code, tables and boxes use the whole column */
