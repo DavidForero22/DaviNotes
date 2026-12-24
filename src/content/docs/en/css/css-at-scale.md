@@ -83,7 +83,7 @@ When you bring in a library, put it in a low layer and your styles will beat it 
 
 ```
 
-`@import` goes at the start of the file. Only `@charset` or an `@layer` line like the one in the example can come before it.
+`@import` rules go at the start of the file. Only `@charset` and `@layer` lines like the one in the example can come before them.
 
 ---
 

@@ -92,7 +92,7 @@ Then the branch is deleted (GitHub shows a **Delete branch** button) and you upd
 
 ```
 
-**Note:** after a **squash** or a **rebase**, the commits in `main` are new and Git thinks your branch was not merged. Once you have checked that the PR got in, delete it with `git branch -D`.
+**Note:** after a **squash** or a **rebase**, the commits on `main` are new ones and Git does not recognize yours in them. That is why `git branch -d` may warn you, or refuse with the message `not fully merged`. Once you have checked that the PR went in, delete it with `git branch -D`.
 
 ---
 

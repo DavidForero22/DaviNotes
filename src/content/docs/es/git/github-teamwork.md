@@ -92,7 +92,7 @@ Después se borra la rama (GitHub muestra el botón **Delete branch**) y actuali
 
 ```
 
-**Nota:** tras un **squash** o un **rebase**, los commits de `main` son nuevos y Git cree que tu rama no se ha fusionado. Si has comprobado que el PR entró, bórrala con `git branch -D`.
+**Nota:** tras un **squash** o un **rebase**, los commits de `main` son nuevos y Git no reconoce en ellos los de tu rama. Por eso `git branch -d` puede avisar, o negarse con el mensaje `not fully merged`. Si has comprobado que el PR entró, bórrala con `git branch -D`.
 
 ---
 

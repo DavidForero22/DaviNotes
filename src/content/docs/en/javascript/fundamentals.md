@@ -74,6 +74,8 @@ The `typeof` operator tells the type of a value:
 
 ```
 
+**Note:** because of an old mistake in the language, `typeof null` returns `"object"`. To know whether a value is `null`, compare it with `=== null`.
+
 ### 2.1. Template strings
 
 With backticks you can put values inside a text using `${}`:

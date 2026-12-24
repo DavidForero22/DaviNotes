@@ -75,11 +75,13 @@ Bootstrap is written in <a href="https://sass-lang.com/" class="doc-link" target
 
 ```bash
 
-    npm install --save-dev sass
+    npm install --save-dev sass@1
     npx sass scss/custom.scss css/custom.css
 
 
 ```
+
+**Important:** install Sass 1, as `@1` says. Sass 2, released in December 2026, removed color functions that Bootstrap 5.3 still uses, and compiling fails.
 
 **Note:** when compiling you will see warnings that `@import` is deprecated in Sass. The Bootstrap 5.3 documentation still uses it and says they do not stop the build.
 

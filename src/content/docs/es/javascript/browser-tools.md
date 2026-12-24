@@ -170,7 +170,7 @@ En un proyecto son dos archivos:
     worker.postMessage(200_000);
     worker.onmessage = (event) => console.log(event.data);
 
-    // worker.js
+    // worker.js (countPrimes es tu función de cálculo)
     onmessage = (event) => {
         postMessage(countPrimes(event.data));
     };

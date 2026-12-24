@@ -74,6 +74,8 @@ El operador `typeof` dice el tipo de un valor:
 
 ```
 
+**Nota:** por un error antiguo del lenguaje, `typeof null` devuelve `"object"`. Para saber si un valor es `null`, compáralo con `=== null`.
+
 ### 2.1. Plantillas de texto
 
 Con comillas invertidas puedes meter valores dentro de un texto usando `${}`:

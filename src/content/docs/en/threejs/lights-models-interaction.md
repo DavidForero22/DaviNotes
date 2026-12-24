@@ -122,7 +122,7 @@ Complex shapes are modeled in a program such as Blender and exported to **glTF**
 
 ```
 
-**Addons** (loaders, controls, effects) are not part of `three`: they are imported one by one from `three/addons/`.
+**Addons** (loaders, controls, effects) are not part of the Three.js core: they are imported one by one from `three/addons/`.
 
 **Note:** if a model loads and you do not see it, it is usually a matter of size or light. A model can measure 0.01 or 500 units.
 

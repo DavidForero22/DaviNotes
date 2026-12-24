@@ -122,7 +122,7 @@ Para figuras complejas se modela en un programa como Blender y se exporta a **gl
 
 ```
 
-Los **complementos** (cargadores, controles, efectos) no vienen en `three`: se importan uno a uno desde `three/addons/`.
+Los **complementos** (cargadores, controles, efectos) no vienen en el núcleo de Three.js: se importan uno a uno desde `three/addons/`.
 
 **Nota:** si un modelo carga y no lo ves, suele ser cuestión de tamaño o de luz. Un modelo puede medir 0,01 o 500 unidades.
 

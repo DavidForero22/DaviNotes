@@ -41,7 +41,7 @@ Con Tailwind lo dices en el propio elemento, sin archivo de estilos:
 
 ```
 
-**Nota:** los ejemplos de esta guía llevan el CSS que Tailwind genera para ellos. Puedes cambiar de idea sobre el diseño leyendo solo el HTML.
+**Nota:** los ejemplos de esta guía llevan el CSS que Tailwind genera para ellos. Así puedes entender todo el diseño leyendo solo el HTML.
 
 ---
 

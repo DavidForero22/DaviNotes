@@ -63,8 +63,8 @@ Start an Nginx web server:
 
 ```plaintext
 
-    CONTAINER ID   IMAGE          COMMAND                  STATUS         PORTS                  NAMES
-    3f2a9c1b7d4e   nginx:alpine   "/docker-entrypoint.…"   Up 2 minutes   0.0.0.0:8080->80/tcp   web
+    CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS         PORTS                  NAMES
+    3f2a9c1b7d4e   nginx:alpine   "/docker-entrypoint.…"   2 minutes ago   Up 2 minutes   0.0.0.0:8080->80/tcp   web
 
 
 ```

@@ -107,7 +107,7 @@ Most servers use `amd64` processors; recent Macs and many cheap servers use `arm
 
 ```
 
-The architecture that is not your machine's is emulated, so it takes a good deal longer. On Docker Engine older than 29 you first have to create a builder with `docker buildx create --use`.
+The architecture that is not your machine's is emulated, so it takes a good deal longer. If your Docker Engine is older than 29, or you upgraded it from an older version, you may first have to create a builder with `docker buildx create --use`.
 
 ---
 

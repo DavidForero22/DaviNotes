@@ -83,7 +83,7 @@ Al traer una librería, métela en una capa baja y tus estilos la superarán sin
 
 ```
 
-El `@import` va al principio del archivo. Antes de él solo puede ir `@charset` o una línea `@layer` como la del ejemplo.
+Los `@import` van al principio del archivo. Delante solo pueden ir `@charset` y líneas `@layer` como la del ejemplo.
 
 ---
 

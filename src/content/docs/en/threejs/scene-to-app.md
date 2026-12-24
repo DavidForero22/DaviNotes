@@ -254,8 +254,16 @@ Here the balls pass through each other. For real collisions you use an engine su
     );
     world.createCollider(RAPIER.ColliderDesc.ball(0.5), body);
 
-    renderer.setAnimationLoop(() => {
-        world.step();                          // moves 1/60 of a second forward
+    const timer = new THREE.Timer();
+    let pending = 0;
+
+    renderer.setAnimationLoop((time) => {
+        timer.update(time);
+        pending += Math.min(timer.getDelta(), 0.1);
+        while (pending >= world.timestep) {    // steps of 1/60 of a second
+            world.step();
+            pending -= world.timestep;
+        }
         ball.position.copy(body.translation());
         ball.quaternion.copy(body.rotation());
         renderer.render(scene, camera);
@@ -263,6 +271,8 @@ Here the balls pass through each other. For real collisions you use an engine su
 
 
 ```
+
+`world.step()` always moves the same amount, so it is called as many times as the real time asks for. Calling it once per frame would make everything fall twice as fast on a 120 Hz screen.
 
 ---
 
@@ -285,6 +295,7 @@ If nothing moves on its own, draw only when something changes:
 
 ```js
 
+    // With OrbitControls without enableDamping
     controls.addEventListener('change', () => renderer.render(scene, camera));
 
 

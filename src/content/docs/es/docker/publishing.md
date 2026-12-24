@@ -107,7 +107,7 @@ La mayoría de servidores usan procesadores `amd64`; los Mac recientes y muchos 
 
 ```
 
-La arquitectura que no es la de tu máquina se emula, así que tarda bastante más. En Docker Engine anterior al 29 hay que crear antes un constructor con `docker buildx create --use`.
+La arquitectura que no es la de tu máquina se emula, así que tarda bastante más. Si tu Docker Engine es anterior al 29, o lo has actualizado desde una versión anterior, puede que antes tengas que crear un constructor con `docker buildx create --use`.
 
 ---
 

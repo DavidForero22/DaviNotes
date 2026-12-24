@@ -254,8 +254,16 @@ Aquí las bolas se atraviesan entre sí. Para choques de verdad se usa un motor 
     );
     world.createCollider(RAPIER.ColliderDesc.ball(0.5), body);
 
-    renderer.setAnimationLoop(() => {
-        world.step();                          // avanza 1/60 de segundo
+    const timer = new THREE.Timer();
+    let pending = 0;
+
+    renderer.setAnimationLoop((time) => {
+        timer.update(time);
+        pending += Math.min(timer.getDelta(), 0.1);
+        while (pending >= world.timestep) {    // pasos de 1/60 de segundo
+            world.step();
+            pending -= world.timestep;
+        }
         ball.position.copy(body.translation());
         ball.quaternion.copy(body.rotation());
         renderer.render(scene, camera);
@@ -263,6 +271,8 @@ Aquí las bolas se atraviesan entre sí. Para choques de verdad se usa un motor 
 
 
 ```
+
+`world.step()` avanza siempre lo mismo, así que se llama las veces que pida el tiempo real. Una sola vez por fotograma haría que en una pantalla de 120 Hz todo cayera el doble de rápido.
 
 ---
 
@@ -285,6 +295,7 @@ Si nada se mueve solo, dibuja únicamente cuando cambie algo:
 
 ```js
 
+    // Con OrbitControls sin enableDamping
     controls.addEventListener('change', () => renderer.render(scene, camera));
 
 
