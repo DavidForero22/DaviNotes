@@ -3,8 +3,8 @@ import type { Lang } from "../../i18n/ui";
 import { useTranslations } from "../../i18n/utils";
 
 /**
- * Runs the live examples of a guide (see utils/live-examples.mjs). HTML, Tailwind and JavaScript
- * results are shown straight away; 3D scenes wait for the "Run" button, and only one runs at a time.
+ * Runs the live examples of a guide (see utils/live-examples.mjs). HTML, Tailwind, Bootstrap and
+ * JavaScript results are shown straight away; 3D scenes wait for the "Run" button, and only one runs at a time.
  */
 interface Props {
 	lang: Lang;
@@ -151,12 +151,33 @@ const t = useTranslations(Astro.props.lang);
 		imports: { three: "/vendor/three/three.module.js", "three/addons/": "/vendor/three/addons/" },
 	});
 
-	function previewDocument(mode: string, code: string, labels: Labels, css?: string): string {
-		const style = mode === "tailwind" ? tailwindStyle(css ?? "") : `<style>${BASE_STYLE}</style>`;
+	/**
+	 * Bootstrap comes from this site (data/vendor.ts), is downloaded once and written into each
+	 * preview: a sandboxed frame has no origin of its own, so browsers may stop it from loading files.
+	 */
+	let bootstrapHead: Promise<string> | undefined;
+
+	function loadBootstrap(): Promise<string> {
+		const read = async (file: string) => (await fetch(`/vendor/bootstrap/${file}`)).text();
+		bootstrapHead ??= Promise.all([read("bootstrap.min.css"), read("bootstrap.bundle.min.js")]).then(
+			([css, js]) =>
+				`<style>${css}</style>` +
+				`<style>body { padding: 1rem; display: flow-root; background: #13151a; } ${RUNTIME_STYLE}</style>` +
+				script(escapeScript(js)),
+		);
+		return bootstrapHead;
+	}
+
+	/** `library` is the CSS generated for a Tailwind example, or the head of a Bootstrap one. */
+	function previewDocument(mode: string, code: string, labels: Labels, library = ""): string {
+		let style = `<style>${BASE_STYLE}</style>`;
+		if (mode === "tailwind") style = tailwindStyle(library);
+		if (mode === "bootstrap") style = library;
 		const head = `<meta charset="utf-8">${style}${script(previewRuntime(labels))}`;
 		// JavaScript examples run as a module: their own scope, strict mode and top-level `await`
 		const body = mode === "js" ? script(escapeScript(code), ' type="module"') : code;
-		return `<!doctype html><html><head>${head}</head><body>${body}</body></html>`;
+		const theme = mode === "bootstrap" ? ' data-bs-theme="dark"' : "";
+		return `<!doctype html><html${theme}><head>${head}</head><body>${body}</body></html>`;
 	}
 
 	function sceneDocument(code: string): string {
@@ -237,9 +258,15 @@ const t = useTranslations(Astro.props.lang);
 			if (mode === "three") {
 				addScene(panel, code, title, labels);
 			} else {
-				const frame = createFrame(title, "allow-scripts allow-forms allow-modals", previewDocument(mode, code, labels, block.dataset.css));
-				frame.loading = "lazy";
-				panel.append(frame);
+				// the frame is created with its content: filled in later, it may never be laid out
+				const show = (library?: string) => {
+					const source = previewDocument(mode, code, labels, library);
+					const frame = createFrame(title, "allow-scripts allow-forms allow-modals", source);
+					frame.loading = "lazy";
+					panel.append(frame);
+				};
+				if (mode === "bootstrap") loadBootstrap().then(show);
+				else show(block.dataset.css);
 			}
 			block.append(panel);
 		});

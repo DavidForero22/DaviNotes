@@ -132,6 +132,7 @@ A word after the language of a block lets the reader see the example working und
 | `html live` | The result of the HTML, with its CSS (`<style>`) and JavaScript (`<script>`) | By itself, when the reader gets close |
 | `js live` | What `console.log` writes | By itself, when the reader gets close |
 | `html tailwind` | Like `html live`, with the Tailwind CSS generated while the site builds. It accepts a `<style type="text/tailwindcss">`, and only generates the classes written in `class` attributes | On its own, when it comes near |
+| `html bootstrap` | Like `html live`, with the Bootstrap the site serves, in dark mode. Give the box enough height if there is a dropdown or a modal | On its own, when it comes near |
 | `js three` | A Three.js 3D scene | When "Run" is pressed |
 
 ````markdown
@@ -146,7 +147,7 @@ A word after the language of a block lets the reader see the example working und
 - The code must work **as a whole**: it is exactly what runs.
 - `js live` blocks run as a module: in strict mode and with `await` available.
 - In 3D examples, import `three` as in a project and add the canvas to `document.body` using `window.innerWidth` and `window.innerHeight`.
-- If a 3D example imports a new addon (`three/addons/...`), first add it to the list in [`[...file].ts`](../src/pages/vendor/three/[...file].ts).
+- If a 3D example imports a new addon (`three/addons/...`), first add it to the list in [`vendor.ts`](../src/data/vendor.ts).
 - Do not mark as live a block with `❌` and `✅` cases, or one that loads files from another domain.
 - Links and forms do not leave the box: it shows where they would go and what they would send.
 

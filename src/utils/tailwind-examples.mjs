@@ -7,18 +7,13 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { compile } from "tailwindcss";
 import { transformWithEsbuild } from "vite";
+import { classNames } from "./live-examples.mjs";
 
 const STYLESHEET = join(process.cwd(), "node_modules", "tailwindcss", "index.css");
 
 /** The Tailwind configuration written inside an example. */
 export function customStyles(code) {
 	return [...code.matchAll(/<style type="text\/tailwindcss">([\s\S]*?)<\/style>/g)].map((match) => match[1]).join("\n");
-}
-
-/** Every class written in a `class` attribute of an example, once each. */
-export function classNames(code) {
-	const lists = [...code.matchAll(/\sclass=(?:"([^"]*)"|'([^']*)')/g)].map((match) => match[1] ?? match[2]);
-	return [...new Set(lists.join(" ").split(/\s+/).filter(Boolean))];
 }
 
 export function tailwindCompiler(custom = "") {

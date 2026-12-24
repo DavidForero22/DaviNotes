@@ -145,6 +145,7 @@ Los criterios aparecen en orden: prerequisites, conceptualComplexity, syntaxApi,
 | Three.js     | 4 4 3 4 3 3             | 3,50 Intermedio   | 5 5 4 4 4 4          | 4,35 Experto    |
 | Laravel      | 4 4 3 4 3 3             | 3,50 Intermedio   | 4 4 4 4 4 4          | 4,00 Avanzado   |
 | Tailwind CSS | 3 2 3 2 2 2             | 2,25 Principiante | 3 3 4 3 3 3          | 3,10 Intermedio |
+| Bootstrap    | 2 2 3 2 2 2             | 2,10 Principiante | 3 2 4 3 3 3          | 2,90 Intermedio |
 
 La estrella (★) marca las tecnologías Fundamentales. Son valoraciones revisadas con la rúbrica del apartado 2.1.
 

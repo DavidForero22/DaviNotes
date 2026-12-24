@@ -117,4 +117,44 @@ export const frameworks: Framework[] = [
             },
         ],
     },
+    {
+        language: "css",
+        name: "Bootstrap",
+        desc: {
+            en: "A CSS framework with ready-made components and a grid, to build responsive pages quickly.",
+            es: "Un framework de CSS con componentes ya diseñados y una rejilla, para montar rápido páginas adaptables.",
+        },
+        difficulty: {
+            initiation: { prerequisites: 2, conceptualComplexity: 2, syntaxApi: 3, debuggingTools: 2, architecturePractice: 2, ecosystem: 2 },
+            mastery: { prerequisites: 3, conceptualComplexity: 2, syntaxApi: 4, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
+        },
+        icon: "/images/logos/framework/bootstrap-logo.svg",
+        slug: "bootstrap",
+        concepts: [
+            {
+                title: { en: "Fundamentals & Grid", es: "Fundamentos y Rejilla" },
+                desc: {
+                    en: "Install Bootstrap, lay out pages with containers and the 12 column grid, and use utilities.",
+                    es: "Instala Bootstrap, maqueta con contenedores y la rejilla de 12 columnas, y usa utilidades.",
+                },
+                slug: "fundamentals",
+            },
+            {
+                title: { en: "Components", es: "Componentes" },
+                desc: {
+                    en: "Buttons, cards, forms, the navigation bar, dropdowns and modal windows.",
+                    es: "Botones, tarjetas, formularios, barra de navegación, desplegables y ventanas modales.",
+                },
+                slug: "components",
+            },
+            {
+                title: { en: "Customization", es: "Personalización" },
+                desc: {
+                    en: "Color modes, CSS variables, Sass and what changed since version 4.",
+                    es: "Modos de color, variables CSS, Sass y qué cambió desde la versión 4.",
+                },
+                slug: "customization",
+            },
+        ],
+    },
 ];

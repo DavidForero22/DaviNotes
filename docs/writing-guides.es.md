@@ -132,6 +132,7 @@ Una palabra después del lenguaje del bloque hace que el ejemplo se pueda ver fu
 | `html live` | El resultado del HTML, con su CSS (`<style>`) y su JavaScript (`<script>`) | Solo, al acercarse a él |
 | `js live` | Lo que escribe `console.log` | Solo, al acercarse a él |
 | `html tailwind` | Como `html live`, con el CSS de Tailwind generado al compilar la web. Admite un `<style type="text/tailwindcss">`, y solo genera las clases escritas en atributos `class` | Solo, al acercarse a él |
+| `html bootstrap` | Como `html live`, con el Bootstrap que sirve la web, en modo oscuro. Da altura de sobra al recuadro si hay un menú desplegable o un modal | Solo, al acercarse a él |
 | `js three` | Una escena 3D de Three.js | Al pulsar «Ejecutar» |
 
 ````markdown
@@ -146,7 +147,7 @@ Una palabra después del lenguaje del bloque hace que el ejemplo se pueda ver fu
 - El código tiene que funcionar **completo**: es exactamente lo que se ejecuta.
 - Los bloques `js live` se ejecutan como módulo: en modo estricto y con `await` disponible.
 - En los ejemplos 3D, importa `three` como en un proyecto y añade el lienzo a `document.body` usando `window.innerWidth` y `window.innerHeight`.
-- Si un ejemplo 3D importa un complemento nuevo (`three/addons/...`), añádelo antes a la lista de [`[...file].ts`](../src/pages/vendor/three/[...file].ts).
+- Si un ejemplo 3D importa un complemento nuevo (`three/addons/...`), añádelo antes a la lista de [`vendor.ts`](../src/data/vendor.ts).
 - No marques como vivo un bloque con casos `❌` y `✅`, ni uno que cargue archivos de otro dominio.
 - Los enlaces y los formularios no salen del recuadro: se muestra adónde irían y qué enviarían.
 

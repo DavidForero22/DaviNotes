@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
-import { classNames, customStyles, tailwindCompiler } from "../src/utils/tailwind-examples.mjs";
+import { classNames } from "../src/utils/live-examples.mjs";
+import { customStyles, tailwindCompiler } from "../src/utils/tailwind-examples.mjs";
 
 /** Classes that only mark an element for others: they generate no CSS of their own. */
 const MARKERS = /^(group|peer)(\/.+)?$|^@container(\/.+)?$|^dark$/;
