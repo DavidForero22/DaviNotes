@@ -8,6 +8,7 @@ export const VENDOR_FILES: Record<string, string> = {
 	"three/three.module.js": "three/build/three.module.js",
 	"three/three.core.js": "three/build/three.core.js",
 	"three/addons/controls/OrbitControls.js": "three/examples/jsm/controls/OrbitControls.js",
+	"three/addons/environments/RoomEnvironment.js": "three/examples/jsm/environments/RoomEnvironment.js",
 	"bootstrap/bootstrap.min.css": "bootstrap/dist/css/bootstrap.min.css",
 	"bootstrap/bootstrap.bundle.min.js": "bootstrap/dist/js/bootstrap.bundle.min.js",
 };

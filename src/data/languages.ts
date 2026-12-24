@@ -569,6 +569,15 @@ export const languages: Category[] = [
                         },
                         slug: "performance-shaders",
                     },
+                    {
+                        title: { en: "From Scene to Application", es: "De la escena a la aplicación" },
+                        desc: {
+                            en: "Loading screens, lighter models, environment lighting, physics and saving battery.",
+                            es: "Pantallas de carga, modelos ligeros, luz de entorno, física y ahorro de batería.",
+                        },
+                        slug: "scene-to-app",
+                        advanced: true,
+                    },
                 ],
             },
         ],
