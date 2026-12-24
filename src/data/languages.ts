@@ -333,6 +333,15 @@ export const languages: Category[] = [
                         slug: "advanced-async",
                         advanced: true,
                     },
+                    {
+                        title: { en: "Browser Tools", es: "Herramientas del navegador" },
+                        desc: {
+                            en: "Storing data, addresses, formats by language, observers and Web Workers.",
+                            es: "Guardar datos, direcciones, formatos por idioma, observadores y Web Workers.",
+                        },
+                        slug: "browser-tools",
+                        advanced: true,
+                    },
                 ],
             },
             {
