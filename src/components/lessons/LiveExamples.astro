@@ -122,10 +122,12 @@ const t = useTranslations(Astro.props.lang);
 
 		addEventListener("submit", (event) => {
 			if (event.defaultPrevented) return;
-			event.preventDefault();
 			const form = event.target;
+			const method = (event.submitter?.getAttribute("formmethod") || form.getAttribute("method") || "GET").toUpperCase();
+			// method="dialog" sends nothing: the browser just closes the dialog
+			if (method === "DIALOG") return;
+			event.preventDefault();
 			const data = new URLSearchParams(new FormData(form, event.submitter)).toString();
-			const method = (form.getAttribute("method") || "GET").toUpperCase();
 			// GET adds the data to the address; the other methods send it apart
 			const action = form.getAttribute("action") || "";
 			say(labels.sent + " " + method + " " + action + (method === "GET" ? "?" : " → ") + data);

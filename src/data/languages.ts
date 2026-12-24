@@ -451,6 +451,15 @@ export const languages: Category[] = [
                         slug: "images-media",
                         advanced: true,
                     },
+                    {
+                        title: { en: "Interactivity & Accessibility", es: "Interactividad y accesibilidad" },
+                        desc: {
+                            en: "Dialogs, popovers, accessibility, ARIA and the metadata search engines read.",
+                            es: "Ventanas, elementos emergentes, accesibilidad, ARIA y los datos que leen los buscadores.",
+                        },
+                        slug: "interactivity-accessibility",
+                        advanced: true,
+                    },
                 ],
             },
             {
