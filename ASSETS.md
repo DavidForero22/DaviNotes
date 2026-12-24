@@ -13,6 +13,9 @@ of their respective owners and are used only to identify the technology each gui
 | Git logo | `public/images/logos/language/git-logo.svg` | Jason Long ([source](https://git-scm.com/community/logos)) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | HTML5 logo (shield without wordmark) | `public/images/logos/language/html-logo.svg` | W3C ([source](https://www.w3.org/html/logo/)) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | Three.js logo (strokes changed from black to white) | `public/images/logos/language/threejs-logo.svg` | Mr.doob ([source](https://commons.wikimedia.org/wiki/File:Three.js_Icon.svg)) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| CSS3 logo (colors changed) | `public/images/logos/language/css-logo.svg` | daPhyre, Elfi, ExE Boss ([source](https://commons.wikimedia.org/wiki/File:CSS3_logo.svg)) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| JavaScript logo (wordmark removed, letters filled white) | `public/images/logos/language/javascript-logo.svg` | Nikotaf ([source](https://commons.wikimedia.org/wiki/File:Javascript_badge.svg)) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Docker logo | `public/images/logos/language/docker-logo.svg` | vscode-icons ([source](https://commons.wikimedia.org/wiki/File:Docker-svgrepo-com.svg)) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 ## Libraries
 

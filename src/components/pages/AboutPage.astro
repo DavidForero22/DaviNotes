@@ -27,11 +27,17 @@ const releases = changelog.map((release, index) => ({
 
 /** Logos whose license requires naming their author. Keep in step with ASSETS.md. */
 const by30 = { license: "CC BY 3.0", licenseUrl: "https://creativecommons.org/licenses/by/3.0/" };
+const bySa40 = { license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" };
+/** Changes made to a logo, which its license asks to mention. */
+const recolored = "about.creditsModified" as const;
 const credits = [
 	{ name: "PHP", author: "Colin Viebrock", source: "https://www.php.net/download-logos", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
 	{ name: "Git", author: "Jason Long", source: "https://git-scm.com/community/logos", ...by30 },
 	{ name: "HTML5", author: "W3C", source: "https://www.w3.org/html/logo/", ...by30 },
-	{ name: "Three.js", author: "Mr.doob", source: "https://commons.wikimedia.org/wiki/File:Three.js_Icon.svg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", modified: true },
+	{ name: "Three.js", author: "Mr.doob", source: "https://commons.wikimedia.org/wiki/File:Three.js_Icon.svg", ...bySa40, modified: recolored },
+	{ name: "CSS3", author: "daPhyre, Elfi, ExE Boss", source: "https://commons.wikimedia.org/wiki/File:CSS3_logo.svg", ...by30, modified: recolored },
+	{ name: "JavaScript", author: "Nikotaf", source: "https://commons.wikimedia.org/wiki/File:Javascript_badge.svg", ...bySa40, modified: "about.creditsNoWordmark" as const },
+	{ name: "Docker", author: "vscode-icons", source: "https://commons.wikimedia.org/wiki/File:Docker-svgrepo-com.svg", ...bySa40 },
 ];
 ---
 
@@ -62,7 +68,7 @@ const credits = [
 						<a class="doc-link" href={credit.source} target="_blank" rel="noopener noreferrer">{t("about.creditsBy", { name: credit.name, author: credit.author })}</a>
 						{" · "}
 						<a class="doc-link" href={credit.licenseUrl} target="_blank" rel="license noopener noreferrer">{credit.license}</a>
-						{credit.modified && ` · ${t("about.creditsModified")}`}
+						{"modified" in credit && ` · ${t(credit.modified)}`}
 					</li>
 				))}
 			</ul>

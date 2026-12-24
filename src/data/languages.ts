@@ -54,6 +54,7 @@ const prereq = {
     css: { en: "CSS", es: "CSS" },
     js: { en: "JavaScript", es: "JavaScript" },
     basicJs: { en: "Basic JavaScript", es: "JavaScript básico" },
+    terminal: { en: "Basic terminal", es: "Terminal básica" },
     basicMath: { en: "Basic geometry", es: "Geometría básica" },
     markdown: { en: "Markdown", es: "Markdown" },
 } satisfies Record<string, Localized>;
@@ -415,7 +416,7 @@ export const languages: Category[] = [
                     en: "The language that gives web pages their look.",
                     es: "El lenguaje que da aspecto a las páginas web.",
                 },
-                theme: { color: "#b07ce8" },
+                theme: { color: "#2a9fd8" },
                 slug: "css",
                 icon: "/images/logos/language/css-logo.svg",
                 difficulty: {
@@ -501,6 +502,51 @@ export const languages: Category[] = [
     {
         category: { en: "Tools", es: "Herramientas" },
         items: [
+            {
+                title: "Docker",
+                desc: {
+                    en: "Package applications in containers that run the same on any machine",
+                    es: "Empaqueta aplicaciones en contenedores que funcionan igual en cualquier máquina",
+                },
+                intro: {
+                    en: "The most widely used tool for working with containers.",
+                    es: "La herramienta más usada para trabajar con contenedores.",
+                },
+                theme: { color: "#2496ed" },
+                slug: "docker",
+                icon: "/images/logos/language/docker-logo.svg",
+                difficulty: {
+                    initiation: { prerequisites: 3, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 4 },
+                },
+                prerequisites: [prereq.terminal],
+                concepts: [
+                    {
+                        title: { en: "Images & Containers", es: "Imágenes y contenedores" },
+                        desc: {
+                            en: "What a container is, how to run it, publish its ports and look inside.",
+                            es: "Qué es un contenedor, cómo arrancarlo, publicar sus puertos y ver qué hace dentro.",
+                        },
+                        slug: "images-containers",
+                    },
+                    {
+                        title: { en: "Dockerfile", es: "Dockerfile" },
+                        desc: {
+                            en: "Build your own images: layers, cache, multi-stage builds and good practices.",
+                            es: "Crea tus propias imágenes: capas, caché, builds multietapa y buenas prácticas.",
+                        },
+                        slug: "dockerfile",
+                    },
+                    {
+                        title: { en: "Data, Networks & Compose", es: "Datos, redes y Compose" },
+                        desc: {
+                            en: "Keep your data, connect containers and start them all with one command.",
+                            es: "Conserva los datos, conecta contenedores y levántalos todos con un comando.",
+                        },
+                        slug: "compose",
+                    },
+                ],
+            },
             {
                 title: "Git",
                 desc: {

@@ -135,6 +135,7 @@ The criteria appear in this order: prerequisites, conceptualComplexity, syntaxAp
 | Astro      | 3 2 2 2 3 3              | 2.55 Beginner        | 3 4 3 3 4 4      | 3.60 Advanced     |
 | React      | 3 3 3 3 4 4              | 3.40 Basic           | 3 5 4 4 5 5      | 4.45 Expert       |
 | HTML       | 1 1 1 2 2 1              | 1.40 **Fundamental** | 1 3 2 3 3 3      | 2.60 Intermediate |
+| Docker     | 3 3 2 3 3 3              | 2.90 Basic           | 3 4 3 4 4 4      | 3.75 Expert       |
 | Git        | 1 3 3 3 3 1              | 2.40 **Fundamental** | 2 4 3 4 4 4      | 3.60 Advanced     |
 | Node.js    | 3 3 2 3 4 4              | 3.30 Basic           | 3 5 4 4 5 5      | 4.45 Expert       |
 | MySQL      | 2 3 3 3 4 3              | 3.10 Basic           | 3 5 4 4 5 4      | 4.30 Expert       |
