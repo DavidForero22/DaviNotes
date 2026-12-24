@@ -23,6 +23,7 @@ const expected: Record<string, { initiation: [number, string]; mastery: [number,
 	docker: { initiation: [2.9, "basic"], mastery: [3.6, "advanced"] },
 	css: { initiation: [2.35, "beginner"], mastery: [3.4, "intermediate"], fundamental: true },
 	threejs: { initiation: [3.5, "intermediate"], mastery: [4.35, "expert"] },
+	"css/tailwind": { initiation: [2.25, "beginner"], mastery: [3.1, "intermediate"] },
 	"php/laravel": { initiation: [3.5, "intermediate"], mastery: [4, "advanced"] },
 };
 

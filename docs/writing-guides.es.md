@@ -131,6 +131,7 @@ Una palabra después del lenguaje del bloque hace que el ejemplo se pueda ver fu
 | :--- | :--- | :--- |
 | `html live` | El resultado del HTML, con su CSS (`<style>`) y su JavaScript (`<script>`) | Solo, al acercarse a él |
 | `js live` | Lo que escribe `console.log` | Solo, al acercarse a él |
+| `html tailwind` | Como `html live`, con el CSS de Tailwind generado al compilar la web. Admite un `<style type="text/tailwindcss">`, y solo genera las clases escritas en atributos `class` | Solo, al acercarse a él |
 | `js three` | Una escena 3D de Three.js | Al pulsar «Ejecutar» |
 
 ````markdown

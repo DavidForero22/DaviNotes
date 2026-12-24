@@ -4,6 +4,7 @@
  *   ```html live    the result is shown under the code
  *   ```js live      what `console.log` writes is shown under the code
  *   ```js three     a 3D scene: nothing is loaded until the visitor presses "Run"
+ *   ```html tailwind  like `html live`, with the CSS Tailwind generates for it while building
  *
  * The build only wraps the block in `<div class="live" data-live="…">`. The preview is added in the
  * browser (components/lessons/LiveExamples.astro), so without JavaScript the code is still there.
@@ -12,6 +13,7 @@
 const RUNNABLE = {
 	live: { html: "html", js: "js", javascript: "js" },
 	three: { js: "three", javascript: "three" },
+	tailwind: { html: "tailwind" },
 };
 
 /** Kind of preview of a block: `null` when it is an ordinary one. */

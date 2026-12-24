@@ -77,4 +77,44 @@ export const frameworks: Framework[] = [
             },
         ],
     },
+    {
+        language: "css",
+        name: "Tailwind CSS",
+        desc: {
+            en: "A utility-first CSS framework: you build your design with small classes, right in the HTML.",
+            es: "Un framework de CSS de utilidades: montas tu diseño con clases pequeñas, directamente en el HTML.",
+        },
+        difficulty: {
+            initiation: { prerequisites: 3, conceptualComplexity: 2, syntaxApi: 3, debuggingTools: 2, architecturePractice: 2, ecosystem: 2 },
+            mastery: { prerequisites: 3, conceptualComplexity: 3, syntaxApi: 4, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
+        },
+        icon: "/images/logos/framework/tailwind-logo.svg",
+        slug: "tailwind",
+        concepts: [
+            {
+                title: { en: "Fundamentals & Utility Classes", es: "Fundamentos y Clases de Utilidad" },
+                desc: {
+                    en: "Install Tailwind and style with its classes: spacing, colors, text and custom values.",
+                    es: "Instala Tailwind y da estilo con sus clases: espacios, colores, texto y valores a medida.",
+                },
+                slug: "fundamentals",
+            },
+            {
+                title: { en: "Layout, Responsive Design & States", es: "Maquetación, Diseño Adaptable y Estados" },
+                desc: {
+                    en: "Flexbox and grid, breakpoints, container queries, hover, focus and dark mode.",
+                    es: "Flexbox y grid, puntos de corte, container queries, hover, foco y modo oscuro.",
+                },
+                slug: "layout-states",
+            },
+            {
+                title: { en: "Customization & Production", es: "Personalización y Producción" },
+                desc: {
+                    en: "Your own theme, reusable classes, the production build and what changed since version 3.",
+                    es: "Tu propio tema, clases reutilizables, la versión final y qué cambió desde la versión 3.",
+                },
+                slug: "customization",
+            },
+        ],
+    },
 ];

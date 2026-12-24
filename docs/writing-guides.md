@@ -131,6 +131,7 @@ A word after the language of a block lets the reader see the example working und
 | :--- | :--- | :--- |
 | `html live` | The result of the HTML, with its CSS (`<style>`) and JavaScript (`<script>`) | By itself, when the reader gets close |
 | `js live` | What `console.log` writes | By itself, when the reader gets close |
+| `html tailwind` | Like `html live`, with the Tailwind CSS generated while the site builds. It accepts a `<style type="text/tailwindcss">`, and only generates the classes written in `class` attributes | On its own, when it comes near |
 | `js three` | A Three.js 3D scene | When "Run" is pressed |
 
 ````markdown

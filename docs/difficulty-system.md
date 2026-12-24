@@ -144,6 +144,7 @@ The criteria appear in this order: prerequisites, conceptualComplexity, syntaxAp
 | ★ CSS        | 2 3 2 3 2 2              | 2.35 Beginner     | 2 4 4 3 4 3      | 3.40 Intermediate |
 | Three.js     | 4 4 3 4 3 3              | 3.50 Intermediate | 5 5 4 4 4 4      | 4.35 Expert       |
 | Laravel      | 4 4 3 4 3 3              | 3.50 Intermediate | 4 4 4 4 4 4      | 4.00 Advanced     |
+| Tailwind CSS | 3 2 3 2 2 2              | 2.25 Beginner     | 3 3 4 3 3 3      | 3.10 Intermediate |
 
 The star (★) marks the Fundamental technologies. These ratings were reviewed with the rubric of section 2.1.
 

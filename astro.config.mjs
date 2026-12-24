@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { codeExamples } from './src/utils/code-examples.mjs';
 import { notes } from './src/utils/notes.mjs';
 import { liveExamples } from './src/utils/live-examples.mjs';
+import { tailwindExamples } from './src/utils/tailwind-examples.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -21,10 +22,10 @@ export default defineConfig({
 	 * High contrast theme so code comments reach 4.5:1 (WCAG 1.4.3). The transformer turns the
 	 * ❌ / ✅ comments of the guides into tinted wrong and correct cases. The plugin gives the
 	 * "Error habitual", "Nota", "Consejo"… paragraphs their own heading. A second transformer marks
-	 * the blocks that can be run (```html live, ```js three…).
+	 * the blocks that can be run (```html live, ```js three…) and Tailwind gets the CSS of its own.
 	 */
 	markdown: {
-		rehypePlugins: [notes],
+		rehypePlugins: [notes, tailwindExamples],
 		shikiConfig: { theme: 'github-dark-high-contrast', transformers: [codeExamples(), liveExamples()] },
 	},
 
