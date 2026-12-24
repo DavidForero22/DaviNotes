@@ -647,6 +647,15 @@ export const languages: Category[] = [
                         slug: "github-teamwork",
                         advanced: true,
                     },
+                    {
+                        title: { en: "Automation with GitHub Actions", es: "Automatización con GitHub Actions" },
+                        desc: {
+                            en: "Testing every pull request, handling secrets, versioning and publishing releases.",
+                            es: "Probar cada pull request, manejar secretos, numerar versiones y publicar releases.",
+                        },
+                        slug: "github-actions",
+                        advanced: true,
+                    },
                 ],
             },
             {
