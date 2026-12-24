@@ -506,6 +506,15 @@ export const languages: Category[] = [
                         },
                         slug: "responsive-animations",
                     },
+                    {
+                        title: { en: "CSS at Scale", es: "CSS a gran escala" },
+                        desc: {
+                            en: "Nesting, cascade layers, :has() and @scope to keep large style sheets in order.",
+                            es: "Anidamiento, capas, :has() y @scope para ordenar hojas de estilo grandes.",
+                        },
+                        slug: "css-at-scale",
+                        advanced: true,
+                    },
                 ],
             },
             {
