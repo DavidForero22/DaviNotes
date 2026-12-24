@@ -1,6 +1,7 @@
 ---
 import DocsLayout from "./DocInfoLayout.astro";
 import InfoBox from "../components/languages/InfoBox.astro";
+import FundamentalStar from "../components/difficulty/FundamentalStar.astro";
 import DifficultySummary from "../components/difficulty/DifficultySummary.astro";
 import LessonPath from "../components/lessons/LessonPath.astro";
 import { INSTALLATION_GUIDE_SLUG, type LanguageItem } from "../data/languages";
@@ -48,7 +49,7 @@ const itemFrameworks = getFrameworksForLanguage(frameworks, item.slug);
 
 <DocsLayout title={item.title} description={pick(item.intro, lang)} lang={lang}>
 	<div class="landing-container">
-		<h1 class="title">{titleBefore}<span class="text-highlight">{item.title}</span>{titleAfter}</h1>
+		<h1 class="title">{item.difficulty.isFundamental && <><FundamentalStar lang={lang} size="0.55em" />{" "}</>}{titleBefore}<span class="text-highlight">{item.title}</span>{titleAfter}</h1>
 		<p class="intro">{pick(item.intro, lang)}</p>
 
 		<InfoBox

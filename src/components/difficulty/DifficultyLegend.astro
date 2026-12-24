@@ -1,12 +1,21 @@
 ---
+import {
+	INITIATION_LEVELS,
+	INITIATION_THRESHOLDS,
+	MASTERY_LEVELS,
+	MASTERY_THRESHOLDS,
+	MIN_SCORE,
+	type InitiationLevel,
+	type MasteryLevel,
+} from "../../data/difficulty";
 import type { Lang } from "../../i18n/ui";
 import { useTranslations } from "../../i18n/utils";
 import DifficultyBadge from "./DifficultyBadge.astro";
+import FundamentalStar from "./FundamentalStar.astro";
 
 /**
- * What each difficulty level means: one list for every level, shared by the technologies page
- * and the help dialog. The levels rate both dimensions (getting started and mastery), so the
- * descriptions are general. Expert only exists as a mastery level, hence its badge.
+ * What the star and each difficulty level mean, with the scores each level covers in each
+ * dimension. Shared by the technologies page and the help dialog.
  */
 interface Props {
 	lang: Lang;
@@ -15,21 +24,44 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const LEVELS = ["fundamental", "beginner", "basic", "intermediate", "advanced", "expert"] as const;
+const number = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** Scores of a level in one dimension, taken from its thresholds so both never disagree. */
+const range = (thresholds: ReadonlyArray<{ max: number; level: string }>, level: string) => {
+	const index = thresholds.findIndex((band) => band.level === level);
+	if (index < 0) return null;
+	const min = index === 0 ? MIN_SCORE : thresholds[index - 1].max + 0.01;
+	return `${number.format(min)} – ${number.format(thresholds[index].max)}`;
+};
+
+const LEVELS = [...new Set<InitiationLevel | MasteryLevel>([...INITIATION_LEVELS, ...MASTERY_LEVELS])];
+const rows = LEVELS.map((level) => ({
+	level,
+	initiation: range(INITIATION_THRESHOLDS, level),
+	mastery: range(MASTERY_THRESHOLDS, level),
+}));
 ---
 
 <div class="difficulty-legend">
 	<p>{t("difficulty.legendIntro")}</p>
 	<dl>
+		<div>
+			<dt class="mark">
+				<FundamentalStar lang={lang} />
+				{t("difficulty.fundamental")}
+			</dt>
+			<dd>{t("difficulty.level.fundamental.desc")}</dd>
+		</div>
 		{
-			LEVELS.map((level) => (
+			rows.map(({ level, initiation, mastery }) => (
 				<div>
 					<dt>
 						{level === "expert" ? (
-							<DifficultyBadge lang={lang} dimension="mastery" level="expert" />
+							<DifficultyBadge lang={lang} dimension="mastery" level={level} />
 						) : (
 							<DifficultyBadge lang={lang} dimension="initiation" level={level} />
 						)}
+						{initiation && <span class="range">{`${t("difficulty.initiation")}: ${initiation}`}</span>}
+						{mastery && <span class="range">{`${t("difficulty.mastery")}: ${mastery}`}</span>}
 					</dt>
 					<dd>{t(`difficulty.level.${level}.desc`)}</dd>
 				</div>
@@ -60,6 +92,21 @@ const LEVELS = ["fundamental", "beginner", "basic", "intermediate", "advanced", 
 	dt,
 	dd {
 		margin: 0;
+	}
+
+	.mark {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-weight: 600;
+	}
+
+	.range {
+		display: block;
+		margin-top: 0.3rem;
+		color: #a1a1aa;
+		font-size: 0.78rem;
+		font-variant-numeric: tabular-nums;
 	}
 
 	dd {

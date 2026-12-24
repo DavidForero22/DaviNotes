@@ -14,7 +14,6 @@ import {
 	isMasteryLevel,
 	masteryLevelForScore,
 	resolveDifficulty,
-	visibleInitiationLevel,
 	type CriteriaScores,
 } from "../src/data/difficulty.ts";
 
@@ -98,82 +97,43 @@ describe("computeScore", () => {
 	});
 });
 
-describe("initiation thresholds", () => {
-	const cases: Array<[number, string]> = [
-		[1, "beginner"],
-		[1.8, "beginner"],
-		[1.81, "beginner"],
-		[2.6, "beginner"],
-		[2.61, "basic"],
-		[3.4, "basic"],
-		[3.41, "intermediate"],
-		[4.2, "intermediate"],
-		[4.21, "advanced"],
-		[5, "advanced"],
+describe("level thresholds", () => {
+	const cases: Array<[number, string, string]> = [
+		[1, "beginner", "basic"],
+		[2.6, "beginner", "basic"],
+		[2.61, "basic", "intermediate"],
+		[3.4, "basic", "intermediate"],
+		[3.41, "intermediate", "advanced"],
+		[4.2, "intermediate", "advanced"],
+		[4.21, "advanced", "expert"],
+		[5, "advanced", "expert"],
 	];
-	for (const [score, level] of cases) {
-		test(`${score} → ${level}`, () => assert.equal(initiationLevelForScore(score), level));
+	for (const [score, initiation, mastery] of cases) {
+		test(`${score} → ${initiation} to get started, ${mastery} in mastery`, () => {
+			assert.equal(initiationLevelForScore(score), initiation);
+			assert.equal(masteryLevelForScore(score), mastery);
+		});
 	}
 
-	test("a score never gives fundamental by itself", () => {
-		for (let hundredths = 100; hundredths <= 500; hundredths++) {
-			assert.notEqual(initiationLevelForScore(hundredths / 100), "fundamental");
+	test("scores out of range are rejected", () => {
+		for (const levelForScore of [initiationLevelForScore, masteryLevelForScore]) {
+			assert.throws(() => levelForScore(0.99), DifficultyError);
+			assert.throws(() => levelForScore(5.01), DifficultyError);
+			assert.throws(() => levelForScore(Number.NaN), DifficultyError);
 		}
 	});
-
-	test("scores out of range are rejected", () => {
-		assert.throws(() => initiationLevelForScore(0.99), DifficultyError);
-		assert.throws(() => initiationLevelForScore(5.01), DifficultyError);
-		assert.throws(() => initiationLevelForScore(Number.NaN), DifficultyError);
-	});
 });
 
-describe("mastery thresholds", () => {
-	const cases: Array<[number, string]> = [
-		[1, "basic"],
-		[1.8, "basic"],
-		[1.81, "intermediate"],
-		[2.6, "intermediate"],
-		[2.61, "advanced"],
-		[3.6, "advanced"],
-		[3.61, "expert"],
-		[5, "expert"],
-	];
-	for (const [score, level] of cases) {
-		test(`${score} → ${level}`, () => assert.equal(masteryLevelForScore(score), level));
-	}
-
-	test("scores out of range are rejected", () => {
-		assert.throws(() => masteryLevelForScore(0), DifficultyError);
-		assert.throws(() => masteryLevelForScore(6), DifficultyError);
-	});
-});
-
-describe("Fundamental rule", () => {
+describe("Fundamental mark", () => {
 	test("only an explicit mark makes a technology fundamental", () => {
-		assert.equal(visibleInitiationLevel("beginner", true), "fundamental");
-		assert.equal(visibleInitiationLevel("beginner", false), "beginner");
-		assert.equal(visibleInitiationLevel("advanced", true), "fundamental");
+		assert.equal(resolveDifficulty({ initiation: all(1), mastery: all(1) }).isFundamental, false);
+		assert.equal(resolveDifficulty({ initiation: all(1), mastery: all(1), isFundamental: true }).isFundamental, true);
 	});
 
-	test("a very easy technology that is not marked is not fundamental", () => {
-		const resolved = resolveDifficulty({ initiation: all(1), mastery: all(1) });
-		assert.equal(resolved.initiation.score, 1);
-		assert.equal(resolved.initiation.level, "beginner");
-		assert.equal(resolved.isFundamental, false);
-	});
-
-	test("a marked technology keeps its score and its score level", () => {
-		const resolved = resolveDifficulty({ initiation: all(2), mastery: all(3), isFundamental: true });
-		assert.equal(resolved.initiation.score, 2);
-		assert.equal(resolved.initiation.scoreLevel, "beginner");
-		assert.equal(resolved.initiation.level, "fundamental");
-		assert.equal(resolved.isFundamental, true);
-	});
-
-	test("fundamental never affects mastery", () => {
+	test("it changes neither scores nor levels", () => {
 		const marked = resolveDifficulty({ ...react, isFundamental: true });
 		const unmarked = resolveDifficulty(react);
+		assert.deepEqual(marked.initiation, unmarked.initiation);
 		assert.deepEqual(marked.mastery, unmarked.mastery);
 	});
 });
@@ -204,8 +164,8 @@ describe("resolveDifficulty", () => {
 		for (const level of INITIATION_LEVELS) assert.ok(isInitiationLevel(level));
 		for (const level of MASTERY_LEVELS) assert.ok(isMasteryLevel(level));
 		assert.equal(isInitiationLevel("Elementary"), false);
+				assert.equal(isInitiationLevel("fundamental"), false);
 		assert.equal(isInitiationLevel("expert"), false);
-		assert.equal(isMasteryLevel("fundamental"), false);
 		assert.equal(isMasteryLevel("beginner"), false);
 	});
 });

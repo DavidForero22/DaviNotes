@@ -20,13 +20,6 @@ const levels = Array.from({ length: MAX_SCORE }, (_, index) => index + 1);
 const number = new Intl.NumberFormat(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const initiationScore = number.format(difficulty.initiation.score);
 const masteryScore = number.format(difficulty.mastery.score);
-/** Fundamental replaces the visible level, so the level of its score is shown next to it. */
-const initiationDetail = difficulty.isFundamental
-	? t("info.fundamentalScore", {
-			level: t(`difficulty.initiation.${difficulty.initiation.scoreLevel}`),
-			score: initiationScore,
-		})
-	: t("info.score", { score: initiationScore });
 ---
 
 <div class="info-box">
@@ -40,7 +33,7 @@ const initiationDetail = difficulty.isFundamental
 			<span class="label">{t("info.initiation")}</span>
 			<span class="level">
 				<DifficultyBadge lang={lang} dimension="initiation" level={difficulty.initiation.level} />
-				<span class="score">{initiationDetail}</span>
+				<span class="score">{t("info.score", { score: initiationScore })}</span>
 			</span>
 		</span>
 

@@ -5,7 +5,6 @@ import { useTranslations } from "../../i18n/utils";
 
 /**
  * The level of one difficulty dimension, always as text (the color only reinforces it).
- * Fundamental is a curricular mark, not a low score: it has its own icon and outline.
  */
 type Props = { lang: Lang; size?: "md" | "sm" } & (
 	| { dimension: "initiation"; level: InitiationLevel }
@@ -15,48 +14,25 @@ type Props = { lang: Lang; size?: "md" | "sm" } & (
 const { lang, dimension, level, size = "md" } = Astro.props;
 const t = useTranslations(lang);
 
-const colors: Record<Props["dimension"], Record<string, string>> = {
-	initiation: {
-		fundamental: "#60a5fa", // Blue
-		beginner: "#10b981", // Green
-		basic: "#84cc16", // Lime
-		intermediate: "#f59e0b", // Orange
-		advanced: "#f87171", // Red
-	},
-	mastery: {
-		basic: "#84cc16", // Lime
-		intermediate: "#f59e0b", // Orange
-		advanced: "#f87171", // Red
-		expert: "#c084fc", // Purple
-	},
+const colors: Record<InitiationLevel | MasteryLevel, string> = {
+	beginner: "#10b981", // Green
+	basic: "#84cc16", // Lime
+	intermediate: "#f59e0b", // Orange
+	advanced: "#f87171", // Red
+	expert: "#c084fc", // Purple
 };
 
-const color = colors[dimension][level] ?? "#888";
-const isFundamental = dimension === "initiation" && level === "fundamental";
+const color = colors[level];
 const label = dimension === "initiation" ? t(`difficulty.initiation.${level}`) : t(`difficulty.mastery.${level}`);
 ---
 
-<span
-	class:list={["badge", size, { fundamental: isFundamental }]}
-	style={`--badge-color: ${color}`}
-	data-dimension={dimension}
-	data-level={level}
->
-	{
-		isFundamental && (
-			<svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
-				<path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z" />
-			</svg>
-		)
-	}
+<span class:list={["badge", size]} style={`--badge-color: ${color}`} data-dimension={dimension} data-level={level}>
 	{label}
 </span>
 
 <style>
 	.badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.3rem;
+		display: inline-block;
 		font-size: 0.8rem;
 		padding: 0.2rem 0.6rem;
 		border-radius: 99px;
@@ -73,10 +49,5 @@ const label = dimension === "initiation" ? t(`difficulty.initiation.${level}`) :
 	.badge.sm {
 		font-size: 0.7rem;
 		padding: 0.1rem 0.5rem;
-	}
-
-	/* Curricular mark: a double outline and an icon, so it never reads as "the easiest level" */
-	.badge.fundamental {
-		box-shadow: 0 0 0 2px color-mix(in srgb, var(--badge-color) 35%, transparent);
 	}
 </style>

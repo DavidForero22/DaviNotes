@@ -39,34 +39,29 @@ export const CRITERION_WEIGHTS: Readonly<Record<Criterion, number>> = {
 export const MIN_SCORE = 1;
 export const MAX_SCORE = 5;
 
-/** Visible initiation levels, from easiest to hardest. `fundamental` is curricular, not a score. */
-export const INITIATION_LEVELS = ["fundamental", "beginner", "basic", "intermediate", "advanced"] as const;
+/** Visible initiation levels, from easiest to hardest. */
+export const INITIATION_LEVELS = ["beginner", "basic", "intermediate", "advanced"] as const;
 export type InitiationLevel = (typeof INITIATION_LEVELS)[number];
 
-/** Initiation levels a score can produce on its own: never `fundamental`. */
-export type InitiationScoreLevel = Exclude<InitiationLevel, "fundamental">;
-
+/** Mastery starts one name higher: nobody masters something at a beginner level. */
 export const MASTERY_LEVELS = ["basic", "intermediate", "advanced", "expert"] as const;
 export type MasteryLevel = (typeof MASTERY_LEVELS)[number];
 
 /**
- * Upper bound (inclusive) of each initiation level, in hundredths of a point.
- * The band 1.00–1.80 is reserved for Fundamental technologies; it is never assigned by the
- * score alone, so a technology in it that is not marked Fundamental is `beginner`.
+ * Upper bound (inclusive) of each level, in points. A new band starts one hundredth above the
+ * previous bound. The cut points are the same in both dimensions; the names are not.
  */
-export const INITIATION_THRESHOLDS: ReadonlyArray<{ max: number; level: InitiationScoreLevel }> = [
-	{ max: 1.8, level: "beginner" },
+export const INITIATION_THRESHOLDS: ReadonlyArray<{ max: number; level: InitiationLevel }> = [
 	{ max: 2.6, level: "beginner" },
 	{ max: 3.4, level: "basic" },
 	{ max: 4.2, level: "intermediate" },
 	{ max: 5, level: "advanced" },
 ];
 
-/** Upper bound (inclusive) of each mastery level. Mastery has one level fewer, so its bands differ. */
 export const MASTERY_THRESHOLDS: ReadonlyArray<{ max: number; level: MasteryLevel }> = [
-	{ max: 1.8, level: "basic" },
-	{ max: 2.6, level: "intermediate" },
-	{ max: 3.6, level: "advanced" },
+	{ max: 2.6, level: "basic" },
+	{ max: 3.4, level: "intermediate" },
+	{ max: 4.2, level: "advanced" },
 	{ max: 5, level: "expert" },
 ];
 
@@ -83,10 +78,7 @@ export interface DifficultyRating {
 export interface InitiationDifficulty {
 	/** Weighted score, rounded to two decimals. */
 	score: number;
-	/** Level shown to the visitor: `fundamental` when marked so, otherwise `scoreLevel`. */
 	level: InitiationLevel;
-	/** Level the score gives by itself, kept even for Fundamental technologies. */
-	scoreLevel: InitiationScoreLevel;
 	criteria: CriteriaScores;
 }
 
@@ -99,6 +91,7 @@ export interface MasteryDifficulty {
 export interface Difficulty {
 	initiation: InitiationDifficulty;
 	mastery: MasteryDifficulty;
+	/** Curricular mark, shown as a star. It never changes a score or a level. */
 	isFundamental: boolean;
 }
 
@@ -184,21 +177,12 @@ function levelFor<L>(score: number, thresholds: ReadonlyArray<{ max: number; lev
 	return band!.level;
 }
 
-/** Initiation level given by the score alone (never `fundamental`). */
-export function initiationLevelForScore(score: number): InitiationScoreLevel {
+export function initiationLevelForScore(score: number): InitiationLevel {
 	return levelFor(score, INITIATION_THRESHOLDS);
 }
 
 export function masteryLevelForScore(score: number): MasteryLevel {
 	return levelFor(score, MASTERY_THRESHOLDS);
-}
-
-/**
- * The visible initiation level. Fundamental is a curricular mark: it replaces the level
- * only when the technology is explicitly marked as essential, whatever its score.
- */
-export function visibleInitiationLevel(scoreLevel: InitiationScoreLevel, isFundamental: boolean): InitiationLevel {
-	return isFundamental ? "fundamental" : scoreLevel;
 }
 
 export function isInitiationLevel(value: unknown): value is InitiationLevel {
@@ -229,13 +213,11 @@ export function resolveDifficulty(rating: DifficultyRating, context = "difficult
 	const isFundamental = rating.isFundamental === true;
 	const initiationScore = computeScore(rating.initiation);
 	const masteryScore = computeScore(rating.mastery);
-	const scoreLevel = initiationLevelForScore(initiationScore);
 
 	return {
 		initiation: {
 			score: initiationScore,
-			level: visibleInitiationLevel(scoreLevel, isFundamental),
-			scoreLevel,
+			level: initiationLevelForScore(initiationScore),
 			criteria: { ...rating.initiation },
 		},
 		mastery: {

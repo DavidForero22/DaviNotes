@@ -15,24 +15,17 @@ Toda la lógica vive en [`src/data/difficulty.ts`](../src/data/difficulty.ts), q
 
 ## 1. Niveles
 
-### 1.1. Iniciación
+Cada dimensión tiene **cuatro niveles**. Comparten colores y casi todos los nombres, pero dominio empieza un nombre más arriba: nadie domina algo a nivel principiante.
 
-| Nivel interno  | Español      | Inglés       | Significado                                                                    |
-| -------------- | ------------ | ------------ | ------------------------------------------------------------------------------ |
-| `fundamental`  | Fundamental  | Fundamental  | Tecnología esencial dentro del itinerario formativo. No significa que sea fácil. |
-| `beginner`     | Principiante | Beginner     | Adecuada para un primer contacto; requiere poca experiencia previa.            |
-| `basic`        | Básico       | Basic        | Requiere algunas nociones previas o tiene una curva de entrada moderada.       |
-| `intermediate` | Intermedio   | Intermediate | Exige una base sólida y comprender varios conceptos relacionados.              |
-| `advanced`     | Avanzado     | Advanced     | La entrada es exigente y presupone conocimientos previos amplios.              |
+| Nivel interno  | Español      | Inglés       | Dimensión  | Significado                                                                               |
+| -------------- | ------------ | ------------ | ---------- | ----------------------------------------------------------------------------------------- |
+| `beginner`     | Principiante | Beginner     | Iniciación | Requiere poca experiencia previa; es adecuada para un primer contacto.                    |
+| `basic`        | Básico       | Basic        | Las dos    | Requiere algunas nociones previas. Cubre las funciones habituales y las tareas sencillas. |
+| `intermediate` | Intermedio   | Intermediate | Las dos    | Exige una base sólida y comprender varios conceptos relacionados.                         |
+| `advanced`     | Avanzado     | Advanced     | Las dos    | Presupone conocimientos amplios y requiere resolver escenarios complejos.                 |
+| `expert`       | Experto      | Expert       | Dominio    | Dominio excepcional, incluidos sus mecanismos internos, límites y optimización.           |
 
-### 1.2. Dominio
-
-| Nivel interno  | Español    | Inglés       | Significado                                                                                     |
-| -------------- | ---------- | ------------ | ----------------------------------------------------------------------------------------------- |
-| `basic`        | Básico     | Basic        | Usar las funciones habituales y resolver tareas sencillas.                                      |
-| `intermediate` | Intermedio | Intermediate | Desarrollar soluciones completas y resolver problemas habituales con autonomía.                 |
-| `advanced`     | Avanzado   | Advanced     | Conocimiento profundo, resolver escenarios complejos y tomar decisiones técnicas fundamentadas. |
-| `expert`       | Experto    | Expert       | Dominio excepcional, incluidos sus mecanismos internos, límites, optimización y producción.     |
+«Fundamental» no es un nivel, sino una marca aparte (ver el apartado 4).
 
 «Nivel profesional» no equivale automáticamente a `expert`.
 
@@ -57,37 +50,44 @@ score = Σ(puntuación del criterio × peso) / 100
 
 La suma se hace con enteros, así que el resultado es exacto. Se redondea a dos decimales y siempre es múltiplo de 0,05.
 
+### 2.1. Qué significa cada nota
+
+Reglas para puntuar:
+
+1. **Iniciación** mide lo necesario para un primer proyecto pequeño y útil. **Dominio**, lo necesario para resolver los problemas difíciles.
+2. Se juzga **solo la tecnología**, no su campo: dominar CSS no incluye saber diseñar, ni dominar Docker incluye Kubernetes.
+3. El **5 se reserva**: hace falta un hecho concreto de la fila. Si dudas entre dos notas, la menor.
+4. En iniciación, **arquitectura y ecosistema no pasan de 3**: un primer proyecto no los exige.
+
+| Criterio                  | 1                            | 2                                     | 3                                     | 4                                                    | 5                                                                     |
+| ------------------------- | ---------------------------- | ------------------------------------- | ------------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------- |
+| Conocimientos previos     | Ninguno                      | La terminal o una tecnología sencilla | Un lenguaje o tecnología base         | Varias bases de áreas distintas                      | Además, una disciplina aparte (matemáticas, sistemas)                 |
+| Complejidad conceptual    | Se entiende al verlo         | Cercano a lo ya conocido              | Un modelo mental propio               | Varios modelos que interactúan y sorprenden          | Teoría difícil por sí sola (concurrencia, consistencia, geometría 3D) |
+| Sintaxis y API            | Unas decenas de elementos    | Pequeña y regular                     | Amplia, con convenciones; se consulta | Muy amplia, con rarezas o varias formas              | Reglas difíciles por sí mismas                                        |
+| Depuración y herramientas | El error se ve               | Mensajes claros                       | Hace falta un inspector o depurador   | Fallos silenciosos o indirectos                      | Fallos que no se reproducen a voluntad                                |
+| Arquitectura y práctica   | El proyecto se organiza solo | Convenciones sencillas                | Patrones conocidos que elegir         | Decisiones que afectan a rendimiento y mantenimiento | Un mal diseño pone en riesgo los datos o obliga a rehacer             |
+| Ecosistema                | Casi nada alrededor          | Pocas herramientas opcionales         | Un conjunto habitual asentado         | Varias opciones que compiten                         | Enorme y cambiante                                                    |
+
 ## 3. Umbrales
 
-Cada límite superior pertenece a su nivel: 2,60 es Principiante y 2,61 ya es Básico.
+Los cortes son los mismos en las dos dimensiones; cambian los nombres. Cada límite superior pertenece a su nivel: 2,60 es Principiante en iniciación y 2,61 ya es Básico.
 
-| Iniciación  | Nivel por puntuación |
-| ----------- | -------------------- |
-| 1,00 – 1,80 | Principiante \*      |
-| 1,81 – 2,60 | Principiante         |
-| 2,61 – 3,40 | Básico               |
-| 3,41 – 4,20 | Intermedio           |
-| 4,21 – 5,00 | Avanzado             |
+| Score       | Iniciación   | Dominio    |
+| ----------- | ------------ | ---------- |
+| 1,00 – 2,60 | Principiante | Básico     |
+| 2,61 – 3,40 | Básico       | Intermedio |
+| 3,41 – 4,20 | Intermedio   | Avanzado   |
+| 4,21 – 5,00 | Avanzado     | Experto    |
 
-\* La franja de 1,00 a 1,80 corresponde a las tecnologías Fundamentales, pero **la puntuación nunca asigna Fundamental por sí sola**. Si una tecnología cae en esa franja y no está marcada como esencial, se muestra como Principiante.
+Los tramos se definen una sola vez, en `INITIATION_THRESHOLDS` y `MASTERY_THRESHOLDS`, y la leyenda de la web los lee de ahí.
 
-| Dominio     | Nivel      |
-| ----------- | ---------- |
-| 1,00 – 1,80 | Básico     |
-| 1,81 – 2,60 | Intermedio |
-| 2,61 – 3,60 | Avanzado   |
-| 3,61 – 5,00 | Experto    |
-
-El dominio tiene un nivel menos, así que sus franjas no son iguales que las de iniciación. Es intencionado.
-
-## 4. La regla Fundamental
+## 4. La marca Fundamental
 
 `Fundamental` representa **importancia curricular, no una puntuación**:
 
 - Solo se asigna con `isFundamental: true` en los datos, y solo cuando la tecnología es esencial para el itinerario formativo. Nunca porque sea sencilla.
-- Su score de iniciación se calcula igual que el de las demás y se conserva. En la ficha de la tecnología aparece junto al badge, por ejemplo «Por puntuación: Principiante · 2,40 / 5».
-- No afecta al dominio.
-- En la interfaz lleva un icono de estrella y un doble contorno, para no confundirlo con el nivel más bajo.
+- No cambia ningún score ni ningún nivel: la tecnología muestra sus niveles como las demás.
+- En la interfaz es una **estrella azul junto al logo**, en el listado de tecnologías, y junto al título en su ficha ([`FundamentalStar.astro`](../src/components/difficulty/FundamentalStar.astro)). La leyenda explica qué significa.
 
 Ahora mismo solo **HTML**, **CSS**, **Git** y **JavaScript** son Fundamentales.
 
@@ -115,8 +115,8 @@ La validación comprueba:
 
 ## 6. Valorar una tecnología nueva
 
-1. Puntúa los seis criterios de **iniciación** pensando en alguien que empieza con los requisitos previos indicados.
-2. Puntúa los seis criterios de **dominio** pensando en usarla con solvencia en proyectos reales complejos.
+1. Puntúa los seis criterios de **iniciación** pensando en alguien que empieza con los requisitos previos indicados, con la [rúbrica](#21-qué-significa-cada-nota).
+2. Puntúa los seis criterios de **dominio** con la misma rúbrica y comparando con las tecnologías ya valoradas.
 3. Añade `isFundamental: true` solo si es esencial en el itinerario. Nunca por ser fácil.
 4. Añade la tecnología, con el score y el nivel que esperas, a la tabla `expected` de [`tests/data-difficulty.test.ts`](../tests/data-difficulty.test.ts).
 5. Ejecuta `npm test` y `npm run build`.
@@ -127,29 +127,30 @@ No hace falta tocar componentes ni traducciones: los niveles y sus textos ya exi
 
 Los criterios aparecen en orden: prerequisites, conceptualComplexity, syntaxApi, debuggingTools, architecturePractice y ecosystem.
 
-| Tecnología | Criterios de iniciación | Iniciación               | Criterios de dominio | Dominio           |
-| ---------- | ----------------------- | ------------------------ | -------------------- | ----------------- |
-| Java       | 2 3 3 3 3 3             | 2,85 Básico              | 3 5 4 4 5 4          | 4,30 Experto      |
-| Python     | 1 2 2 2 2 2             | 1,85 Principiante        | 2 4 3 3 4 3          | 3,30 Avanzado     |
-| PHP        | 2 2 3 2 2 3             | 2,25 Principiante        | 2 4 3 4 4 3          | 3,45 Avanzado     |
-| Astro      | 3 2 2 2 3 3             | 2,55 Principiante        | 3 4 3 3 4 4          | 3,60 Avanzado     |
-| React      | 3 3 3 3 4 4             | 3,40 Básico              | 3 5 4 4 5 5          | 4,45 Experto      |
-| HTML       | 1 1 1 2 2 1             | 1,40 **Fundamental**     | 1 3 2 3 3 3          | 2,60 Intermedio   |
-| Docker     | 3 3 2 3 3 3             | 2,90 Básico              | 3 4 3 4 4 4          | 3,75 Experto      |
-| Git        | 1 3 3 3 3 1             | 2,40 **Fundamental**     | 2 4 3 4 4 4          | 3,60 Avanzado     |
-| Node.js    | 3 3 2 3 4 4             | 3,30 Básico              | 3 5 4 4 5 5          | 4,45 Experto      |
-| MySQL      | 2 3 3 3 4 3             | 3,10 Básico              | 3 5 4 4 5 4          | 4,30 Experto      |
-| MongoDB    | 2 4 2 3 3 4             | 3,10 Básico              | 3 4 4 4 5 4          | 4,10 Experto      |
-| JavaScript | 2 3 2 2 3 3             | 2,60 **Fundamental**     | 2 5 3 3 4 5          | 3,80 Experto      |
-| CSS        | 2 3 2 3 2 2             | 2,35 **Fundamental**     | 2 4 3 4 4 4          | 3,60 Avanzado     |
-| Three.js   | 4 4 3 4 3 3             | 3,50 Intermedio          | 4 5 4 5 5 4          | 4,60 Experto      |
-| Laravel    | 4 4 3 4 4 5             | 4,05 Intermedio          | 4 5 4 4 5 5          | 4,60 Experto      |
+| Tecnología   | Criterios de iniciación | Iniciación        | Criterios de dominio | Dominio         |
+| ------------ | ----------------------- | ----------------- | -------------------- | --------------- |
+| Java         | 2 3 3 3 3 3             | 2,85 Básico       | 3 5 4 5 4 5          | 4,35 Experto    |
+| Python       | 1 2 2 2 2 2             | 1,85 Principiante | 2 4 3 3 4 4          | 3,45 Avanzado   |
+| PHP          | 2 2 3 2 2 3             | 2,25 Principiante | 2 3 3 3 4 3          | 3,10 Intermedio |
+| Astro        | 3 2 2 2 3 3             | 2,55 Principiante | 3 3 3 3 3 3          | 3,00 Intermedio |
+| React        | 3 3 3 3 3 3             | 3,00 Básico       | 3 4 3 4 4 5          | 3,90 Avanzado   |
+| ★ HTML       | 1 1 1 2 2 1             | 1,40 Principiante | 1 3 2 2 2 2          | 2,05 Básico     |
+| Docker       | 3 3 2 3 3 3             | 2,90 Básico       | 3 4 3 4 4 3          | 3,60 Avanzado   |
+| ★ Git        | 1 3 3 3 3 1             | 2,40 Principiante | 2 3 3 3 3 2          | 2,70 Intermedio |
+| Node.js      | 3 3 2 3 3 3             | 2,90 Básico       | 3 4 3 4 4 5          | 3,90 Avanzado   |
+| MySQL        | 2 3 3 3 3 3             | 2,85 Básico       | 3 5 3 5 5 3          | 4,20 Avanzado   |
+| MongoDB      | 2 4 2 3 3 3             | 2,95 Básico       | 3 5 3 5 5 3          | 4,20 Avanzado   |
+| ★ JavaScript | 2 3 2 2 3 3             | 2,60 Principiante | 2 4 4 3 4 5          | 3,70 Avanzado   |
+| ★ CSS        | 2 3 2 3 2 2             | 2,35 Principiante | 2 4 4 3 4 3          | 3,40 Intermedio |
+| Three.js     | 4 4 3 4 3 3             | 3,50 Intermedio   | 5 5 4 4 4 4          | 4,35 Experto    |
+| Laravel      | 4 4 3 4 3 3             | 3,50 Intermedio   | 4 4 4 4 4 4          | 4,00 Avanzado   |
 
-Los scores calculados coinciden con las estimaciones iniciales del análisis previo, sin discrepancias.
+La estrella (★) marca las tecnologías Fundamentales. Son valoraciones revisadas con la rúbrica del apartado 2.1.
 
 ## 8. Dónde se muestra
 
 - **Listado de tecnologías y filas de frameworks:** los dos niveles, cada uno junto al nombre de su dimensión ([`DifficultySummary.astro`](../src/components/difficulty/DifficultySummary.astro)).
+- **Estrella de Fundamental:** en la fila del listado y en el título de la ficha.
 - **Ficha de cada tecnología:** los dos niveles con su score sobre 5 ([`InfoBox.astro`](../src/components/languages/InfoBox.astro)).
 - **Leyendas** de la página de tecnologías y de la ayuda: qué significa cada nivel de cada dimensión ([`DifficultyLegend.astro`](../src/components/difficulty/DifficultyLegend.astro)).
 - **Badge** de un nivel ([`DifficultyBadge.astro`](../src/components/difficulty/DifficultyBadge.astro)): el nivel siempre aparece como texto y el color solo lo refuerza.

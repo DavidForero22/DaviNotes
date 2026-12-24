@@ -9,21 +9,21 @@ import { frameworks } from "../src/data/frameworks.ts";
  * The criteria in the data must reproduce these scores exactly.
  */
 const expected: Record<string, { initiation: [number, string]; mastery: [number, string]; fundamental?: true }> = {
-	java: { initiation: [2.85, "basic"], mastery: [4.3, "expert"] },
-	python: { initiation: [1.85, "beginner"], mastery: [3.3, "advanced"] },
-	php: { initiation: [2.25, "beginner"], mastery: [3.45, "advanced"] },
-	astro: { initiation: [2.55, "beginner"], mastery: [3.6, "advanced"] },
-	react: { initiation: [3.4, "basic"], mastery: [4.45, "expert"] },
-	html: { initiation: [1.4, "fundamental"], mastery: [2.6, "intermediate"], fundamental: true },
-	git: { initiation: [2.4, "fundamental"], mastery: [3.6, "advanced"], fundamental: true },
-	node: { initiation: [3.3, "basic"], mastery: [4.45, "expert"] },
-	mysql: { initiation: [3.1, "basic"], mastery: [4.3, "expert"] },
-	mongodb: { initiation: [3.1, "basic"], mastery: [4.1, "expert"] },
-	javascript: { initiation: [2.6, "fundamental"], mastery: [3.8, "expert"], fundamental: true },
-	docker: { initiation: [2.9, "basic"], mastery: [3.75, "expert"] },
-	css: { initiation: [2.35, "fundamental"], mastery: [3.6, "advanced"], fundamental: true },
-	threejs: { initiation: [3.5, "intermediate"], mastery: [4.6, "expert"] },
-	"php/laravel": { initiation: [4.05, "intermediate"], mastery: [4.6, "expert"] },
+	java: { initiation: [2.85, "basic"], mastery: [4.35, "expert"] },
+	python: { initiation: [1.85, "beginner"], mastery: [3.45, "advanced"] },
+	php: { initiation: [2.25, "beginner"], mastery: [3.1, "intermediate"] },
+	astro: { initiation: [2.55, "beginner"], mastery: [3, "intermediate"] },
+	react: { initiation: [3, "basic"], mastery: [3.9, "advanced"] },
+	html: { initiation: [1.4, "beginner"], mastery: [2.05, "basic"], fundamental: true },
+	git: { initiation: [2.4, "beginner"], mastery: [2.7, "intermediate"], fundamental: true },
+	node: { initiation: [2.9, "basic"], mastery: [3.9, "advanced"] },
+	mysql: { initiation: [2.85, "basic"], mastery: [4.2, "advanced"] },
+	mongodb: { initiation: [2.95, "basic"], mastery: [4.2, "advanced"] },
+	javascript: { initiation: [2.6, "beginner"], mastery: [3.7, "advanced"], fundamental: true },
+	docker: { initiation: [2.9, "basic"], mastery: [3.6, "advanced"] },
+	css: { initiation: [2.35, "beginner"], mastery: [3.4, "intermediate"], fundamental: true },
+	threejs: { initiation: [3.5, "intermediate"], mastery: [4.35, "expert"] },
+	"php/laravel": { initiation: [3.5, "intermediate"], mastery: [4, "advanced"] },
 };
 
 const technologies = [

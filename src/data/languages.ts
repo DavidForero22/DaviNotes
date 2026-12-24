@@ -87,7 +87,7 @@ export const languages: Category[] = [
                 icon: "/images/logos/language/java-logo.svg",
                 difficulty: {
                     initiation: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
-                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 4 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 5, architecturePractice: 4, ecosystem: 5 },
                 },
                 prerequisites: [prereq.none],
                 concepts: [
@@ -135,7 +135,7 @@ export const languages: Category[] = [
                 icon: "/images/logos/language/python-logo.svg",
                 difficulty: {
                     initiation: { prerequisites: 1, conceptualComplexity: 2, syntaxApi: 2, debuggingTools: 2, architecturePractice: 2, ecosystem: 2 },
-                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 3 },
+                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 4 },
                 },
                 prerequisites: [prereq.none],
                 concepts: [
@@ -183,7 +183,7 @@ export const languages: Category[] = [
                 icon: "/images/logos/language/php-logo.svg",
                 difficulty: {
                     initiation: { prerequisites: 2, conceptualComplexity: 2, syntaxApi: 3, debuggingTools: 2, architecturePractice: 2, ecosystem: 3 },
-                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 3 },
+                    mastery: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 3 },
                 },
                 prerequisites: [prereq.html],
                 concepts: [
@@ -239,7 +239,7 @@ export const languages: Category[] = [
                 icon: "/images/logos/language/astro-logo.svg",
                 difficulty: {
                     initiation: { prerequisites: 3, conceptualComplexity: 2, syntaxApi: 2, debuggingTools: 2, architecturePractice: 3, ecosystem: 3 },
-                    mastery: { prerequisites: 3, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 4 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
                 },
                 prerequisites: [prereq.html, prereq.css, prereq.basicJs, prereq.markdown],
                 concepts: [
@@ -284,7 +284,7 @@ export const languages: Category[] = [
                 icon: "/images/logos/language/javascript-logo.svg",
                 difficulty: {
                     initiation: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 2, architecturePractice: 3, ecosystem: 3 },
-                    mastery: { prerequisites: 2, conceptualComplexity: 5, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 5 },
+                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 4, debuggingTools: 3, architecturePractice: 4, ecosystem: 5 },
                     isFundamental: true,
                 },
                 prerequisites: [prereq.html],
@@ -329,8 +329,8 @@ export const languages: Category[] = [
                 slug: "react",
                 icon: "/images/logos/language/react-logo.svg",
                 difficulty: {
-                    initiation: { prerequisites: 3, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 4 },
-                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 5 },
+                    initiation: { prerequisites: 3, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 5 },
                 },
                 prerequisites: [prereq.html, prereq.css, prereq.js],
                 concepts: [
@@ -375,7 +375,7 @@ export const languages: Category[] = [
                 icon: "/images/logos/language/html-logo.svg",
                 difficulty: {
                     initiation: { prerequisites: 1, conceptualComplexity: 1, syntaxApi: 1, debuggingTools: 2, architecturePractice: 2, ecosystem: 1 },
-                    mastery: { prerequisites: 1, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
+                    mastery: { prerequisites: 1, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 2, architecturePractice: 2, ecosystem: 2 },
                     isFundamental: true,
                 },
                 prerequisites: [prereq.none],
@@ -421,7 +421,7 @@ export const languages: Category[] = [
                 icon: "/images/logos/language/css-logo.svg",
                 difficulty: {
                     initiation: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 3, architecturePractice: 2, ecosystem: 2 },
-                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 4 },
+                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 4, debuggingTools: 3, architecturePractice: 4, ecosystem: 3 },
                     isFundamental: true,
                 },
                 prerequisites: [prereq.html],
@@ -467,7 +467,7 @@ export const languages: Category[] = [
                 icon: "/images/logos/language/threejs-logo.svg",
                 difficulty: {
                     initiation: { prerequisites: 4, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 3, ecosystem: 3 },
-                    mastery: { prerequisites: 4, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 5, architecturePractice: 5, ecosystem: 4 },
+                    mastery: { prerequisites: 5, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 4, ecosystem: 4 },
                 },
                 prerequisites: [prereq.html, prereq.js, prereq.basicMath],
                 concepts: [
@@ -517,7 +517,7 @@ export const languages: Category[] = [
                 icon: "/images/logos/language/docker-logo.svg",
                 difficulty: {
                     initiation: { prerequisites: 3, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
-                    mastery: { prerequisites: 3, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 4 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 3 },
                 },
                 prerequisites: [prereq.terminal],
                 concepts: [
@@ -562,7 +562,7 @@ export const languages: Category[] = [
                 icon: "/images/logos/language/git-logo.svg",
                 difficulty: {
                     initiation: { prerequisites: 1, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 3, ecosystem: 1 },
-                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 4 },
+                    mastery: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 3, ecosystem: 2 },
                     isFundamental: true,
                 },
                 prerequisites: [prereq.none],
@@ -616,8 +616,8 @@ export const languages: Category[] = [
                 slug: "node",
                 icon: "/images/logos/language/nodejs-logo.svg",
                 difficulty: {
-                    initiation: { prerequisites: 3, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 3, architecturePractice: 4, ecosystem: 4 },
-                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 5 },
+                    initiation: { prerequisites: 3, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 5 },
                 },
                 prerequisites: [prereq.js],
                 concepts: [
@@ -675,8 +675,8 @@ export const languages: Category[] = [
                 slug: "mysql",
                 icon: "/images/logos/language/mysql-logo.svg",
                 difficulty: {
-                    initiation: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 3 },
-                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 4 },
+                    initiation: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 3, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 3, debuggingTools: 5, architecturePractice: 5, ecosystem: 3 },
                 },
                 prerequisites: [prereq.none],
                 concepts: [
@@ -729,8 +729,8 @@ export const languages: Category[] = [
                 slug: "mongodb",
                 icon: "/images/logos/language/mongodb-logo.svg",
                 difficulty: {
-                    initiation: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 2, debuggingTools: 3, architecturePractice: 3, ecosystem: 4 },
-                    mastery: { prerequisites: 3, conceptualComplexity: 4, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 4 },
+                    initiation: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 2, debuggingTools: 3, architecturePractice: 3, ecosystem: 3 },
+                    mastery: { prerequisites: 3, conceptualComplexity: 5, syntaxApi: 3, debuggingTools: 5, architecturePractice: 5, ecosystem: 3 },
                 },
                 prerequisites: [prereq.none],
                 concepts: [

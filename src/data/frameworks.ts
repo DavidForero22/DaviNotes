@@ -36,8 +36,8 @@ export const frameworks: Framework[] = [
             es: "El framework de PHP más popular, para crear aplicaciones web elegantes y completas con rapidez.",
         },
         difficulty: {
-            initiation: { prerequisites: 4, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 5 },
-            mastery: { prerequisites: 4, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 4, architecturePractice: 5, ecosystem: 5 },
+            initiation: { prerequisites: 4, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 3, ecosystem: 3 },
+            mastery: { prerequisites: 4, conceptualComplexity: 4, syntaxApi: 4, debuggingTools: 4, architecturePractice: 4, ecosystem: 4 },
         },
         icon: "/images/logos/framework/laravel-logo.svg",
         slug: "laravel",

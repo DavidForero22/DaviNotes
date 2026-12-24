@@ -1,6 +1,7 @@
 ---
 import DifficultySummary from "../difficulty/DifficultySummary.astro";
-import type { DifficultyRating } from "../../data/difficulty";
+import FundamentalStar from "../difficulty/FundamentalStar.astro";
+import { resolveDifficulty, type DifficultyRating } from "../../data/difficulty";
 import type { Lang } from "../../i18n/ui";
 
 /**
@@ -19,11 +20,15 @@ interface Props {
 }
 
 const { href, title, description, icon, difficulty, lang, index = 0 } = Astro.props;
+const { isFundamental } = resolveDifficulty(difficulty, title);
 ---
 
 <li style={`--i: ${index}`}>
 	<a href={href} class="lang-row">
-		<img src={icon} alt="" class="lang-icon" />
+		<span class="logo">
+			{isFundamental && <span class="star"><FundamentalStar lang={lang} size="0.8rem" /></span>}
+			<img src={icon} alt="" class="lang-icon" />
+		</span>
 		<div class="text">
 			<h3>{title}</h3>
 			<p>{description}</p>
@@ -77,6 +82,20 @@ const { href, title, description, icon, difficulty, lang, index = 0 } = Astro.pr
 		background: rgba(167, 139, 250, 0.08);
 	}
 
+	.logo {
+		position: relative;
+		display: flex;
+	}
+
+	/* In the free space before the logo, so the logos of every row stay aligned */
+	.star {
+		position: absolute;
+		top: 50%;
+		right: calc(100% + 0.3rem);
+		display: flex;
+		transform: translateY(-50%);
+	}
+
 	.lang-icon {
 		width: 32px;
 		height: 32px;
@@ -102,10 +121,10 @@ const { href, title, description, icon, difficulty, lang, index = 0 } = Astro.pr
 	@media (max-width: 600px) {
 		.lang-row {
 			grid-template-columns: 32px minmax(0, 1fr) 20px;
-			padding-left: 1rem;
+			padding-left: 1.5rem;
 		}
 
-		.lang-icon {
+		.logo {
 			grid-row: 1 / span 2;
 		}
 
