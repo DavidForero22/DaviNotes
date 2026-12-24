@@ -70,7 +70,7 @@ Closing content at the bottom of the page or of a section: author, copyright inf
 
 Example of a full layout:
 
-```html
+```html live
 
     <body>
         <header>
@@ -108,7 +108,7 @@ When organizing content inside `<main>`, choose the tag that best describes how 
 
 **Example:**
 
-```html
+```html live
 
     <article>
         <h2>The History of HTML</h2>

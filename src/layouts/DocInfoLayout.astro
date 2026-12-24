@@ -19,6 +19,7 @@ import { getBreadcrumbs } from "../utils/breadcrumbs";
 import type { Course } from "../utils/course";
 import HelpModal from "../components/ui/HelpModal.astro";
 import SiteSearch from "../components/ui/SiteSearch.astro";
+import LiveExamples from "../components/lessons/LiveExamples.astro";
 
 interface Props {
   title: string;
@@ -189,6 +190,7 @@ if (type === "article") {
 
     {parent && <BackButton lang={lang} href={parent.href} name={parentName ?? parent.label} beside={Boolean(course)} />}
     <ScrollToTop lang={lang} />
+    {type === "article" && <LiveExamples lang={lang} />}
 
     <script>
       /**

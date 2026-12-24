@@ -122,6 +122,31 @@ Always state the language (`php`, `js`, `jsx`, `java`, `python`, `html`, `sql`, 
 - Show the result in a comment: `// Output: 15.5`, `# Output: 15.5` (`Muestra:` or `Resultado:` in Spanish).
 - Use English names for variables and functions (`$age`, `addTax`) and translate the comments and the texts the user sees.
 
+## Live examples
+
+A word after the language of a block lets the reader see the example working under the code:
+
+| Block | What is shown | When it loads |
+| :--- | :--- | :--- |
+| `html live` | The result of the HTML, with its CSS (`<style>`) and JavaScript (`<script>`) | By itself, when the reader gets close |
+| `js live` | What `console.log` writes | By itself, when the reader gets close |
+| `js three` | A Three.js 3D scene | When "Run" is pressed |
+
+````markdown
+```js live
+
+    console.log(2 + 2); // Output: 4
+
+
+```
+````
+
+- The code must work **as a whole**: it is exactly what runs.
+- In 3D examples, import `three` as in a project and add the canvas to `document.body` using `window.innerWidth` and `window.innerHeight`.
+- If a 3D example imports a new addon (`three/addons/...`), first add it to the list in [`[...file].ts`](../src/pages/vendor/three/[...file].ts).
+- Do not mark as live a block with `❌` and `✅` cases, or one that loads files from another domain.
+- Links and forms do not leave the box: it shows where they would go and what they would send.
+
 ## Correct and wrong examples
 
 They show a mistake beginners really make, next to its fix. They have two parts:

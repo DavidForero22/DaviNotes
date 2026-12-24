@@ -122,6 +122,31 @@ Indica siempre el lenguaje (`php`, `js`, `jsx`, `java`, `python`, `html`, `sql`,
 - Muestra el resultado en un comentario: `// Muestra: 15.5`, `# Resultado: 15.5` (`Output:` en inglés).
 - Usa nombres en inglés para variables y funciones (`$age`, `addTax`) y traduce los comentarios y los textos que ve el usuario.
 
+## Ejemplos en vivo
+
+Una palabra después del lenguaje del bloque hace que el ejemplo se pueda ver funcionando debajo del código:
+
+| Bloque | Qué se ve | Cuándo se carga |
+| :--- | :--- | :--- |
+| `html live` | El resultado del HTML, con su CSS (`<style>`) y su JavaScript (`<script>`) | Solo, al acercarse a él |
+| `js live` | Lo que escribe `console.log` | Solo, al acercarse a él |
+| `js three` | Una escena 3D de Three.js | Al pulsar «Ejecutar» |
+
+````markdown
+```js live
+
+    console.log(2 + 2); // Muestra: 4
+
+
+```
+````
+
+- El código tiene que funcionar **completo**: es exactamente lo que se ejecuta.
+- En los ejemplos 3D, importa `three` como en un proyecto y añade el lienzo a `document.body` usando `window.innerWidth` y `window.innerHeight`.
+- Si un ejemplo 3D importa un complemento nuevo (`three/addons/...`), añádelo antes a la lista de [`[...file].ts`](../src/pages/vendor/three/[...file].ts).
+- No marques como vivo un bloque con casos `❌` y `✅`, ni uno que cargue archivos de otro dominio.
+- Los enlaces y los formularios no salen del recuadro: se muestra adónde irían y qué enviarían.
+
 ## Ejemplos correctos e incorrectos
 
 Sirven para enseñar un fallo que se comete de verdad al empezar, junto a su arreglo. Van en dos partes:

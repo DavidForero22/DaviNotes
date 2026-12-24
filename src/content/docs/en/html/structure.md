@@ -16,7 +16,7 @@ HTML is written using **tags**. A tag is a keyword enclosed in angle brackets, l
 
 An **element** is the whole block: the opening tag, the content inside, and the closing tag.
 
-```html
+```html live
 
     <!-- Opening tag: <p> | Content: This is a paragraph. | Closing tag: </p> -->
     <p>This is a paragraph.</p>
@@ -85,6 +85,19 @@ Attributes provide **extra information** about an element, such as the address a
 | href      | The address a link points to. | `<a href="page.html">` |
 | alt       | Alternative text that describes an image. It is read aloud by screen readers and shown if the image fails to load. | `<img src="dog.jpg" alt="A brown dog">` |
 
+The `class` and `style` attributes are easier to understand by seeing their effect:
+
+```html live
+
+    <style>
+        .highlight { color: #c4b5fd; border-bottom: 2px solid #7c3aed; }
+    </style>
+    <p class="highlight">This paragraph uses the highlight class.</p>
+    <p style="font-size: 1.4rem; font-weight: bold;">This one uses the style attribute.</p>
+
+
+```
+
 **Common mistake:** leaving out the `alt` attribute on images. People who use screen readers will not know what the image shows.
 
 ```html
@@ -106,7 +119,7 @@ HTML elements can be placed inside other elements. This is called **nesting**, a
 
 **Rule of Thumb:** the last tag you open must be the first one you close, like boxes placed inside other boxes.
 
-```html
+```html live
 
     <div class="card">
         <h2>Card Title</h2>

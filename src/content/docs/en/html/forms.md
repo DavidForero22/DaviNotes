@@ -105,7 +105,7 @@ Besides `<input>`, there are other tags for specific kinds of data:
 
 - `<button>`: A clickable button (it can submit the form or run JavaScript code).
 
-```html
+```html live
 
     <form>
         <input type="text" name="username" placeholder="Enter Username">
@@ -167,7 +167,7 @@ The `<button>` element can have different `type` values that define what it does
 
 **Example:**
 
-```html
+```html live
 
     <form id="myForm">
         <input type="text" name="username" placeholder="Username">
@@ -238,7 +238,7 @@ HTML includes validation attributes that let the browser catch mistakes before t
 
 - `pattern`: A custom rule written as a *regular expression* (a short code that describes a text format, such as "exactly 5 digits": `[0-9]{5}`).
 
-```html
+```html live
 
     <form action="/signup" method="POST">
         <label for="age">Age (18+):</label>

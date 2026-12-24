@@ -19,6 +19,7 @@ const expected: Record<string, { initiation: [number, string]; mastery: [number,
 	node: { initiation: [3.3, "basic"], mastery: [4.45, "expert"] },
 	mysql: { initiation: [3.1, "basic"], mastery: [4.3, "expert"] },
 	mongodb: { initiation: [3.1, "basic"], mastery: [4.1, "expert"] },
+	threejs: { initiation: [3.5, "intermediate"], mastery: [4.6, "expert"] },
 	"php/laravel": { initiation: [4.05, "intermediate"], mastery: [4.6, "expert"] },
 };
 

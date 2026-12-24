@@ -54,6 +54,7 @@ const prereq = {
     css: { en: "CSS", es: "CSS" },
     js: { en: "JavaScript", es: "JavaScript" },
     basicJs: { en: "Basic JavaScript", es: "JavaScript básico" },
+    basicMath: { en: "Basic geometry", es: "Geometría básica" },
     markdown: { en: "Markdown", es: "Markdown" },
 } satisfies Record<string, Localized>;
 
@@ -357,7 +358,52 @@ export const languages: Category[] = [
                         slug: "forms",
                     },
                 ],
-            }
+            },
+            {
+                title: "Three.js",
+                desc: {
+                    en: "3D scenes, models and animations that run in the browser",
+                    es: "Escenas, modelos y animaciones 3D que funcionan en el navegador",
+                },
+                intro: {
+                    en: "JavaScript library to draw 3D graphics in the browser with WebGL and WebGPU.",
+                    es: "Librería de JavaScript para dibujar gráficos 3D en el navegador con WebGL y WebGPU.",
+                },
+                theme: { color: "#049ef4" },
+                slug: "threejs",
+                icon: "/images/logos/language/threejs-logo.svg",
+                difficulty: {
+                    initiation: { prerequisites: 4, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 3, ecosystem: 3 },
+                    mastery: { prerequisites: 4, conceptualComplexity: 5, syntaxApi: 4, debuggingTools: 5, architecturePractice: 5, ecosystem: 4 },
+                },
+                prerequisites: [prereq.html, prereq.js, prereq.basicMath],
+                concepts: [
+                    {
+                        title: { en: "Fundamentals", es: "Fundamentos" },
+                        desc: {
+                            en: "Scene, camera, renderer, animation loop, meshes and object hierarchy.",
+                            es: "Escena, cámara, renderer, bucle de animación, mallas y jerarquía de objetos.",
+                        },
+                        slug: "fundamentals",
+                    },
+                    {
+                        title: { en: "Lights, Models & Interaction", es: "Luces, modelos e interacción" },
+                        desc: {
+                            en: "Lights, shadows, textures, glTF models, camera controls and clicks on objects.",
+                            es: "Luces, sombras, texturas, modelos glTF, controles de cámara y clics en objetos.",
+                        },
+                        slug: "lights-models-interaction",
+                    },
+                    {
+                        title: { en: "Performance & Shaders", es: "Rendimiento y shaders" },
+                        desc: {
+                            en: "Draw calls, instancing, memory, post-processing, shaders and WebGPU.",
+                            es: "Llamadas de dibujo, instancias, memoria, postprocesado, shaders y WebGPU.",
+                        },
+                        slug: "performance-shaders",
+                    },
+                ],
+            },
         ],
     },
     {

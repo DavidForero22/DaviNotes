@@ -31,6 +31,7 @@ const credits = [
 	{ name: "PHP", author: "Colin Viebrock", source: "https://www.php.net/download-logos", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
 	{ name: "Git", author: "Jason Long", source: "https://git-scm.com/community/logos", ...by30 },
 	{ name: "HTML5", author: "W3C", source: "https://www.w3.org/html/logo/", ...by30 },
+	{ name: "Three.js", author: "Mr.doob", source: "https://commons.wikimedia.org/wiki/File:Three.js_Icon.svg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", modified: true },
 ];
 ---
 
@@ -61,6 +62,7 @@ const credits = [
 						<a class="doc-link" href={credit.source} target="_blank" rel="noopener noreferrer">{t("about.creditsBy", { name: credit.name, author: credit.author })}</a>
 						{" · "}
 						<a class="doc-link" href={credit.licenseUrl} target="_blank" rel="license noopener noreferrer">{credit.license}</a>
+						{credit.modified && ` · ${t("about.creditsModified")}`}
 					</li>
 				))}
 			</ul>

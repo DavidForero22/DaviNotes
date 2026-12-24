@@ -105,7 +105,7 @@ Además de `<input>`, hay otras etiquetas para tipos de datos concretos:
 
 - `<button>`: Un botón en el que se puede hacer clic (puede enviar el formulario o ejecutar código JavaScript).
 
-```html
+```html live
 
     <form>
         <input type="text" name="username" placeholder="Nombre de usuario">
@@ -167,7 +167,7 @@ El elemento `<button>` puede tener distintos valores de `type` que definen lo qu
 
 **Ejemplo:**
 
-```html
+```html live
 
     <form id="myForm">
         <input type="text" name="username" placeholder="Usuario">
@@ -238,7 +238,7 @@ HTML incluye atributos de validación que permiten al navegador detectar errores
 
 - `pattern`: Una regla personalizada escrita como *expresión regular* (un código corto que describe un formato de texto, como «exactamente 5 dígitos»: `[0-9]{5}`).
 
-```html
+```html live
 
     <form action="/signup" method="POST">
         <label for="age">Edad (18+):</label>

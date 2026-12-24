@@ -1,0 +1,301 @@
+---
+import type { Lang } from "../../i18n/ui";
+import { useTranslations } from "../../i18n/utils";
+
+/**
+ * Runs the live examples of a guide (see utils/live-examples.mjs). HTML and JavaScript results are
+ * shown straight away; 3D scenes wait for the "Run" button, and only one runs at a time.
+ */
+interface Props {
+	lang: Lang;
+}
+
+const t = useTranslations(Astro.props.lang);
+---
+
+<div
+	id="live-labels"
+	hidden
+	data-result={t("live.result")}
+	data-run={t("live.run")}
+	data-stop={t("live.stop")}
+	data-idle={t("live.idle")}
+	data-frame={t("live.frame")}
+	data-sent={t("live.sent")}
+	data-link={t("live.link")}
+>
+</div>
+
+<script>
+	type Labels = Record<"result" | "run" | "stop" | "idle" | "frame" | "sent" | "link", string>;
+
+	const escapeScript = (code: string) => code.replace(/<\/script/gi, "<\\/script");
+	/** Written in two parts so the HTML parser does not close this very script. */
+	const script = (code: string, attributes = "") => `<script${attributes}>${code}</scr` + `ipt>`;
+
+	const BASE_STYLE = `
+		:root { color-scheme: dark; }
+		body { margin: 0; padding: 1rem; display: flow-root; background: #13151a; color: #e4e4e7;
+			font: 15px/1.5 system-ui, sans-serif; }
+		a { color: #c4b5fd; }
+		.live-output { margin: 0; font: 14px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+		.live-message { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem; border-left: 3px solid #a78bfa;
+			background: rgba(167, 139, 250, 0.14); overflow-wrap: anywhere; }
+	`;
+
+	/**
+	 * Runs inside HTML and JavaScript previews: reports their height to the guide, writes the console
+	 * on screen, and keeps links and forms from leaving the preview.
+	 */
+	const previewRuntime = (labels: Labels) => `
+		const labels = ${JSON.stringify({ sent: labels.sent, link: labels.link })};
+		const report = () => document.body && parent.postMessage({ liveHeight: document.body.offsetHeight }, "*");
+		addEventListener("DOMContentLoaded", () => new ResizeObserver(report).observe(document.body));
+		addEventListener("load", report);
+
+		const format = (value) => typeof value === "object" ? JSON.stringify(value) : String(value);
+		const write = (values) => {
+			const output = document.getElementById("live-output");
+			if (output) output.textContent += values.map(format).join(" ") + "\\n";
+		};
+		for (const name of ["log", "info", "warn", "error"]) console[name] = (...values) => write(values);
+		addEventListener("error", (event) => write([event.message]));
+
+		const say = (text) => {
+			let box = document.getElementById("live-message");
+			if (!box) {
+				box = Object.assign(document.createElement("p"), { id: "live-message", className: "live-message" });
+				box.setAttribute("role", "status");
+				document.body.append(box);
+			}
+			box.textContent = text;
+		};
+
+		addEventListener("click", (event) => {
+			const link = event.target.closest?.("a[href]");
+			if (!link) return;
+			event.preventDefault();
+			const href = link.getAttribute("href");
+			if (href.startsWith("#")) document.getElementById(href.slice(1))?.scrollIntoView();
+			else say(labels.link + " " + href);
+		});
+
+		addEventListener("submit", (event) => {
+			if (event.defaultPrevented) return;
+			event.preventDefault();
+			const form = event.target;
+			const data = new URLSearchParams(new FormData(form, event.submitter)).toString();
+			const method = (form.getAttribute("method") || "GET").toUpperCase();
+			say(labels.sent + " " + method + " " + (form.getAttribute("action") || "") + " → " + data);
+		});
+	`;
+
+	/** Three.js scenes fill the frame, and their errors (no WebGL, a typo…) are shown on screen. */
+	const SCENE_STYLE = `
+		html, body { margin: 0; height: 100%; overflow: hidden; background: #13151a; }
+		canvas { display: block; }
+		.live-error { position: fixed; inset: auto 0 0 0; margin: 0; padding: 0.75rem; background: #3b1217;
+			color: #ff9492; font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+	`;
+
+	const SCENE_RUNTIME = `
+		const fail = (message) => {
+			const box = Object.assign(document.createElement("p"), { className: "live-error", textContent: message });
+			document.body.append(box);
+		};
+		addEventListener("error", (event) => fail(event.message));
+		addEventListener("unhandledrejection", (event) => fail(String(event.reason)));
+	`;
+
+	const IMPORT_MAP = JSON.stringify({
+		imports: { three: "/vendor/three/three.module.js", "three/addons/": "/vendor/three/addons/" },
+	});
+
+	function previewDocument(mode: string, code: string, labels: Labels): string {
+		const head = `<meta charset="utf-8"><style>${BASE_STYLE}</style>${script(previewRuntime(labels))}`;
+		const body =
+			mode === "js"
+				? `<pre class="live-output" id="live-output"></pre>${script(escapeScript(code))}`
+				: code;
+		return `<!doctype html><html><head>${head}</head><body>${body}</body></html>`;
+	}
+
+	function sceneDocument(code: string): string {
+		const head =
+			`<meta charset="utf-8"><style>${SCENE_STYLE}</style>` +
+			script(SCENE_RUNTIME) +
+			script(IMPORT_MAP, ' type="importmap"');
+		return `<!doctype html><html><head>${head}</head><body>${script(escapeScript(code), ' type="module"')}</body></html>`;
+	}
+
+	function createFrame(title: string, sandbox: string, source: string): HTMLIFrameElement {
+		const frame = document.createElement("iframe");
+		frame.className = "live-frame";
+		frame.title = title;
+		frame.setAttribute("sandbox", sandbox);
+		frame.srcdoc = source;
+		return frame;
+	}
+
+	/** Stops the 3D scene that is running, so the page never keeps more than one WebGL context. */
+	let stopRunning: (() => void) | undefined;
+
+	function addScene(panel: HTMLElement, code: string, title: string, labels: Labels) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.className = "live-button";
+		const stage = document.createElement("div");
+		stage.className = "live-stage";
+
+		const idle = () => {
+			const hint = document.createElement("p");
+			hint.className = "live-idle";
+			hint.textContent = labels.idle;
+			stage.replaceChildren(hint);
+			button.textContent = `▶ ${labels.run}`;
+			button.setAttribute("aria-pressed", "false");
+		};
+
+		button.addEventListener("click", () => {
+			const wasRunning = button.getAttribute("aria-pressed") === "true";
+			stopRunning?.();
+			stopRunning = undefined;
+			if (wasRunning) return;
+
+			// the scene loads Three.js from this site, which needs the frame to keep the site's origin
+			stage.replaceChildren(createFrame(title, "allow-scripts allow-same-origin", sceneDocument(code)));
+			button.textContent = `■ ${labels.stop}`;
+			button.setAttribute("aria-pressed", "true");
+			stopRunning = idle;
+		});
+
+		idle();
+		panel.querySelector(".live-header")!.append(button);
+		panel.append(stage);
+	}
+
+	function setup() {
+		const labels = document.getElementById("live-labels")?.dataset as Labels | undefined;
+		if (!labels) return;
+		stopRunning = undefined;
+
+		document.querySelectorAll<HTMLElement>(".live:not([data-ready])").forEach((block, index) => {
+			const code = block.querySelector("pre")?.textContent;
+			const mode = block.dataset.live;
+			if (!code || !mode) return;
+			block.dataset.ready = "";
+
+			const title = `${labels.frame} ${index + 1}`;
+			const panel = document.createElement("div");
+			panel.className = "live-panel";
+			const header = document.createElement("div");
+			header.className = "live-header";
+			const label = document.createElement("span");
+			label.textContent = labels.result;
+			header.append(label);
+			panel.append(header);
+
+			if (mode === "three") {
+				addScene(panel, code, title, labels);
+			} else {
+				const frame = createFrame(title, "allow-scripts allow-forms allow-modals", previewDocument(mode, code, labels));
+				frame.loading = "lazy";
+				panel.append(frame);
+			}
+			block.append(panel);
+		});
+	}
+
+	// Previews report their height; each message is matched with the frame that sent it
+	window.addEventListener("message", (event) => {
+		const height = event.data?.liveHeight;
+		if (typeof height !== "number") return;
+		const frame = [...document.querySelectorAll<HTMLIFrameElement>(".live-frame")].find(
+			(candidate) => candidate.contentWindow === event.source,
+		);
+		if (frame) frame.style.height = `${Math.min(height, 640)}px`;
+	});
+
+	document.addEventListener("astro:page-load", setup);
+</script>
+
+<style is:global>
+	.live {
+		margin: 1rem 0 1.5rem;
+	}
+
+	.live > pre {
+		margin-bottom: 0;
+	}
+
+	.live[data-ready] > pre {
+		border-radius: 8px 8px 0 0;
+	}
+
+	.live-panel {
+		overflow: hidden;
+		border: 1px solid rgba(167, 139, 250, 0.45);
+		border-radius: 0 0 8px 8px;
+		background: #13151a;
+	}
+
+	.live-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		min-height: 2.5rem;
+		padding: 0.25rem 0.5rem 0.25rem 1rem;
+		background: rgba(136, 58, 234, 0.18);
+		font-size: 0.85rem;
+		font-weight: 700;
+	}
+
+	.live-button {
+		padding: 0.35rem 0.9rem;
+		border: 1px solid #a78bfa;
+		border-radius: 8px;
+		background: #7c3aed;
+		color: white;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.live-button:hover {
+		background: #6d28d9;
+	}
+
+	.live-frame {
+		display: block;
+		width: 100%;
+		height: 6rem;
+		border: 0;
+		color-scheme: dark;
+	}
+
+	/* The stage keeps its size before, while and after running: the page never jumps */
+	.live-stage {
+		display: grid;
+		aspect-ratio: 16 / 9;
+		max-height: 70vh;
+		width: 100%;
+	}
+
+	.live-stage > .live-frame {
+		height: 100%;
+	}
+
+	.live-stage > .live-idle {
+		place-self: center;
+		margin: 0;
+		padding: 1rem;
+		color: #a1a1aa;
+		text-align: center;
+	}
+
+	@media (max-width: 600px) {
+		.live-stage {
+			aspect-ratio: 1;
+		}
+	}
+</style>

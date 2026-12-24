@@ -70,7 +70,7 @@ Contenido de cierre al final de la página o de una sección: autoría, informac
 
 Ejemplo de una estructura completa:
 
-```html
+```html live
 
     <body>
         <header>
@@ -108,7 +108,7 @@ Al organizar el contenido dentro de `<main>`, elige la etiqueta que mejor descri
 
 **Ejemplo:**
 
-```html
+```html live
 
     <article>
         <h2>La historia de HTML</h2>

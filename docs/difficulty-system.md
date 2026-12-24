@@ -139,6 +139,7 @@ The criteria appear in this order: prerequisites, conceptualComplexity, syntaxAp
 | Node.js    | 3 3 2 3 4 4              | 3.30 Basic           | 3 5 4 4 5 5      | 4.45 Expert       |
 | MySQL      | 2 3 3 3 4 3              | 3.10 Basic           | 3 5 4 4 5 4      | 4.30 Expert       |
 | MongoDB    | 2 4 2 3 3 4              | 3.10 Basic           | 3 4 4 4 5 4      | 4.10 Expert       |
+| Three.js   | 4 4 3 4 3 3              | 3.50 Intermediate    | 4 5 4 5 5 4      | 4.60 Expert       |
 | Laravel    | 4 4 3 4 4 5              | 4.05 Intermediate    | 4 5 4 4 5 5      | 4.60 Expert       |
 
 The computed scores match the initial estimates of the previous analysis, with no discrepancies.

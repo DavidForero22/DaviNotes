@@ -16,7 +16,7 @@ HTML se escribe con **etiquetas**. Una etiqueta es una palabra clave entre los s
 
 Un **elemento** es el bloque completo: la etiqueta de apertura, el contenido y la etiqueta de cierre.
 
-```html
+```html live
 
     <!-- Apertura: <p> | Contenido: Esto es un párrafo. | Cierre: </p> -->
     <p>Esto es un párrafo.</p>
@@ -85,6 +85,19 @@ Los atributos aportan **información extra** sobre un elemento, como la direcci�
 | href      | La dirección a la que apunta un enlace. | `<a href="pagina.html">` |
 | alt       | Texto alternativo que describe una imagen. Lo leen en voz alta los lectores de pantalla y se muestra si la imagen no carga. | `<img src="perro.jpg" alt="Un perro marrón">` |
 
+El atributo `class` y el atributo `style` se entienden mejor viendo su efecto:
+
+```html live
+
+    <style>
+        .highlight { color: #c4b5fd; border-bottom: 2px solid #7c3aed; }
+    </style>
+    <p class="highlight">Este párrafo usa la clase highlight.</p>
+    <p style="font-size: 1.4rem; font-weight: bold;">Este usa el atributo style.</p>
+
+
+```
+
 **Error habitual:** no poner el atributo `alt` en las imágenes. Las personas que usan lectores de pantalla no sabrán qué muestra la imagen.
 
 ```html
@@ -106,7 +119,7 @@ Los elementos HTML pueden colocarse dentro de otros elementos. Esto se llama **a
 
 **Regla práctica:** la última etiqueta que abres debe ser la primera que cierras, como cajas metidas dentro de otras cajas.
 
-```html
+```html live
 
     <div class="card">
         <h2>Título de la tarjeta</h2>
