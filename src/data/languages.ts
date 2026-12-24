@@ -638,6 +638,15 @@ export const languages: Category[] = [
                         },
                         slug: "advanced-control",
                     },
+                    {
+                        title: { en: "Teamwork on GitHub", es: "GitHub en equipo" },
+                        desc: {
+                            en: "Pull requests, reviews, forks, issues and protecting the main branch.",
+                            es: "Pull requests, revisiones, forks, issues y protección de la rama principal.",
+                        },
+                        slug: "github-teamwork",
+                        advanced: true,
+                    },
                 ],
             },
             {

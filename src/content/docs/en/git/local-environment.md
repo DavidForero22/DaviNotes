@@ -97,3 +97,50 @@ This is the loop you will repeat constantly: check what changed, choose what to 
 **GUI:** the file panel lists modified files with a checkbox (or drag action) to stage them, a text box below for the commit message and a **"Commit"** button, and a history/tree view equivalent to `git log`.
 
 **Common mistake:** running `git commit` without staging anything first (`git commit -m "..."` alone will error or commit nothing new if there are no staged changes), and writing vague commit messages like `"fix"` or `"update"` that give future-you no useful information.
+
+---
+
+## 5. Ignoring files with .gitignore
+
+Not everything in the folder belongs in the history: downloaded dependencies, files the program itself generates and, above all, passwords. The **.gitignore** file, at the root of the project, lists what Git must leave out:
+
+```bash
+
+    # Dependencies and generated files
+    node_modules/
+    dist/
+
+    # Secrets and local data
+    .env
+    .env.*
+    !.env.example
+
+    # Logs and system files
+    *.log
+    .DS_Store
+
+
+```
+
+| Pattern | What it ignores |
+| :--- | :--- |
+| `dist/` | Folders called `dist` and everything inside |
+| `*.log` | Every file ending in `.log` |
+| `/notes.txt` | Only that file at the root |
+| `!.env.example` | An exception: this one is kept |
+
+The `.gitignore` file is committed with the project, so the whole team ignores the same things.
+
+`.gitignore` does not affect files Git **already tracks**. To stop tracking one without deleting it from your disk:
+
+```bash
+
+    git rm --cached .env
+    git commit -m "Stop tracking the .env file"
+
+
+```
+
+**GUI:** many clients let you right-click a new file and choose **"Ignore"**, which adds it to `.gitignore`.
+
+**Common mistake:** pushing a password or a key and deleting it in the next commit. It is still in the history: consider it stolen, revoke it and create another one.

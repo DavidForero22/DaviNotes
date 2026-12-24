@@ -97,3 +97,50 @@ Este es el bucle que repetirás constantemente: comprobar qué ha cambiado, eleg
 **GUI:** el panel de archivos lista los archivos modificados con una casilla (o acción de arrastrar) para prepararlos, un cuadro de texto debajo para el mensaje del commit y un botón **"Commit"**, además de una vista de árbol/historial equivalente a `git log`.
 
 **Error habitual:** ejecutar `git commit` sin haber preparado nada antes (`git commit -m "..."` solo dará error o no confirmará nada nuevo si no hay cambios en el Staging Area), y escribir mensajes de commit vagos como `"fix"` o `"update"` que no dan ninguna información útil en el futuro.
+
+---
+
+## 5. Ignorar archivos con .gitignore
+
+No todo lo que hay en la carpeta debe ir al historial: las dependencias descargadas, los archivos que genera el propio programa y, sobre todo, las contraseñas. El archivo **.gitignore**, en la raíz del proyecto, lista lo que Git debe dejar fuera:
+
+```bash
+
+    # Dependencias y archivos generados
+    node_modules/
+    dist/
+
+    # Secretos y datos locales
+    .env
+    .env.*
+    !.env.example
+
+    # Registros y archivos del sistema
+    *.log
+    .DS_Store
+
+
+```
+
+| Patrón | Qué ignora |
+| :--- | :--- |
+| `dist/` | Las carpetas llamadas `dist` y todo su contenido |
+| `*.log` | Todos los archivos que terminan en `.log` |
+| `/notas.txt` | Solo ese archivo de la raíz |
+| `!.env.example` | Es una excepción: este sí se guarda |
+
+El `.gitignore` se sube con el proyecto, para que todo el equipo ignore lo mismo.
+
+`.gitignore` no afecta a los archivos que Git **ya sigue**. Para dejar de seguir uno sin borrarlo de tu disco:
+
+```bash
+
+    git rm --cached .env
+    git commit -m "Dejar de seguir el archivo .env"
+
+
+```
+
+**GUI:** muchos clientes permiten hacer clic derecho sobre un archivo nuevo y elegir **"Ignore"**, que lo añade a `.gitignore`.
+
+**Error habitual:** subir una contraseña o una clave y borrarla en el commit siguiente. Sigue estando en el historial: dala por robada, anúlala y crea otra.
