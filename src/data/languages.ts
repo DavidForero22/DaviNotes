@@ -342,6 +342,15 @@ export const languages: Category[] = [
                         slug: "browser-tools",
                         advanced: true,
                     },
+                    {
+                        title: { en: "Code Quality", es: "Código de calidad" },
+                        desc: {
+                            en: "Handling errors, debugging, testing, npm and automatic code review.",
+                            es: "Gestionar errores, depurar, probar, npm y revisión automática del código.",
+                        },
+                        slug: "code-quality",
+                        advanced: true,
+                    },
                 ],
             },
             {
