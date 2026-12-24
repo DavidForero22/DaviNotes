@@ -619,6 +619,15 @@ export const languages: Category[] = [
                         },
                         slug: "compose",
                     },
+                    {
+                        title: { en: "Containers in Production", es: "Contenedores en producción" },
+                        desc: {
+                            en: "Restarts, healthchecks, resource limits, logs, security and secrets.",
+                            es: "Reinicios, comprobaciones de salud, límites, registros, seguridad y secretos.",
+                        },
+                        slug: "production",
+                        advanced: true,
+                    },
                 ],
             },
             {
