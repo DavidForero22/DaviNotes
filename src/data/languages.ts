@@ -406,6 +406,52 @@ export const languages: Category[] = [
                 ],
             },
             {
+                title: "CSS",
+                desc: {
+                    en: "The style language of the web: colors, layouts, responsive design and animations",
+                    es: "El lenguaje de estilos de la web: colores, maquetación, diseño adaptable y animaciones",
+                },
+                intro: {
+                    en: "The language that gives web pages their look.",
+                    es: "El lenguaje que da aspecto a las páginas web.",
+                },
+                theme: { color: "#b07ce8" },
+                slug: "css",
+                icon: "/images/logos/language/css-logo.svg",
+                difficulty: {
+                    initiation: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 3, architecturePractice: 2, ecosystem: 2 },
+                    mastery: { prerequisites: 2, conceptualComplexity: 4, syntaxApi: 3, debuggingTools: 4, architecturePractice: 4, ecosystem: 4 },
+                    isFundamental: true,
+                },
+                prerequisites: [prereq.html],
+                concepts: [
+                    {
+                        title: { en: "Fundamentals", es: "Fundamentos" },
+                        desc: {
+                            en: "Selectors, cascade, specificity, colors, units and text.",
+                            es: "Selectores, cascada, especificidad, colores, unidades y texto.",
+                        },
+                        slug: "fundamentals",
+                    },
+                    {
+                        title: { en: "Box Model & Layout", es: "Modelo de caja y maquetación" },
+                        desc: {
+                            en: "Box model, Flexbox, Grid, positioning and overflow.",
+                            es: "Modelo de caja, Flexbox, Grid, posicionamiento y desbordamiento.",
+                        },
+                        slug: "layout",
+                    },
+                    {
+                        title: { en: "Responsive Design & Animations", es: "Diseño adaptable y animaciones" },
+                        desc: {
+                            en: "Media and container queries, variables, transitions and accessibility.",
+                            es: "Media y container queries, variables, transiciones y accesibilidad.",
+                        },
+                        slug: "responsive-animations",
+                    },
+                ],
+            },
+            {
                 title: "Three.js",
                 desc: {
                     en: "3D scenes, models and animations that run in the browser",
