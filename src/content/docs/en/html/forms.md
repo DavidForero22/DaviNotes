@@ -48,6 +48,23 @@ The `<form>` element is a container for all the controls of a form. It defines *
 
 ```
 
+Press each button and compare: with `GET` the data is visible in the address; with `POST` it travels apart.
+
+```html live
+
+    <form action="/search" method="GET">
+        <input type="search" name="q" value="shoes">
+        <button type="submit">Search (GET)</button>
+    </form>
+
+    <form action="/login" method="POST">
+        <input type="password" name="password" value="1234">
+        <button type="submit">Log in (POST)</button>
+    </form>
+
+
+```
+
 ---
 
 ## 2. Input Types
@@ -95,6 +112,26 @@ The `<input>` element is the most versatile form control: it changes completely 
     </tbody>
 </table>
 
+This is how each type looks. Change the values and press "Send":
+
+```html live
+
+    <form>
+        <p><label>text <input type="text" name="user" value="Ana"></label></p>
+        <p><label>password <input type="password" name="key"></label></p>
+        <p><label>email <input type="email" name="email"></label></p>
+        <p><label>number <input type="number" name="age" value="28"></label></p>
+        <p><label><input type="checkbox" name="news" checked> checkbox</label></p>
+        <p>
+            <label><input type="radio" name="size" value="S" checked> radio S</label>
+            <label><input type="radio" name="size" value="M"> radio M</label>
+        </p>
+        <p><input type="submit" value="Send"></p>
+    </form>
+
+
+```
+
 **Other Form Controls:**
 
 Besides `<input>`, there are other tags for specific kinds of data:
@@ -116,6 +153,8 @@ Besides `<input>`, there are other tags for specific kinds of data:
             <option value="user">User</option>
             <option value="admin">Admin</option>
         </select>
+
+        <textarea name="bio" placeholder="Tell us something"></textarea>
 
         <button type="submit">Login</button>
     </form>
@@ -220,6 +259,16 @@ You connect them by giving the field an `id` and writing that same value in the 
     <!-- ✅ CORRECT: for="user-email" points to id="user-email" -->
     <label for="user-email">Email Address:</label>
     <input type="email" id="user-email" name="email">
+
+
+```
+
+Click on each text: only the one with a `<label>` ticks its box.
+
+```html live
+
+    <p><input type="checkbox" id="news"> <label for="news">With a label</label></p>
+    <p><input type="checkbox"> Without a label</p>
 
 
 ```

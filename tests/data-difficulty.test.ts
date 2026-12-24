@@ -19,6 +19,7 @@ const expected: Record<string, { initiation: [number, string]; mastery: [number,
 	node: { initiation: [3.3, "basic"], mastery: [4.45, "expert"] },
 	mysql: { initiation: [3.1, "basic"], mastery: [4.3, "expert"] },
 	mongodb: { initiation: [3.1, "basic"], mastery: [4.1, "expert"] },
+	javascript: { initiation: [2.6, "fundamental"], mastery: [3.8, "expert"], fundamental: true },
 	threejs: { initiation: [3.5, "intermediate"], mastery: [4.6, "expert"] },
 	"php/laravel": { initiation: [4.05, "intermediate"], mastery: [4.6, "expert"] },
 };
@@ -52,11 +53,11 @@ describe("migrated technologies", () => {
 		});
 	}
 
-	test("only HTML and Git are Fundamental", () => {
+	test("only HTML, Git and JavaScript are Fundamental", () => {
 		const fundamentals = technologies
 			.filter(({ rating }) => rating.isFundamental === true)
 			.map(({ key }) => key)
 			.sort();
-		assert.deepEqual(fundamentals, ["git", "html"]);
+		assert.deepEqual(fundamentals, ["git", "html", "javascript"]);
 	});
 });

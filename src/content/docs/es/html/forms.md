@@ -48,6 +48,23 @@ El elemento `<form>` es un contenedor para todos los controles de un formulario.
 
 ```
 
+Pulsa cada botón y compara: con `GET` los datos se ven en la dirección; con `POST` viajan aparte.
+
+```html live
+
+    <form action="/search" method="GET">
+        <input type="search" name="q" value="zapatos">
+        <button type="submit">Buscar (GET)</button>
+    </form>
+
+    <form action="/login" method="POST">
+        <input type="password" name="password" value="1234">
+        <button type="submit">Entrar (POST)</button>
+    </form>
+
+
+```
+
 ---
 
 ## 2. Tipos de campo
@@ -95,6 +112,26 @@ El elemento `<input>` es el control más versátil: cambia por completo según s
     </tbody>
 </table>
 
+Así se ve cada tipo. Cambia los valores y pulsa «Enviar»:
+
+```html live
+
+    <form>
+        <p><label>text <input type="text" name="user" value="Ana"></label></p>
+        <p><label>password <input type="password" name="key"></label></p>
+        <p><label>email <input type="email" name="email"></label></p>
+        <p><label>number <input type="number" name="age" value="28"></label></p>
+        <p><label><input type="checkbox" name="news" checked> checkbox</label></p>
+        <p>
+            <label><input type="radio" name="size" value="S" checked> radio S</label>
+            <label><input type="radio" name="size" value="M"> radio M</label>
+        </p>
+        <p><input type="submit" value="Enviar"></p>
+    </form>
+
+
+```
+
 **Otros controles de formulario:**
 
 Además de `<input>`, hay otras etiquetas para tipos de datos concretos:
@@ -116,6 +153,8 @@ Además de `<input>`, hay otras etiquetas para tipos de datos concretos:
             <option value="user">Usuario</option>
             <option value="admin">Administrador</option>
         </select>
+
+        <textarea name="bio" placeholder="Cuéntanos algo"></textarea>
 
         <button type="submit">Entrar</button>
     </form>
@@ -220,6 +259,16 @@ Se conectan dando al campo un `id` y escribiendo ese mismo valor en el atributo 
     <!-- ✅ CORRECTO: for="user-email" apunta a id="user-email" -->
     <label for="user-email">Correo electrónico:</label>
     <input type="email" id="user-email" name="email">
+
+
+```
+
+Haz clic sobre cada texto: solo el que tiene `<label>` marca su casilla.
+
+```html live
+
+    <p><input type="checkbox" id="news"> <label for="news">Con etiqueta</label></p>
+    <p><input type="checkbox"> Sin etiqueta</p>
 
 
 ```

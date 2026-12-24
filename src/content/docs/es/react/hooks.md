@@ -135,6 +135,63 @@ Puedes indicar a React que ejecute el efecto solo cuando cambien ciertos valores
 
 ```
 
+Este componente pide tres usuarios a <a href="https://jsonplaceholder.typicode.com/" class="doc-link" target="_blank" rel="noopener noreferrer" title="Web de JSONPlaceholder">JSONPlaceholder</a>, un servidor de pruebas gratuito, y muestra sus nombres. Puedes copiarlo tal cual en un proyecto:
+
+```jsx
+
+    import { useEffect, useState } from "react";
+
+    export default function UserList() {
+        const [users, setUsers] = useState([]);
+
+        useEffect(() => {
+            fetch("https://jsonplaceholder.typicode.com/users?_limit=3")
+                .then((response) => {
+                    if (!response.ok) throw new Error(`Error ${response.status}`);
+                    return response.json();
+                })
+                .then((data) => setUsers(data))
+                .catch((error) => console.error(error));
+        }, []);
+
+        return (
+            <ul>
+                {users.map((user) => (
+                    <li key={user.id}>{user.name}</li>
+                ))}
+            </ul>
+        );
+    }
+
+
+```
+
+**Resultado esperado:** el servidor responde con tres usuarios. Este es el principio de cada uno:
+
+```jsonc
+
+    [
+        { "id": 1, "name": "Leanne Graham", "username": "Bret" /* ... */ },
+        { "id": 2, "name": "Ervin Howell", "username": "Antonette" /* ... */ },
+        { "id": 3, "name": "Clementine Bauch", "username": "Samantha" /* ... */ }
+    ]
+
+
+```
+
+Y en pantalla aparece esta lista:
+
+```plaintext
+
+    • Leanne Graham
+    • Ervin Howell
+    • Clementine Bauch
+
+
+```
+
+**Nota:** en desarrollo verás la petición dos veces. Es el modo estricto de React (`StrictMode`), que ejecuta los efectos dos veces para ayudarte a encontrar fallos.
+
 Algunos efectos necesitan **limpiarse** cuando el componente desaparece de la pantalla, como detener un temporizador o cerrar una conexión. Si no, siguen funcionando en segundo plano y malgastan memoria. Para ello, devuelve una función desde el efecto: React la ejecutará cuando se elimine el componente.
 
 ```jsx

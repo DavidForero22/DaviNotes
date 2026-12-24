@@ -89,7 +89,7 @@ Mastery has one level fewer, so its bands differ from those of getting started. 
 - It does not affect mastery.
 - In the interface it has a star icon and a double outline, so that it is not confused with the lowest level.
 
-Right now only **HTML** and **Git** are Fundamental.
+Right now only **HTML**, **Git** and **JavaScript** are Fundamental.
 
 ## 5. How it is stored in the data
 
@@ -139,6 +139,7 @@ The criteria appear in this order: prerequisites, conceptualComplexity, syntaxAp
 | Node.js    | 3 3 2 3 4 4              | 3.30 Basic           | 3 5 4 4 5 5      | 4.45 Expert       |
 | MySQL      | 2 3 3 3 4 3              | 3.10 Basic           | 3 5 4 4 5 4      | 4.30 Expert       |
 | MongoDB    | 2 4 2 3 3 4              | 3.10 Basic           | 3 4 4 4 5 4      | 4.10 Expert       |
+| JavaScript | 2 3 2 2 3 3              | 2.60 **Fundamental** | 2 5 3 3 4 5      | 3.80 Expert       |
 | Three.js   | 4 4 3 4 3 3              | 3.50 Intermediate    | 4 5 4 5 5 4      | 4.60 Expert       |
 | Laravel    | 4 4 3 4 4 5              | 4.05 Intermediate    | 4 5 4 4 5 5      | 4.60 Expert       |
 

@@ -30,19 +30,22 @@ Todo lo que se escribe entre `<!--` y `-->` es un **comentario**: una nota para 
 
 Algunos elementos no tienen contenido dentro, así que no necesitan etiqueta de cierre. Se llaman elementos **vacíos**.
 
-```html
+```html live
 
     <!-- Salto de línea -->
-    <br>
-
-    <!-- Imagen: la información que necesita va dentro de la propia etiqueta -->
-    <img src="logo.png" alt="Logotipo de la empresa">
+    <p>Primera línea<br>Segunda línea</p>
 
     <!-- Línea horizontal de separación -->
     <hr>
 
+    <!-- Imagen: la información va dentro de la propia etiqueta -->
+    <img src="/images/logos/language/html-logo.svg" alt="Logotipo de HTML5"
+         width="80">
+
 
 ```
+
+**Nota:** cambia el valor de `src` por la ruta de tu propia imagen.
 
 **Error habitual:** olvidar cerrar una etiqueta. El navegador intenta adivinar dónde debería terminar, y el resto de la página puede heredar un formato incorrecto.
 
@@ -65,7 +68,7 @@ Algunos elementos no tienen contenido dentro, así que no necesitan etiqueta de 
 
 Los atributos aportan **información extra** sobre un elemento, como la dirección a la que lleva un enlace o el archivo que debe mostrar una imagen. Siempre se escriben dentro de la **etiqueta de apertura** y suelen seguir el formato `nombre="valor"`.
 
-```html
+```html live
 
     <!-- href indica al enlace adónde debe ir -->
     <a href="https://google.com">Ir a Google</a>
@@ -150,7 +153,7 @@ Todo documento HTML necesita una estructura inicial estándar (a menudo llamada 
 
 Esta estructura es la raíz del **árbol DOM**: todos los demás elementos cuelgan de ella.
 
-```html
+```html live
 
     <!DOCTYPE html>
     <html lang="es">

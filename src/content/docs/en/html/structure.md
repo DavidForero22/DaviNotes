@@ -30,19 +30,22 @@ Anything written between `<!--` and `-->` is a **comment**: a note for people re
 
 Some elements have no content inside, so they do not need a closing tag. These are called **void** (or empty) elements.
 
-```html
+```html live
 
     <!-- Line break -->
-    <br>
-
-    <!-- Image: the information it needs goes inside the tag itself -->
-    <img src="logo.png" alt="Company Logo">
+    <p>First line<br>Second line</p>
 
     <!-- Horizontal dividing line -->
     <hr>
 
+    <!-- Image: the information goes inside the tag itself -->
+    <img src="/images/logos/language/html-logo.svg" alt="HTML5 logo"
+         width="80">
+
 
 ```
+
+**Note:** change the value of `src` to the path of your own image.
 
 **Common mistake:** forgetting to close a tag. The browser tries to guess where it should end, and the rest of the page may inherit the wrong format.
 
@@ -65,7 +68,7 @@ Some elements have no content inside, so they do not need a closing tag. These a
 
 Attributes provide **extra information** about an element, such as the address a link points to or the file an image should show. They are always written inside the **opening tag** and usually follow the pattern `name="value"`.
 
-```html
+```html live
 
     <!-- href tells the link where to go -->
     <a href="https://google.com">Go to Google</a>
@@ -150,7 +153,7 @@ Every HTML document needs a standard starting structure (often called *boilerpla
 
 This structure is the root of the **DOM tree**: every other element hangs from it.
 
-```html
+```html live
 
     <!DOCTYPE html>
     <html lang="en">

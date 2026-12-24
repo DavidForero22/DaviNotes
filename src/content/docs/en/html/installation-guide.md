@@ -48,7 +48,7 @@ To start creating and testing HTML, you need:
 
 3. Write (or paste) the basic HTML structure:
 
-```html
+```html live
 
     <!DOCTYPE html>
     <html lang="en">

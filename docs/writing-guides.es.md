@@ -119,6 +119,7 @@ Indica siempre el lenguaje (`php`, `js`, `jsx`, `java`, `python`, `html`, `sql`,
 - Ejemplos pequeños que enseñen una sola cosa. Si pasa de unas 30 líneas, divídelo.
 - Que se puedan copiar y funcionen. Si omites una parte, escribe `...` donde falta.
 - Intenta que las líneas no pasen de unos 70 caracteres: en móvil, los bloques sin ejemplos correctos o incorrectos se desplazan de lado.
+- Para pedir datos, usa <a href="https://jsonplaceholder.typicode.com/">JSONPlaceholder</a> y enseña la respuesta esperada. No apuntes a él un ejemplo incorrecto que repita peticiones sin fin.
 - Muestra el resultado en un comentario: `// Muestra: 15.5`, `# Resultado: 15.5` (`Output:` en inglés).
 - Usa nombres en inglés para variables y funciones (`$age`, `addTax`) y traduce los comentarios y los textos que ve el usuario.
 
@@ -142,6 +143,7 @@ Una palabra después del lenguaje del bloque hace que el ejemplo se pueda ver fu
 ````
 
 - El código tiene que funcionar **completo**: es exactamente lo que se ejecuta.
+- Los bloques `js live` se ejecutan como módulo: en modo estricto y con `await` disponible.
 - En los ejemplos 3D, importa `three` como en un proyecto y añade el lienzo a `document.body` usando `window.innerWidth` y `window.innerHeight`.
 - Si un ejemplo 3D importa un complemento nuevo (`three/addons/...`), añádelo antes a la lista de [`[...file].ts`](../src/pages/vendor/three/[...file].ts).
 - No marques como vivo un bloque con casos `❌` y `✅`, ni uno que cargue archivos de otro dominio.

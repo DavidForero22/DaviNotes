@@ -191,6 +191,17 @@ Do not use `<b>` or `<i>` just to change how text looks; that is the job of CSS.
 
 ```
 
+This is how the browser shows some of the tags in the table:
+
+```html live
+
+    <p>This is <strong>important</strong> and this has <em>emphasis</em>.</p>
+    <blockquote>A long quote taken from another source.</blockquote>
+    <p>Published on <time datetime="2025-03-15">March 15</time></p>
+
+
+```
+
 **Common mistake:** choosing a heading level because of its size. Headings must follow the order of the content, and their size can always be changed with CSS.
 
 ```html
@@ -202,6 +213,20 @@ Do not use `<b>` or `<i>` just to change how text looks; that is the job of CSS.
     <!-- ✅ CORRECT: levels follow the structure of the content -->
     <h1>Recipes</h1>
     <h2>Desserts</h2>
+
+
+```
+
+These are the six heading levels, from most to least important:
+
+```html live
+
+    <h1>h1: page title</h1>
+    <h2>h2: section</h2>
+    <h3>h3: subsection</h3>
+    <h4>h4: level four</h4>
+    <h5>h5: level five</h5>
+    <h6>h6: level six</h6>
 
 
 ```

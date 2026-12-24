@@ -269,6 +269,52 @@ export const languages: Category[] = [
                 ],
             },
             {
+                title: "JavaScript",
+                desc: {
+                    en: "The programming language of the web, in the browser and on the server",
+                    es: "El lenguaje de programación de la web, en el navegador y en el servidor",
+                },
+                intro: {
+                    en: "The language that makes web pages interactive.",
+                    es: "El lenguaje que hace interactivas las páginas web.",
+                },
+                theme: { color: "#f7df1e" },
+                slug: "javascript",
+                icon: "/images/logos/language/javascript-logo.svg",
+                difficulty: {
+                    initiation: { prerequisites: 2, conceptualComplexity: 3, syntaxApi: 2, debuggingTools: 2, architecturePractice: 3, ecosystem: 3 },
+                    mastery: { prerequisites: 2, conceptualComplexity: 5, syntaxApi: 3, debuggingTools: 3, architecturePractice: 4, ecosystem: 5 },
+                    isFundamental: true,
+                },
+                prerequisites: [prereq.html],
+                concepts: [
+                    {
+                        title: { en: "Fundamentals", es: "Fundamentos" },
+                        desc: {
+                            en: "Variables, types, operators, conditionals, loops and functions.",
+                            es: "Variables, tipos, operadores, condicionales, bucles y funciones.",
+                        },
+                        slug: "fundamentals",
+                    },
+                    {
+                        title: { en: "Arrays & Objects", es: "Arrays y objetos" },
+                        desc: {
+                            en: "Array methods, objects, destructuring, classes, modules and JSON.",
+                            es: "Métodos de array, objetos, desestructuración, clases, módulos y JSON.",
+                        },
+                        slug: "arrays-objects",
+                    },
+                    {
+                        title: { en: "DOM, Events & Asynchrony", es: "DOM, eventos y asincronía" },
+                        desc: {
+                            en: "Changing the page, reacting to events, promises, async/await and fetch.",
+                            es: "Cambiar la página, reaccionar a eventos, promesas, async/await y fetch.",
+                        },
+                        slug: "dom-events-async",
+                    },
+                ],
+            },
+            {
                 title: "React",
                 desc: {
                     en: "A powerful library for building reusable and interactive components",

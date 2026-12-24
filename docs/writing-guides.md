@@ -119,6 +119,7 @@ Always state the language (`php`, `js`, `jsx`, `java`, `python`, `html`, `sql`, 
 - Small examples that teach a single thing. If it goes over about 30 lines, split it.
 - They must be copyable and work. If you leave a part out, write `...` where it is missing.
 - Try to keep lines under about 70 characters: on mobile, blocks without correct or wrong examples scroll sideways.
+- To request data, use <a href="https://jsonplaceholder.typicode.com/">JSONPlaceholder</a> and show the expected response. Do not point at it a wrong example that sends requests without end.
 - Show the result in a comment: `// Output: 15.5`, `# Output: 15.5` (`Muestra:` or `Resultado:` in Spanish).
 - Use English names for variables and functions (`$age`, `addTax`) and translate the comments and the texts the user sees.
 
@@ -142,6 +143,7 @@ A word after the language of a block lets the reader see the example working und
 ````
 
 - The code must work **as a whole**: it is exactly what runs.
+- `js live` blocks run as a module: in strict mode and with `await` available.
 - In 3D examples, import `three` as in a project and add the canvas to `document.body` using `window.innerWidth` and `window.innerHeight`.
 - If a 3D example imports a new addon (`three/addons/...`), first add it to the list in [`[...file].ts`](../src/pages/vendor/three/[...file].ts).
 - Do not mark as live a block with `❌` and `✅` cases, or one that loads files from another domain.

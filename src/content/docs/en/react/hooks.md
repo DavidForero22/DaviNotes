@@ -135,6 +135,63 @@ You can tell React to run the effect only when certain values change by passing 
 
 ```
 
+This component requests three users from <a href="https://jsonplaceholder.typicode.com/" class="doc-link" target="_blank" rel="noopener noreferrer" title="JSONPlaceholder website">JSONPlaceholder</a>, a free test server, and shows their names. You can copy it as it is into a project:
+
+```jsx
+
+    import { useEffect, useState } from "react";
+
+    export default function UserList() {
+        const [users, setUsers] = useState([]);
+
+        useEffect(() => {
+            fetch("https://jsonplaceholder.typicode.com/users?_limit=3")
+                .then((response) => {
+                    if (!response.ok) throw new Error(`Error ${response.status}`);
+                    return response.json();
+                })
+                .then((data) => setUsers(data))
+                .catch((error) => console.error(error));
+        }, []);
+
+        return (
+            <ul>
+                {users.map((user) => (
+                    <li key={user.id}>{user.name}</li>
+                ))}
+            </ul>
+        );
+    }
+
+
+```
+
+**Expected result:** the server answers with three users. This is the beginning of each one:
+
+```jsonc
+
+    [
+        { "id": 1, "name": "Leanne Graham", "username": "Bret" /* ... */ },
+        { "id": 2, "name": "Ervin Howell", "username": "Antonette" /* ... */ },
+        { "id": 3, "name": "Clementine Bauch", "username": "Samantha" /* ... */ }
+    ]
+
+
+```
+
+And this list appears on screen:
+
+```plaintext
+
+    • Leanne Graham
+    • Ervin Howell
+    • Clementine Bauch
+
+
+```
+
+**Note:** in development you will see the request twice. That is React strict mode (`StrictMode`), which runs effects twice to help you find mistakes.
+
 Some effects need to be **cleaned up** when the component disappears from the screen, such as stopping a timer or closing a connection. Otherwise they keep running in the background, wasting memory. To do this, return a function from the effect: React will run it when the component is removed.
 
 ```jsx

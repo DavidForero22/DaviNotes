@@ -191,6 +191,17 @@ No uses `<b>` ni `<i>` solo para cambiar el aspecto del texto; eso es trabajo de
 
 ```
 
+Así muestra el navegador algunas etiquetas de la tabla:
+
+```html live
+
+    <p>Esto es <strong>importante</strong> y esto lleva <em>énfasis</em>.</p>
+    <blockquote>Una cita larga tomada de otra fuente.</blockquote>
+    <p>Publicado el <time datetime="2025-03-15">15 de marzo</time></p>
+
+
+```
+
 **Error habitual:** elegir el nivel de un título por su tamaño. Los títulos deben seguir el orden del contenido, y su tamaño siempre se puede cambiar con CSS.
 
 ```html
@@ -202,6 +213,20 @@ No uses `<b>` ni `<i>` solo para cambiar el aspecto del texto; eso es trabajo de
     <!-- ✅ CORRECTO: los niveles siguen la estructura del contenido -->
     <h1>Recetas</h1>
     <h2>Postres</h2>
+
+
+```
+
+Estos son los seis niveles de título, del más al menos importante:
+
+```html live
+
+    <h1>h1: título de la página</h1>
+    <h2>h2: apartado</h2>
+    <h3>h3: subapartado</h3>
+    <h4>h4: nivel cuatro</h4>
+    <h5>h5: nivel cinco</h5>
+    <h6>h6: nivel seis</h6>
 
 
 ```

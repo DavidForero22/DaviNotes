@@ -48,7 +48,7 @@ Para empezar a crear y probar HTML necesitas:
 
 3. Escribe (o pega) la estructura básica de HTML:
 
-```html
+```html live
 
     <!DOCTYPE html>
     <html lang="es">

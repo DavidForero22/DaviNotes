@@ -89,7 +89,7 @@ El dominio tiene un nivel menos, así que sus franjas no son iguales que las de 
 - No afecta al dominio.
 - En la interfaz lleva un icono de estrella y un doble contorno, para no confundirlo con el nivel más bajo.
 
-Ahora mismo solo **HTML** y **Git** son Fundamentales.
+Ahora mismo solo **HTML**, **Git** y **JavaScript** son Fundamentales.
 
 ## 5. Cómo se guarda en los datos
 
@@ -139,6 +139,7 @@ Los criterios aparecen en orden: prerequisites, conceptualComplexity, syntaxApi,
 | Node.js    | 3 3 2 3 4 4             | 3,30 Básico              | 3 5 4 4 5 5          | 4,45 Experto      |
 | MySQL      | 2 3 3 3 4 3             | 3,10 Básico              | 3 5 4 4 5 4          | 4,30 Experto      |
 | MongoDB    | 2 4 2 3 3 4             | 3,10 Básico              | 3 4 4 4 5 4          | 4,10 Experto      |
+| JavaScript | 2 3 2 2 3 3             | 2,60 **Fundamental**     | 2 5 3 3 4 5          | 3,80 Experto      |
 | Three.js   | 4 4 3 4 3 3             | 3,50 Intermedio          | 4 5 4 5 5 4          | 4,60 Experto      |
 | Laravel    | 4 4 3 4 4 5             | 4,05 Intermedio          | 4 5 4 4 5 5          | 4,60 Experto      |
 
