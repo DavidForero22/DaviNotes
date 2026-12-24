@@ -87,7 +87,7 @@ The bands are defined once, in `INITIATION_THRESHOLDS` and `MASTERY_THRESHOLDS`,
 
 - It is only assigned with `isFundamental: true` in the data, and only when the technology is essential for the learning path. Never because it is simple.
 - It changes no score and no level: the technology shows its levels like any other.
-- In the interface it is a **blue star next to the logo** in the list of technologies, and next to the title on its page ([`FundamentalStar.astro`](../src/components/difficulty/FundamentalStar.astro)). The legend explains what it means.
+- In the interface it is a **blue star to the right of the name** in the list of technologies, and at the end of the title on its page ([`FundamentalStar.astro`](../src/components/difficulty/FundamentalStar.astro)). The legend explains what it means.
 
 Right now only **HTML**, **CSS**, **Git** and **JavaScript** are Fundamental.
 

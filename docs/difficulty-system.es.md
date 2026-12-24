@@ -87,7 +87,7 @@ Los tramos se definen una sola vez, en `INITIATION_THRESHOLDS` y `MASTERY_THRESH
 
 - Solo se asigna con `isFundamental: true` en los datos, y solo cuando la tecnología es esencial para el itinerario formativo. Nunca porque sea sencilla.
 - No cambia ningún score ni ningún nivel: la tecnología muestra sus niveles como las demás.
-- En la interfaz es una **estrella azul junto al logo**, en el listado de tecnologías, y junto al título en su ficha ([`FundamentalStar.astro`](../src/components/difficulty/FundamentalStar.astro)). La leyenda explica qué significa.
+- En la interfaz es una **estrella azul a la derecha del nombre**, en el listado de tecnologías, y al final del título en su ficha ([`FundamentalStar.astro`](../src/components/difficulty/FundamentalStar.astro)). La leyenda explica qué significa.
 
 Ahora mismo solo **HTML**, **CSS**, **Git** y **JavaScript** son Fundamentales.
 

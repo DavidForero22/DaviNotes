@@ -2,10 +2,11 @@
 import DocInfoLayout from "../../layouts/DocInfoLayout.astro";
 import DifficultyLegend from "../difficulty/DifficultyLegend.astro";
 import LanguageRow from "../languages/LanguageRow.astro";
+import { frameworks } from "../../data/frameworks";
 import { languages } from "../../data/languages";
 import type { Lang } from "../../i18n/ui";
 import { pick, useTranslations } from "../../i18n/utils";
-import { getSortedCategories, languageHref } from "../../utils/utils";
+import { getFrameworksForLanguage, getSortedCategories, languageHref } from "../../utils/utils";
 
 /**
  * Every language and tool with notes, grouped by category, with both difficulty levels of each one.
@@ -56,6 +57,7 @@ let position = 0;
 									icon={item.icon}
 									difficulty={item.difficulty}
 									lang={lang}
+									frameworks={getFrameworksForLanguage(frameworks, item.slug)}
 								/>
 							))}
 						</ul>
@@ -207,7 +209,7 @@ let position = 0;
 			groups.querySelectorAll<HTMLElement>(".group").forEach((group) => {
 				group.hidden = chip.dataset.category !== "all" && group.dataset.category !== chip.dataset.category;
 				if (group.hidden) return;
-				group.querySelectorAll<HTMLElement>("li").forEach((row, index) => {
+				group.querySelectorAll<HTMLElement>(".lang-list > li").forEach((row, index) => {
 					row.style.setProperty("--i", String(index));
 					row.style.animation = "none";
 					void row.offsetWidth;

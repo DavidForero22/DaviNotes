@@ -2,11 +2,13 @@
 import DifficultySummary from "../difficulty/DifficultySummary.astro";
 import FundamentalStar from "../difficulty/FundamentalStar.astro";
 import { resolveDifficulty, type DifficultyRating } from "../../data/difficulty";
+import type { Framework } from "../../data/frameworks";
 import type { Lang } from "../../i18n/ui";
+import { pick, useTranslations } from "../../i18n/utils";
 
 /**
  * A language or tool in the list of the technologies page: its icon, name, description and both difficulty levels.
- * It is a list item, so the whole list is announced as such.
+ * It is a list item, so the whole list is announced as such. Its frameworks, if any, unfold under it.
  */
 interface Props {
 	title: string;
@@ -15,31 +17,62 @@ interface Props {
 	icon: string;
 	difficulty: DifficultyRating;
 	lang: Lang;
+	frameworks?: Framework[];
 	/** Position in the list: the rows appear one after another. */
 	index?: number;
 }
 
-const { href, title, description, icon, difficulty, lang, index = 0 } = Astro.props;
+const { href, title, description, icon, difficulty, lang, index = 0, frameworks = [] } = Astro.props;
+const t = useTranslations(lang);
 const { isFundamental } = resolveDifficulty(difficulty, title);
 ---
 
-<li style={`--i: ${index}`}>
-	<a href={href} class="lang-row">
-		<span class="logo">
-			{isFundamental && <span class="star"><FundamentalStar lang={lang} size="0.8rem" /></span>}
-			<img src={icon} alt="" class="lang-icon" />
-		</span>
+<li class="lang-item" style={`--i: ${index}`}>
+	<a href={href} class:list={["lang-row", { "has-frameworks": frameworks.length > 0 }]}>
+		<img src={icon} alt="" class="lang-icon" />
 		<div class="text">
-			<h3>{title}</h3>
+			<h3>
+				{title}
+				{isFundamental && <FundamentalStar lang={lang} size="0.9rem" />}
+			</h3>
 			<p>{description}</p>
 		</div>
 		<span class="level"><DifficultySummary lang={lang} difficulty={difficulty} name={title} /></span>
 		<span class="arrow" aria-hidden="true">&rarr;</span>
 	</a>
+	{
+		frameworks.length > 0 && (
+			<details class="frameworks">
+				<summary>
+					{t("index.frameworks")} ({frameworks.length})
+					<svg class="chevron" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M6 9l6 6 6-6" />
+					</svg>
+				</summary>
+				<ul class="framework-list">
+					{frameworks.map((framework) => (
+						<li>
+							<a href={`${href}#frameworks`} class="framework-row">
+								<img src={framework.icon} alt="" class="framework-icon" />
+								<div class="text">
+									<h4>{framework.name}</h4>
+									<p>{pick(framework.desc, lang)}</p>
+								</div>
+								<span class="level">
+									<DifficultySummary lang={lang} difficulty={framework.difficulty} name={framework.name} />
+								</span>
+								<span class="arrow" aria-hidden="true">&rarr;</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</details>
+		)
+	}
 </li>
 
 <style>
-	li {
+	.lang-item {
 		margin: 0;
 		border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 		opacity: 0;
@@ -60,7 +93,7 @@ const { isFundamental } = resolveDifficulty(difficulty, title);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		li {
+		.lang-item {
 			opacity: 1;
 			animation: none;
 		}
@@ -75,25 +108,19 @@ const { isFundamental } = resolveDifficulty(difficulty, title);
 		padding: 1.1rem 1rem 1.1rem 1.5rem;
 		color: white;
 		text-decoration: none;
+	}
+
+	/* The whole item lights up, including the space of its frameworks button */
+	.lang-item {
 		transition: background-color 0.2s;
 	}
 
-	.lang-row:hover {
+	.lang-item:has(> .lang-row:hover) {
 		background: rgba(167, 139, 250, 0.08);
 	}
 
-	.logo {
-		position: relative;
-		display: flex;
-	}
-
-	/* In the free space before the logo, so the logos of every row stay aligned */
-	.star {
-		position: absolute;
-		top: 50%;
-		right: calc(100% + 0.3rem);
-		display: flex;
-		transform: translateY(-50%);
+	.lang-row.has-frameworks {
+		padding-bottom: 0.5rem;
 	}
 
 	.lang-icon {
@@ -103,6 +130,9 @@ const { isFundamental } = resolveDifficulty(difficulty, title);
 	}
 
 	h3 {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
 		margin: 0;
 		font-size: 1.25rem;
 	}
@@ -117,14 +147,115 @@ const { isFundamental } = resolveDifficulty(difficulty, title);
 		color: #a78bfa;
 	}
 
+	/* The button starts where the name and the description do */
+	.frameworks {
+		padding: 0 0 0.9rem 4.5rem;
+		interpolate-size: allow-keywords;
+	}
+
+	summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0.25rem 0.7rem;
+		border: 1px solid rgba(167, 139, 250, 0.4);
+		border-radius: 8px;
+		color: #c4b5fd;
+		font-size: 0.8rem;
+		font-weight: 600;
+		list-style: none;
+		cursor: pointer;
+		transition: background-color 0.2s, border-color 0.2s;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary:hover {
+		border-color: #a78bfa;
+		background: rgba(136, 58, 234, 0.18);
+	}
+
+	.chevron {
+		transition: transform 0.25s ease;
+	}
+
+	.frameworks[open] .chevron {
+		transform: rotate(180deg);
+	}
+
+	/* Unfolds smoothly where the browser can animate it; elsewhere it just opens */
+	.frameworks::details-content {
+		height: 0;
+		overflow: clip;
+		transition: height 0.25s ease, content-visibility 0.25s allow-discrete;
+	}
+
+	.frameworks[open]::details-content {
+		height: auto;
+	}
+
+	/* A tinted panel sets the frameworks apart from the languages around them */
+	.framework-list {
+		list-style: none;
+		margin: 0.7rem 0 0;
+		padding: 0;
+		border-radius: 10px;
+		background: rgba(136, 58, 234, 0.14);
+		overflow: hidden;
+	}
+
+	.framework-list li + li {
+		border-top: 1px solid rgba(255, 255, 255, 0.1);
+	}
+
+	/* The same columns as a language row, a size smaller */
+	.framework-row {
+		display: grid;
+		grid-template-columns: 24px minmax(0, 1fr) auto 20px;
+		align-items: center;
+		gap: 0.25rem 1rem;
+		padding: 0.75rem 1rem;
+		color: white;
+		text-decoration: none;
+		transition: background-color 0.2s;
+	}
+
+	.framework-row:hover {
+		background: rgba(167, 139, 250, 0.12);
+	}
+
+	.framework-icon {
+		width: 24px;
+		height: 24px;
+		object-fit: contain;
+	}
+
+	h4 {
+		margin: 0;
+		font-size: 1rem;
+	}
+
+	.framework-row p {
+		font-size: 0.85rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.chevron,
+		.frameworks::details-content {
+			transition: none;
+		}
+	}
+
 	/* Small screens: the level goes under the text */
 	@media (max-width: 600px) {
 		.lang-row {
 			grid-template-columns: 32px minmax(0, 1fr) 20px;
-			padding-left: 1.5rem;
+			padding-left: 1rem;
 		}
 
-		.logo {
+		.lang-icon {
 			grid-row: 1 / span 2;
 		}
 
@@ -136,6 +267,24 @@ const { isFundamental } = resolveDifficulty(difficulty, title);
 
 		.arrow {
 			grid-column: 3;
+			grid-row: 1 / span 2;
+		}
+
+		/* The panel takes the full width, so its rows do not get too narrow */
+		.frameworks {
+			padding: 0 1rem 0.9rem;
+		}
+
+		/* The button still starts where the text does */
+		summary {
+			margin-left: 3rem;
+		}
+
+		.framework-row {
+			grid-template-columns: 24px minmax(0, 1fr) 20px;
+		}
+
+		.framework-icon {
 			grid-row: 1 / span 2;
 		}
 	}
